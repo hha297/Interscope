@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Interscope Transit 3D",
+    "slug": "interscope-transit-3d",
+    "version": "0.1.0",
+    "scheme": "interscope",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f3f0ee"
+    },
+    "ios": {
+      "bundleIdentifier": "app.interscope.transit",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Used to center the 3D transit map near your current location."
+      }
+    },
+    "android": {
+      "package": "app.interscope.transit",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#f3f0ee"
+      },
+      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"]
+    }
+  }
+}

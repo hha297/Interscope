@@ -1,0 +1,24 @@
+{
+  "name": "interscope-transit-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Real-Time 3D Public Transit Tracking Platform (Open-Core Monorepo)",
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "sync:logo": "node scripts/sync-logo.mjs",
+    "build": "node scripts/sync-logo.mjs && turbo run build",
+    "dev": "node scripts/sync-logo.mjs && turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  }
+}

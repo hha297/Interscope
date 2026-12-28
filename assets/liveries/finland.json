@@ -1,0 +1,90 @@
+[
+  {
+    "id": "helsinki_hsl_bus",
+    "operator": "HSL",
+    "country": "FI",
+    "city": "Helsinki",
+    "mode": "bus",
+    "primary": "#007AC9",
+    "accent": "#FFFFFF",
+    "glass": "#1B2A38",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "helsinki_hsl_trunk",
+    "operator": "HSL",
+    "country": "FI",
+    "city": "Helsinki",
+    "mode": "bus",
+    "primary": "#FF6319",
+    "accent": "#FFFFFF",
+    "glass": "#1B2A38",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "helsinki_hsl_tram",
+    "operator": "HSL",
+    "country": "FI",
+    "city": "Helsinki",
+    "mode": "tram",
+    "primary": "#008151",
+    "accent": "#FFFFFF",
+    "glass": "#162A24",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "helsinki_hsl_metro",
+    "operator": "HSL",
+    "country": "FI",
+    "city": "Helsinki",
+    "mode": "metro",
+    "primary": "#CA4000",
+    "accent": "#FFFFFF",
+    "glass": "#1A1E24",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "helsinki_hsl_ferry",
+    "operator": "HSL",
+    "country": "FI",
+    "city": "Helsinki",
+    "mode": "ferry",
+    "primary": "#007A99",
+    "accent": "#F0F4F8",
+    "glass": "#1A2B36",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "helsinki_hsl_train",
+    "operator": "HSL",
+    "country": "FI",
+    "city": "Helsinki",
+    "mode": "train",
+    "primary": "#8C4799",
+    "accent": "#FFFFFF",
+    "glass": "#1D1624",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "finland_vr_train",
+    "operator": "VR",
+    "country": "FI",
+    "city": "Helsinki",
+    "mode": "train",
+    "primary": "#00873E",
+    "accent": "#FFFFFF",
+    "glass": "#172620",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "generic_default",
+    "operator": "Generic",
+    "country": "XX",
+    "city": "Default",
+    "mode": "bus",
+    "primary": "#4A5568",
+    "accent": "#EDF2F7",
+    "glass": "#1A202C",
+    "license": "MIT"
+  }
+]
