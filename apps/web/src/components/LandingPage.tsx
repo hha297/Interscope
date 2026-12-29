@@ -9,6 +9,7 @@ import { translateCityName, translateCountryName } from '@/lib/catalogI18n';
 import { buildCityPath, type CountrySummary } from '@/lib/locations';
 import { useSiteTheme } from '@/lib/siteTheme';
 import { CountryFlag } from './CountryFlag';
+import { FaqSection } from './FaqSection';
 import { LandingMapPreview, PREVIEW_CITIES } from './LandingMapPreview';
 import { SiteFooter } from './SiteFooter';
 import { CloseIcon, MoonIcon, SunIcon } from './TransitIcons';
@@ -635,6 +636,9 @@ export function LandingPage({ countries, totalRegions, totalCities }: LandingPag
             </div>
           </div>
         </section>
+
+        {/* Frequently Asked Questions */}
+        <FaqSection />
       </main>
 
       <SiteFooter

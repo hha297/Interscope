@@ -602,5 +602,87 @@
     "coverageNotes": {
       "no-oslo": "Chỉ gồm tàu hỏa và xe liên vùng; xe buýt nội đô Ruter không được Entur công bố."
     }
+  },
+  "faq": {
+    "eyebrow": "Câu hỏi thường gặp",
+    "title": "Giải đáp trước khi di chuyển.",
+    "subtitle": "Lý do Interscope ra đời, cách dữ liệu live hoạt động, cam kết quyền riêng tư và cách lập trình viên có thể đóng góp.",
+    "expandAll": "Mở tất cả",
+    "collapseAll": "Thu gọn tất cả",
+    "devPanelShow": "Xem chi tiết đóng góp & API",
+    "devPanelHide": "Ẩn chi tiết đóng góp & API",
+    "devContributeTitle": "Đóng góp trên GitHub",
+    "devContributeBody": "Mở issue để đề xuất khu vực mới hoặc gửi pull request triển khai adapter theo schema UnifiedVehicle dùng chung trong packages/shared-types.",
+    "devApiTitle": "Unified Transit API",
+    "devApiBody": "Truy vấn xe live, tuyến đường, trạm dừng và lộ trình OTP2 đã chuẩn hóa qua một REST + WebSocket API duy nhất.",
+    "categories": {
+      "all": "Tất cả",
+      "product": "Sản phẩm & Miễn trừ",
+      "data": "Dữ liệu & Bản đồ",
+      "privacy": "Riêng tư & Mobile",
+      "developers": "Lập trình viên"
+    },
+    "items": [
+      {
+        "id": "why-created",
+        "category": "product",
+        "q": "Vì sao Interscope được tạo ra?",
+        "a": "Các ứng dụng giao thông chính thức đôi khi báo xe buýt/tàu sắp tới trong 1 phút nhưng đợi 3–4 phút vẫn không thấy đâu. Interscope ra đời để bạn nhìn thấy trực tiếp phương tiện đang ở đâu trên bản đồ theo thời gian thực (hướng di chuyển, tốc độ, trạng thái trễ/đúng giờ) thay vì chờ đợi trong vô định."
+      },
+      {
+        "id": "replace-official",
+        "category": "product",
+        "q": "Interscope có thay thế app chính thức hay bán vé không?",
+        "a": "Không. Interscope không bán vé, không xác thực giá vé và không thay thế ứng dụng chính thức của HSL, VR, Föli hay Nysse. Đây là công cụ trực quan hóa và khám phá giao thông live độc lập. Hãy luôn dùng ứng dụng nhà vận hành chính thức để mua vé và xem thông tin pháp lý."
+      },
+      {
+        "id": "data-accuracy",
+        "category": "data",
+        "q": "Dữ liệu live lấy từ đâu và có chính xác 100% không?",
+        "a": "Tọa độ xe được lấy trực tiếp từ các nguồn dữ liệu mở công cộng như HSL / Digitransit (HFP v2 MQTT), Fintraffic / Digitraffic (tàu VR) và các nguồn mở Bắc Âu theo giấy phép CC BY 4.0. Độ trễ thấp nhưng vẫn phụ thuộc vào GPS trên xe, đoạn mất sóng hầm (như Metro), độ trễ vận hành và tình trạng nguồn cấp upstream."
+      },
+      {
+        "id": "satellite-live",
+        "category": "data",
+        "q": "Ảnh vệ tinh / 3D có phải hình ảnh trực tiếp không?",
+        "a": "Không. Google Photorealistic 3D Tiles và lớp ảnh vệ tinh là dữ liệu ảnh đã lưu trữ, không phản ánh thời tiết, kẹt xe hay video đường phố trực tiếp. Chỉ có vị trí phương tiện, badge tuyến và trạng thái trễ là dữ liệu thời gian thực."
+      },
+      {
+        "id": "locate-me",
+        "category": "privacy",
+        "q": "Nút Locate Me có theo dõi hay lưu lịch sử vị trí của tôi không?",
+        "a": "Không. Vị trí chỉ được xin quyền theo nhu cầu khi bạn bấm Locate Me (để đưa camera về chỗ bạn hoặc điền điểm xuất phát trong Journey Planner). Interscope không ghi lại hay lưu trữ lịch sử di chuyển cá nhân."
+      },
+      {
+        "id": "coverage",
+        "category": "product",
+        "q": "Hiện hỗ trợ những thành phố / khu vực nào?",
+        "a": "Khu vực Greater Helsinki (HSL: xe buýt, tàu điện, metro, tàu ngoại ô, phà) và đường sắt Phần Lan (VR) là vùng phủ trọng tâm, cùng các adapter mở rộng cho các thành phố Phần Lan (Waltti như Turku, Tampere, Oulu…) và dữ liệu mở Bắc Âu. Khu vực mới sẽ được mở rộng dần qua từng adapter riêng."
+      },
+      {
+        "id": "performance-battery",
+        "category": "data",
+        "q": "Chế độ 3D, POV/Chase và các lớp bản đồ (Mapbox, Google Satellite, OpenFreeMap, OSM) có tốn pin hay giật lag không?",
+        "a": "Có thể có trên thiết bị cũ hoặc khi dùng pin. Góc nghiêng 3D, camera Follow/POV/Chase và Google Photorealistic 3D Tiles dùng GPU nhiều hơn chế độ 2D. Để mượt và tiết kiệm pin hơn, bạn có thể chuyển sang bản đồ nhẹ (OpenFreeMap Bright/Dark, OSM) hoặc chọn chất lượng tiết kiệm pin."
+      },
+      {
+        "id": "free-account",
+        "category": "privacy",
+        "q": "Interscope có miễn phí không và có cần tạo tài khoản không?",
+        "a": "Có — Interscope miễn phí cho nhu cầu sử dụng cá nhân và không cần đăng nhập để xem bản đồ live, theo dõi xe hay tìm đường. Tài khoản chỉ dành cho lập trình viên muốn quản lý API key trong Developer Portal."
+      },
+      {
+        "id": "mobile-launch",
+        "category": "privacy",
+        "q": "Khi nào ra mắt ứng dụng Android & iOS?",
+        "a": "Ứng dụng di động React Native (Expo) cho Android và iOS đang được phát triển tích cực với giao diện map-first gốc kết hợp engine 3D WebView dùng chung và chế độ Follow mượt hơn. Phiên bản web hiện đã sẵn sàng trên cả máy tính và điện thoại."
+      },
+      {
+        "id": "developers-contribute",
+        "category": "developers",
+        "q": "Dành cho lập trình viên: cách đóng góp GitHub, viết adapter vùng mới và dùng Unified API?",
+        "a": "Interscope được tổ chức theo mô hình monorepo mở với TypeScript schema dùng chung. Bạn có thể tạo issue, gửi PR thêm adapter khu vực mới hoặc kết nối trực tiếp vào Unified REST + WebSocket API. Mở phần chi tiết bên dưới để xem link và ví dụ request."
+      }
+    ]
   }
 }

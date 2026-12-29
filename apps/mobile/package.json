@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@expo-google-fonts/sofia-sans": "0.4.3",
+    "@expo-google-fonts/chakra-petch": "^0.4.1",
     "@interscope/bridge-contract": "workspace:*",
     "@interscope/shared-types": "workspace:*",
     "expo": "~58.1.5",

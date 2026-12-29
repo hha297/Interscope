@@ -53,7 +53,7 @@ html,
 body {
   height: 100%;
   width: 100%;
-  font-family: 'Sofia Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Chakra Petch', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-weight: 450;
   background: var(--canvas-cream);
   color: var(--ink-black);
@@ -5759,4 +5759,291 @@ button:hover .arrow-left {
   .auth-logo-pulse {
     animation: none;
   }
+}
+
+/* ── FAQ Section (Landing Page) ───────────────────────────────────────── */
+.faq-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.faq-toggle-all-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline, rgba(148, 163, 184, 0.28));
+  background: var(--surface-card, rgba(255, 255, 255, 0.05));
+  color: var(--text-primary, #f8fafc);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, background 150ms ease, transform 120ms ease;
+}
+
+.faq-toggle-all-btn:hover:not(:disabled) {
+  border-color: rgba(243, 115, 56, 0.55);
+  background: var(--surface-subtle, rgba(148, 163, 184, 0.14));
+}
+
+.faq-toggle-all-btn:focus-visible {
+  outline: 2px solid #f37338;
+  outline-offset: 2px;
+}
+
+.faq-toggle-all-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.faq-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.faq-cat-pill {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline, rgba(148, 163, 184, 0.26));
+  background: var(--surface-card, rgba(255, 255, 255, 0.05));
+  color: var(--text-secondary, #cbd5e1);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+}
+
+.faq-cat-pill:hover {
+  border-color: rgba(243, 115, 56, 0.5);
+  color: var(--text-primary, #f8fafc);
+  background: var(--surface-subtle, rgba(148, 163, 184, 0.12));
+}
+
+.faq-cat-pill:focus-visible {
+  outline: 2px solid #f37338;
+  outline-offset: 2px;
+}
+
+.faq-cat-pill.active {
+  background: #f37338;
+  border-color: #f37338;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(243, 115, 56, 0.34);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border-radius: 18px;
+  border: 1px solid var(--hairline, rgba(148, 163, 184, 0.2));
+  background: var(--surface-card, rgba(255, 255, 255, 0.04));
+  overflow: hidden;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.faq-item.open {
+  border-color: rgba(243, 115, 56, 0.45);
+}
+
+.faq-q-heading {
+  margin: 0;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 24px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #f8fafc);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.faq-trigger-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.faq-q-title {
+  font-size: clamp(18px, 1.8vw, 21px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
+  color: var(--text-primary, #f8fafc);
+}
+
+.faq-cat-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f37338;
+}
+
+.faq-chevron {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline, rgba(148, 163, 184, 0.24));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-secondary, #94a3b8);
+  flex-shrink: 0;
+  transition: transform 200ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.faq-chevron.open {
+  transform: rotate(45deg);
+  color: #f37338;
+  border-color: rgba(243, 115, 56, 0.5);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-panel.open {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+  padding: 0 20px;
+}
+
+.faq-panel.open .faq-panel-inner {
+  padding-bottom: 18px;
+}
+
+.faq-answer {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary, #cbd5e1);
+}
+
+.faq-dev-wrap {
+  margin-top: 14px;
+}
+
+.faq-dev-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline, rgba(148, 163, 184, 0.28));
+  background: var(--surface-subtle, rgba(148, 163, 184, 0.12));
+  color: var(--text-primary, #f8fafc);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-dev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.faq-dev-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline, rgba(148, 163, 184, 0.2));
+  background: var(--surface-subtle, rgba(15, 23, 42, 0.35));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-dev-card h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+}
+
+.faq-dev-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.faq-dev-code {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-size: 12px;
+  overflow-x: auto;
+}
+
+.faq-dev-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.faq-dev-links a {
+  color: #f37338;
+  text-decoration: none;
+}
+
+.faq-dev-links a:hover {
+  text-decoration: underline;
+}
+
+.faq-empty {
+  padding: 28px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px dashed var(--hairline, rgba(148, 163, 184, 0.3));
+  color: var(--text-secondary, #94a3b8);
+  font-size: 14px;
+}
+
+.docs-back-link-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #94a3b8);
+  text-decoration: none;
+}
+
+.docs-back-link-inline:hover {
+  color: var(--text-primary, #f8fafc);
+  text-decoration: underline;
 }

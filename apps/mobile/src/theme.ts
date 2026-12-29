@@ -4,10 +4,10 @@ import type { TransportMode } from '@interscope/shared-types';
 export type MapTheme = BasemapMode;
 
 export const FONT = {
-  regular: 'SofiaSans_400Regular',
-  medium: 'SofiaSans_500Medium',
-  semiBold: 'SofiaSans_600SemiBold',
-  bold: 'SofiaSans_700Bold',
+  regular: 'ChakraPetch_400Regular',
+  medium: 'ChakraPetch_500Medium',
+  semiBold: 'ChakraPetch_600SemiBold',
+  bold: 'ChakraPetch_700Bold',
 } as const;
 
 export const PALETTE = {

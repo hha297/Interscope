@@ -602,5 +602,87 @@
     "coverageNotes": {
       "no-oslo": "Rail and regional coaches only; city Ruter vehicles are not published to Entur."
     }
+  },
+  "faq": {
+    "eyebrow": "Frequently Asked Questions",
+    "title": "Answers before you ride.",
+    "subtitle": "Why Interscope exists, how live transit feeds work, what stays private, and how developers can contribute.",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "devPanelShow": "Show contribution & API details",
+    "devPanelHide": "Hide contribution & API details",
+    "devContributeTitle": "Contribute on GitHub",
+    "devContributeBody": "Open an issue for a new region or submit a pull request implementing an adapter against our shared UnifiedVehicle schema in packages/shared-types.",
+    "devApiTitle": "Unified Transit API",
+    "devApiBody": "Query normalized live vehicles, routes, stops, and real OTP2 journey plans through one REST + WebSocket contract.",
+    "categories": {
+      "all": "All",
+      "product": "Product & Disclaimer",
+      "data": "Data & Map",
+      "privacy": "Privacy & Mobile",
+      "developers": "Developers"
+    },
+    "items": [
+      {
+        "id": "why-created",
+        "category": "product",
+        "q": "Why was Interscope created?",
+        "a": "Official transit apps sometimes say a bus or tram is arriving in 1 minute—yet 3 to 4 minutes pass and nothing appears. Interscope was built so you can see where vehicles actually are on the map right now, moving in real time with heading, speed, and delay status, instead of waiting blindly at the stop."
+      },
+      {
+        "id": "replace-official",
+        "category": "product",
+        "q": "Does Interscope replace official transit apps or sell tickets?",
+        "a": "No. Interscope does not sell tickets, validate fares, or replace official regional operators such as HSL, VR, Föli, or Nysse. It is an independent real-time visualization and route exploration tool. Always use your official transit operator app for tickets, legal fare validity, and service guarantees."
+      },
+      {
+        "id": "data-accuracy",
+        "category": "data",
+        "q": "Where does live data come from, and is it 100% accurate?",
+        "a": "Live positions come directly from open public regional feeds—such as HSL / Digitransit (HFP v2 MQTT), Fintraffic / Digitraffic Railway API (VR trains), and open Nordic feeds under CC BY 4.0. Updates are low-latency, but accuracy still depends on onboard GPS hardware, tunnel dropouts (for example underground Metro segments), operator delays, and upstream feed outages."
+      },
+      {
+        "id": "satellite-live",
+        "category": "data",
+        "q": "Is the Satellite / 3D imagery live?",
+        "a": "No. Google Photorealistic 3D Tiles and satellite basemap layers use archived, pre-captured imagery—they do not show live weather, traffic jams, or real-time street video. Only the transit vehicles, their badges, and delay indicators are updated live."
+      },
+      {
+        "id": "locate-me",
+        "category": "privacy",
+        "q": "Does Locate Me track or store my location?",
+        "a": "No. Geolocation is requested strictly on demand when you click Locate Me (to center the map camera or fill your Journey Planner origin). Interscope does not record, build, or store personal movement history."
+      },
+      {
+        "id": "coverage",
+        "category": "product",
+        "q": "Which cities and regions are supported?",
+        "a": "Greater Helsinki (HSL: buses, trams, metro, commuter trains, ferries) and Finnish rail (VR) are the primary flagship coverage, alongside expanding regional adapters across Finland (Waltti cities such as Turku, Tampere, Oulu, and others) and open Nordic feeds. New cities are added continuously via modular per-region adapters."
+      },
+      {
+        "id": "performance-battery",
+        "category": "data",
+        "q": "Do 3D view, POV/Chase, and basemap modes drain battery or lag?",
+        "a": "Yes, on older devices or laptops running on battery. Full 3D Tilt, Follow/POV/Chase camera modes, and Google Photorealistic 3D Tiles consume more GPU power than 2D views. For smoother performance and lower battery draw, switch to a lighter basemap (OpenFreeMap Bright/Dark or OSM) or select the battery-saver quality tier."
+      },
+      {
+        "id": "free-account",
+        "category": "privacy",
+        "q": "Is Interscope free, and do I need an account?",
+        "a": "Yes—Interscope is free for personal use and requires no sign-in or account to view the live map, follow vehicles, or plan routes. Accounts are only relevant for developers who want to manage API keys in the Developer Portal."
+      },
+      {
+        "id": "mobile-launch",
+        "category": "privacy",
+        "q": "When are the Android & iOS apps launching?",
+        "a": "The native React Native (Expo) mobile apps for Android and iOS are in active development, pairing a native map-first interface with the shared 3D WebView engine, saved experience, and smoother Follow mode. The web app is live right now and works across desktop and mobile browsers."
+      },
+      {
+        "id": "developers-contribute",
+        "category": "developers",
+        "q": "For developers: how do GitHub contributions, regional adapters, and the unified API work?",
+        "a": "Interscope is built as an open monorepo with shared TypeScript schemas. Anyone can open issues, propose new regional adapters, or build against our unified REST + WebSocket API. Expand the developer details below for direct links and a sample request."
+      }
+    ]
   }
 }

@@ -12,12 +12,12 @@ import {
   View,
 } from 'react-native';
 import {
-  SofiaSans_400Regular,
-  SofiaSans_500Medium,
-  SofiaSans_600SemiBold,
-  SofiaSans_700Bold,
+  ChakraPetch_400Regular,
+  ChakraPetch_500Medium,
+  ChakraPetch_600SemiBold,
+  ChakraPetch_700Bold,
   useFonts,
-} from '@expo-google-fonts/sofia-sans';
+} from '@expo-google-fonts/chakra-petch';
 import * as Location from 'expo-location';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import {
@@ -92,10 +92,10 @@ const TypedWebView = WebView as unknown as ComponentType<{
 
 export default function App() {
   useFonts({
-    SofiaSans_400Regular,
-    SofiaSans_500Medium,
-    SofiaSans_600SemiBold,
-    SofiaSans_700Bold,
+    ChakraPetch_400Regular,
+    ChakraPetch_500Medium,
+    ChakraPetch_600SemiBold,
+    ChakraPetch_700Bold,
   });
   const webViewRef = useRef<WebView | null>(null);
   const {

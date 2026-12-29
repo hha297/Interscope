@@ -90,9 +90,9 @@ importers:
 
   apps/mobile:
     dependencies:
-      '@expo-google-fonts/sofia-sans':
-        specifier: 0.4.3
-        version: 0.4.3
+      '@expo-google-fonts/chakra-petch':
+        specifier: ^0.4.1
+        version: 0.4.1
       '@interscope/bridge-contract':
         specifier: workspace:*
         version: link:../../packages/bridge-contract
@@ -939,8 +939,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@expo-google-fonts/sofia-sans@0.4.3':
-    resolution: {integrity: sha512-bBB5y2dF8HpYSTG5/rRrhlk/M5/kA1eb60svQ3bUnqpQ433xxj/XSv9stWrSVbK6dzGoiaXwRYOjj//O4G5FNA==}
+  '@expo-google-fonts/chakra-petch@0.4.1':
+    resolution: {integrity: sha512-a0Lf+kHUO1UrCWTylvfssuoIpyoU+4ey8HoHmu0XSutFbq2FqkAGYChaiaHksQqayqv+X2R7cUKcBY+4zFqr1w==}
 
   '@expo/cli@58.1.27':
     resolution: {integrity: sha512-toeA/NxUA4BoWAHNY8+DshOSxmMNHEMpCUqA3c1TLYwmBqgeN5AKnCSzIRSRshqfAOQ+FrCgCFJ4R+Jq1WrmeA==}
@@ -4430,7 +4430,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@expo-google-fonts/sofia-sans@0.4.3': {}
+  '@expo-google-fonts/chakra-petch@0.4.1': {}
 
   '@expo/cli@58.1.27(@expo/dom-webview@58.0.2)(expo-constants@58.0.16(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.0))(typescript@5.9.3))(expo-font@58.0.12(expo@58.1.5)(react-native@0.88.2(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0))(expo@58.1.5)(react-dom@19.3.1(react@19.3.0))(react-native@0.88.2(@babel/core@7.29.21)(@types/react@19.3.4)(react@19.3.0))(react@19.3.0)(typescript@5.9.3)':
     dependencies:

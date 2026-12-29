@@ -602,5 +602,87 @@
     "coverageNotes": {
       "no-oslo": "Endast tåg och regionbussar; Ruters stadstrafik publiceras inte i Entur."
     }
+  },
+  "faq": {
+    "eyebrow": "Vanliga frågor",
+    "title": "Svar innan du reser.",
+    "subtitle": "Varför Interscope skapades, hur realtidsdata fungerar, hur din integritet skyddas och hur utvecklare kan bidra.",
+    "expandAll": "Visa alla",
+    "collapseAll": "Dölj alla",
+    "devPanelShow": "Visa bidrags- och API-detaljer",
+    "devPanelHide": "Dölj bidrags- och API-detaljer",
+    "devContributeTitle": "Bidra på GitHub",
+    "devContributeBody": "Öppna en issue för en ny region eller skicka en pull request med en adapter mot vårt delade UnifiedVehicle-schema i packages/shared-types.",
+    "devApiTitle": "Unified Transit API",
+    "devApiBody": "Hämta normaliserade fordon i realtid, linjer, hållplatser och OTP2-reseförslag via ett enhetligt REST + WebSocket-API.",
+    "categories": {
+      "all": "Alla",
+      "product": "Produkt & Ansvar",
+      "data": "Data & Karta",
+      "privacy": "Integritet & Mobil",
+      "developers": "Utvecklare"
+    },
+    "items": [
+      {
+        "id": "why-created",
+        "category": "product",
+        "q": "Varför skapades Interscope?",
+        "a": "Officiella kollektivtrafikappar visar ibland att en buss eller spårvagn kommer om 1 minut, men efter 3–4 minuter har inget dykt upp. Interscope visar direkt på kartan var fordonet faktiskt befinner sig i realtid."
+      },
+      {
+        "id": "replace-official",
+        "category": "product",
+        "q": "Ersätter Interscope officiella appar eller säljer biljetter?",
+        "a": "Nej. Interscope säljer inga biljetter, validerar inte biljetter och ersätter inte officiella operatörsappar som HSL, VR, Föli eller Nysse."
+      },
+      {
+        "id": "data-accuracy",
+        "category": "data",
+        "q": "Varifrån kommer realtidsdatan och är den 100 % exakt?",
+        "a": "Datan kommer från öppna offentliga källor som HSL / Digitransit (HFP v2 MQTT) och Fintraffic / Digitraffic (VR-tåg) under CC BY 4.0. GPS-bortfall, tunnlar (t.ex. tunnelbana) och driftstörningar kan fortfarande påverka precisionen."
+      },
+      {
+        "id": "satellite-live",
+        "category": "data",
+        "q": "Är satellit- och 3D-bilderna i realtid?",
+        "a": "Nej. Google Photorealistic 3D Tiles och satellitlager är arkiverade bilder. Endast kollektivtrafikfordonen uppdateras live."
+      },
+      {
+        "id": "locate-me",
+        "category": "privacy",
+        "q": "Spårar eller lagrar Locate Me min plats?",
+        "a": "Nej. Plats används bara när du själv trycker på Locate Me för att centrera kartan eller välja startpunkt. Ingen rörelsehistorik sparas."
+      },
+      {
+        "id": "coverage",
+        "category": "product",
+        "q": "Vilka städer och regioner stöds?",
+        "a": "Huvudstadsregionen (HSL) och VR:s tågtrafik är kärnan, tillsammans med växande stöd för andra finska städer (Waltti som Åbo, Tammerfors, Uleåborg) och nordiska öppna flöden."
+      },
+      {
+        "id": "performance-battery",
+        "category": "data",
+        "q": "Drar 3D-vy, POV/Chase och kartlägen batteri eller laggar de?",
+        "a": "På äldre enheter kan GPU-belastningen bli högre. Byt till ett lättare kartläge (OpenFreeMap Bright/Dark eller OSM) för bättre batteritid och flyt."
+      },
+      {
+        "id": "free-account",
+        "category": "privacy",
+        "q": "Är Interscope gratis och krävs ett konto?",
+        "a": "Ja, gratis för personligt bruk och utan krav på konto. Konto behövs endast för utvecklare som hanterar API-nycklar."
+      },
+      {
+        "id": "mobile-launch",
+        "category": "privacy",
+        "q": "När lanseras apparna för Android och iOS?",
+        "a": "React Native (Expo)-apparna är under aktiv utveckling. Webbappen är redo att användas redan nu."
+      },
+      {
+        "id": "developers-contribute",
+        "category": "developers",
+        "q": "För utvecklare: hur fungerar GitHub-bidrag, regionadaptrar och det enhetliga API:et?",
+        "a": "Interscope är en öppen monorepo med delade TypeScript-scheman. Fäll ut utvecklarpanelen nedan för länkar och exempelanrop."
+      }
+    ]
   }
 }
