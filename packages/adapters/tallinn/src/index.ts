@@ -83,13 +83,19 @@ export class TallinnGpsAdapter extends PollingTransitAdapter {
       id: 'tallinn-gps',
       region: options.region,
       bbox: options.bbox,
-      pollIntervalMs: options.pollIntervalMs ?? 3000,
+      pollIntervalMs: options.pollIntervalMs ?? 10_000,
     });
     this.url = options.url ?? 'https://transport.tallinn.ee/gps.txt';
   }
 
   protected async fetchVehicles(signal: AbortSignal): Promise<UnifiedVehicle[]> {
-    const text = await fetchText(this.url, { signal });
+    const text = await fetchText(this.url, {
+      signal,
+      headers: {
+        'User-Agent': 'InterscopeTransitTracker/0.1 (+https://github.com/hha297/Interscope)',
+        Accept: 'text/plain,*/*',
+      },
+    });
     const nowIso = new Date().toISOString();
     const out: UnifiedVehicle[] = [];
     for (const row of text.split(/\r?\n/)) {

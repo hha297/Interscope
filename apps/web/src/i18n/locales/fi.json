@@ -1,0 +1,688 @@
+{
+  "live": "Live",
+  "connecting": "Yhdistetään…",
+  "loadingCity": "Ladataan {{city}}…",
+  "searchPlaceholder": "Hae linjaa, reittiä tai määränpäätä…",
+  "noResults": "Ei aktiivisia linjoja haulla ”{{query}}”",
+  "toward": "Suuntaan {{dest}}",
+  "activeCount": "{{count}} ajossa",
+  "all": "Kaikki",
+  "modes": {
+    "bus": "Bussi",
+    "tram": "Raitiovaunu",
+    "metro": "Metro",
+    "train": "Juna",
+    "ferry": "Lautta"
+  },
+  "badgeModes": {
+    "bus": "Bussi",
+    "tram": "Ratikka",
+    "metro": "Metro",
+    "train": "Juna",
+    "ferry": "Lautta"
+  },
+  "displayLayers": "NÄKYMÄ & TASOT",
+  "mapStyle": "Karttatyyli",
+  "mapStyles": {
+    "street": "Katu",
+    "dark": "Tumma",
+    "satellite": "Satelliitti"
+  },
+  "satelliteArchivedNote": "Satelliittikuva on arkistoitu (ei reaaliaikainen). Vain ajoneuvot ovat reaaliaikaisia.",
+  "vehicleStyle": "Ajoneuvotyyli",
+  "vehicleStyles": {
+    "auto": "Auto",
+    "3d": "3D-malli",
+    "icon2d": "2D-ikoni",
+    "illustration2d": "2D-ajoneuvo"
+  },
+  "illustrationNote": "Vektorikuvituksia ylhäältä (oikeita valokuvia ei saatavilla).",
+  "routeBadges": "Linjatunnukset",
+  "routeBadgesDesc": "Näytä linjat kaikilla zoomaustasoilla",
+  "undergroundLines": "Maanalaiset linjat",
+  "undergroundLinesDesc": "Himmeä tyyli metrotunneleille",
+  "perspective3d": "3D-perspektiivi",
+  "perspective3dDesc": "Kallista kamera 52° kulmaan",
+  "zoomLabel": "Zoom {{value}}",
+  "readout3dBadges": "3D + tunnukset",
+  "readout2dVehicles": "2D-ajoneuvot",
+  "readout2dIcons": "2D-ikonit",
+  "readoutBadgesOnly": "Vain tunnukset",
+  "models": {
+    "bus_standard": "Kaupunkibussi (12m)",
+    "bus_articulated": "Nivelrunkobussi (18m)",
+    "bus_double_decker": "Kaksikerrosbussi",
+    "tram_module": "Nivelraitiovaunu",
+    "metro_car": "Metrojuna",
+    "train_car": "Junayksikkö",
+    "ferry": "Matkustajalautta"
+  },
+  "currentStop": "Nykyinen pysäkki",
+  "nextStop": "Seuraava pysäkki",
+  "speed": "Nopeus",
+  "schedule": "Aikataulu",
+  "onTime": "Aikataulussa",
+  "heading": "Suunta",
+  "vehicle": "Kalusto",
+  "follow": "Seuraa",
+  "following": "Seurataan",
+  "pov": "POV",
+  "exitPov": "Poistu POV",
+  "simulatedPov": "SIMULOITU POV",
+  "simulatedPovSub": "GPS + 3D-kartta (ei suoraa videokuvaa)",
+  "rotateWithHeading": "Käännä karttaa kulkusuuntaan",
+  "chase": "Seuraa läheltä",
+  "satelliteRoadView": "Satelliittinäkymä kadulle",
+  "asphaltView": "Asfaltti",
+  "showRoadmap": "Näytä reitti",
+  "hideRoadmap": "Piilota reitti",
+  "tickets": "Liput ↗",
+  "routeRoadmap": "REITTIKARTTA",
+  "stopsCount": "{{count}} pysäkkiä",
+  "officialShape": "Virallinen reitti",
+  "stopOrder": "Pysäkkijärjestys",
+  "now": "Nyt",
+  "underground": "Maanalainen",
+  "loadingRoute": "Ladataan reittiä ja pysäkkejä…",
+  "lightTheme": "Vaihda vaaleaan karttaan",
+  "darkTheme": "Vaihda tummaan karttaan",
+  "myLocation": "Oma sijainti",
+  "locating": "Paikannetaan…",
+  "recenterCity": "Keskitä kohteeseen {{city}}",
+  "locationDenied": "Sijaintilupa estetty. Salli sijainti selaimen asetuksista.",
+  "locationUnavailable": "Nykyistä sijaintia ei saatu.",
+  "aboutEyebrow": "TIETOA INTERSCOPESTA",
+  "aboutTitle": "Reaaliaikainen 3D-joukkoliikenne",
+  "aboutBody": "Seuraa busseja, raitiovaunuja, metroa, junia ja lauttoja reaaliajassa. Interscope ei myy matkalippuja.",
+  "aboutAttribution": "Lähdetiedot: HSL / Digitransit · Fintraffic / Digitraffic (CC BY 4.0) · Karttapohja: OpenFreeMap / © OpenStreetMap · Ilmakuvat: © Esri, © Mapbox, Helsingin kaupunki (CC BY 4.0).",
+  "unifiedApiDocs": "API-dokumentaatio",
+  "hslTickets": "HSL-liput ↗",
+  "vrTickets": "VR-liput ↗",
+  "cityPicker": {
+    "eyebrow": "MISSÄ ASUT?",
+    "title": "Valitse kaupunkisi",
+    "subtitle": "Valitse maa, alue ja kaupunki nähdäksesi kaikki alueen reaaliaikaiset ajoneuvot.",
+    "country": "Maa",
+    "region": "Alue",
+    "city": "Kaupunki / kunta (valinnainen)",
+    "selectCountry": "Valitse maa",
+    "selectRegion": "Valitse alue",
+    "countryFirst": "Valitse ensin maa",
+    "allCitiesOptional": "Kaikki alueen kaupungit (valinnainen)",
+    "regionFirst": "Valitse ensin alue",
+    "searchCountry": "Hae maata…",
+    "searchRegion": "Hae aluetta…",
+    "searchCity": "Hae kaupunkia…",
+    "noCountry": "Ei vastaavia maita",
+    "noRegion": "Ei vastaavia alueita",
+    "noCity": "Ei vastaavia kaupunkeja",
+    "regionsAvailable_one": "{{count}} alue saatavilla",
+    "regionsAvailable_other": "{{count}} aluetta saatavilla",
+    "activeShort": "{{count}} ajossa",
+    "live": "Live",
+    "partial": "Osittainen",
+    "simulated": "Simuloitu",
+    "loading": "Ladataan maita ja alueita…",
+    "errorPrefix": "Yhteys taustapalvelimeen epäonnistui",
+    "useMyLocation": "Käytä sijaintiani",
+    "skip": "Ohita",
+    "showLiveTransit": "Näytä liikenne"
+  },
+  "shell": {
+    "backToHome": "Takaisin etusivulle",
+    "onThisPage": "TÄLLÄ SIVULLA",
+    "lastUpdated": "Päivitetty:",
+    "questionsContact": "Kysyttävää? Ota yhteyttä",
+    "light": "Vaalea",
+    "dark": "Tumma",
+    "legalSupport": "Ehdot & Tuki",
+    "terms": "Käyttöehdot",
+    "privacy": "Tietosuojaseloste",
+    "dataAttribution": "Datalähteet",
+    "support": "Tuki",
+    "developers": "Kehittäjille",
+    "apiDocs": "Unified API (v1)",
+    "apiKeys": "API-avaimet",
+    "contactB2B": "Yhteystiedot & B2B",
+    "contactNote": "API-käyttö, datakumppanuudet tai tuki — jätä sähköpostisi aloittaaksesi.",
+    "emailPlaceholder": "nimi@yritys.fi",
+    "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+    "copyright": "© 2026 Interscope · Vain visualisointipalvelu — liput myyvät liikennöitsijät.",
+    "sections": {
+      "terms": "Käyttöehdot",
+      "privacy": "Tietosuoja",
+      "contact": "Yhteystiedot & B2B",
+      "api": "API-dokumentaatio",
+      "keys": "API-avaimet"
+    }
+  },
+  "landing": {
+    "nav": {
+      "features": "Ominaisuudet",
+      "coverage": "Alueet",
+      "api": "API",
+      "mobile": "Mobiilisovellus",
+      "openMap": "Avaa kartta"
+    },
+    "hero": {
+      "eyebrow": "REAALIAIKAINEN 3D-JOUKKOLIIKENNE",
+      "title": "Seuraa kaupunkiliikennettä reaaliaikaisessa 3D:ssä.",
+      "subtitle": "Näe bussit, raitiovaunut, metro, junat ja lautat oikealla kartalla kevyillä 3D-malleilla, virallisilla reiteillä ja sulavalla liikkeellä.",
+      "primaryCta": "Avaa koko 3D-kartta",
+      "secondaryCta": "Selaa alueita",
+      "disclaimer": "Vain reaaliaikainen visualisointipalvelu. Viralliset liput myydään liikennöitsijöiden omista kanavista."
+    },
+    "preview": {
+      "liveLabel": "LIVE",
+      "connecting": "Yhdistetään",
+      "openFull": "Avaa koko kartta",
+      "hint": "Interaktiivinen esikatselu — liikuta, kallista tai valitse ajoneuvo"
+    },
+    "stats": {
+      "countries": "Maata",
+      "regions": "Liikennealuetta",
+      "cities": "Kaupunkia",
+      "modes": "Liikennemuotoa"
+    },
+    "features": {
+      "eyebrow": "SELKEÄ & NOPEA",
+      "title": "Kaikki reaaliaikaisen liikenteen seurantaan",
+      "items": [
+        {
+          "title": "Kevyet 3D-ajoneuvot",
+          "body": "Tunnistettavat bussit, nivelraitiovaunut, metrojunat, junat ja lautat varjoineen ja väreineen."
+        },
+        {
+          "title": "Viralliset reittikartat",
+          "body": "Tarkat katu- ja raidegeometriat pysäkkeineen sekä reaaliaikainen etenemispiste."
+        },
+        {
+          "title": "Seuranta & simuloitu POV",
+          "body": "Seuraa ajoneuvoa sulavasti tai katso etenemissuuntaan simuloidusta GPS-näkymästä."
+        },
+        {
+          "title": "Katu, Tumma & Satelliitti",
+          "body": "Vaihda karttatyyliä hetkessä menettämättä kameraa tai reittiä. Tukee tarkkoja ilmakuvia."
+        },
+        {
+          "title": "Maanalaiset linjat",
+          "body": "Tunneleissa kulkevat metrojunat piirretään läpikuultavina selkeyden vuoksi."
+        },
+        {
+          "title": "Yhtenäinen API",
+          "body": "Yksi normalisoitu REST- ja WebSocket-rajapinta suodatuksella, järjestelyllä ja sivutuksella."
+        }
+      ]
+    },
+    "coverage": {
+      "eyebrow": "LIVE-VERKOSTO",
+      "title": "Valitse kaupunki ja avaa kartta",
+      "subtitle": "Käynnistä koko 3D-kartta suoraan haluamassasi kaupungissa Suomessa, Virossa tai Norjassa.",
+      "viewAll": "Näytä maa",
+      "regionOne": "alue",
+      "regionOther": "aluetta"
+    },
+    "mobile": {
+      "eyebrow": "MOBIILISOVELLUS",
+      "title": "Interscope Androidille ja iOS:lle",
+      "subtitle": "Natiivi mobiilisovellus paikallisella 3D-moottorilla, suosikkipysäkeillä ja häiriöilmoituksilla.",
+      "inDev": "Kehityksessä",
+      "playTop": "TULOSSA PIAN",
+      "playMain": "Google Play",
+      "appTop": "TULOSSA PIAN",
+      "appMain": "App Store",
+      "noticeTitle": "Mobiilisovellus on kehityksessä",
+      "noticeBody": "Android (Google Play)- ja iOS (App Store) -sovelluksemme ovat parhaillaan kehityksessä ja huollossa. Voit käyttää koko 3D-karttaa selaimessa jo nyt.",
+      "noticeAction": "Avaa koko 3D-kartta",
+      "close": "Sulje"
+    },
+    "apiSection": {
+      "eyebrow": "KEHITTÄJÄALUSTA",
+      "title": "Yksi yhtenäinen API kaikille maille",
+      "subtitle": "Alueelliset adapterit on eriytetty taustalla, joten sovelluksesi käyttää yhtä selkeää skeemaa.",
+      "cta": "Lue API-dokumentaatio"
+    },
+    "contribute": {
+      "eyebrow": "AVOIN LÄHDEKOODI · KEHITYKSESSÄ",
+      "title": "Auta kehittämään Interscopea GitHubissa",
+      "body": "Interscope on vielä aktiivisessa kehitysvaiheessa — joistakin kaupungeista, reiteistä ja ominaisuuksista voi puuttua tietoja tai niissä voi olla virheitä. Pull requestit, bugiraportit, uudet adapterit ja käännökset ovat erittäin tervetulleita.",
+      "cta": "Osallistu GitHubissa",
+      "issuesCta": "Ilmoita virheestä"
+    },
+    "footer": {
+      "tagline": "Reaaliaikaista 3D-joukkoliikenteen visualisointia tarkasti ja globaalisti."
+    }
+  },
+  "contact": {
+    "eyebrow": "B2B · KUMPPANUUDET · TUKI",
+    "title": "Ota yhteyttä Interscopeen",
+    "subtitle": "Kysy kaupallisesta API-käytöstä, kaupunkikohtaisista integraatioista, datakumppanuuksista, tuesta tai GDPR-pyynnöistä.",
+    "topicLabel": "Miten voimme auttaa?",
+    "topics": [
+      "B2B / Kaupallinen API",
+      "Datakumppanuus",
+      "Tekninen tuki",
+      "Bugiraportti",
+      "GDPR / Tietosuoja",
+      "Muu"
+    ],
+    "emailLabel": "Sähköpostisi *",
+    "emailPlaceholder": "nimi@yritys.fi",
+    "companyLabel": "Yritys / organisaatio (valinnainen)",
+    "companyPlaceholder": "Transit Lab Oy",
+    "messageLabel": "Viesti *",
+    "messagePlaceholder": "Tarvittavat alueet, API-volyymi, tukikysymys tai palaute…",
+    "errEmailRequired": "Anna sähköpostiosoitteesi.",
+    "errEmailInvalid": "Anna kelvollinen sähköpostiosoite.",
+    "errMessageRequired": "Kirjoita lyhyt viesti ennen lähettämistä.",
+    "sendBtn": "Lähetä sähköpostilla",
+    "copyBtn": "Kopioi viesti",
+    "copiedBtn": "Kopioitu ✓",
+    "draftSuccess": "Sähköpostiohjelmasi avaa esitäytetyn luonnoksen osoitteeseen {{email}}. Jos mitään ei auennut, klikkaa “Kopioi viesti” ja lähetä se suoraan."
+  },
+  "auth": {
+    "eyebrow": "KEHITTÄJÄPORTAALI",
+    "title": "Kirjaudu Interscopeen",
+    "subtitle": "Luo ja hallinnoi suojattuja API-avaimia (is_live_…) reaaliaikaisiin 3D-joukkoliikennerajapintoihin.",
+    "github": "Jatka GitHub-tilillä",
+    "githubPending": "Siirrytään GitHubiin…",
+    "google": "Jatka Google-tilillä",
+    "googlePending": "Siirrytään Googleen…",
+    "divider": "tai jatka sähköpostilla",
+    "emailPlaceholder": "kehittaja@esimerkki.fi",
+    "sendLink": "Lähetä kirjautumislinkki",
+    "sending": "Lähetetään…",
+    "linkSent": "Kirjautumislinkki lähetetty! Tarkista sähköpostisi jatkaaksesi.",
+    "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+    "securityNote": "HMAC-SHA256-tiivistetty · Avain näytetään kerran · Ei koskaan selkokielisenä",
+    "configEyebrow": "MÄÄRITYS PUUTTUU",
+    "configTitle": "Supabasea ei ole määritetty",
+    "checking": "Tarkistetaan istuntoa…",
+    "signedIn": "KIRJAUTUNUT",
+    "dashboardTitle": "API-avaimet",
+    "signOut": "Kirjaudu ulos",
+    "keyNamePlaceholder": "Avaimen nimi (esim. Helsinki Dashboard)",
+    "keyNameRequired": "Anna API-avaimelle nimi.",
+    "createKey": "Luo API-avain",
+    "creatingKey": "Luodaan…",
+    "copyWarning": "Kopioi tämä API-avain nyt — sitä ei näytetä enää uudelleen:",
+    "copyKey": "Kopioi avain",
+    "copiedKey": "Kopioitu ✓",
+    "yourKeys": "Omat avaimesi",
+    "noKeys": "Ei API-avaimia vielä. Luo ensimmäinen Sandbox-avaimesi yllä.",
+    "colName": "Nimi",
+    "colPrefix": "Etuliite",
+    "colTier": "Taso",
+    "colStatus": "Tila",
+    "colCreated": "Luotu",
+    "statusActive": "Aktiivinen",
+    "statusRevoked": "Peruutettu",
+    "revoke": "Peruuta"
+  },
+  "terms": {
+    "eyebrow": "KÄYTTÖEHDOT",
+    "title": "Käyttöehdot",
+    "date": "28.12.2026",
+    "lead": "Nämä käyttöehdot koskevat Interscope-verkkosivuston, reaaliaikaisen 3D-joukkoliikennenäkymän, mobiilisovellusten ja kehittäjärajapintojen käyttöä. Käyttämällä palvelua hyväksyt nämä ehdot.",
+    "notice": "Huomautus: Tämä teksti tarjoaa selkeän kuvauksen kehittyvän avoimen lähdekoodin palvelun ehdoista eikä ole muodollista oikeudellista neuvontaa.",
+    "b2bLink": "B2B-yhteydenottolomake",
+    "toc": {
+      "acceptance": "1. Hyväksyminen ja soveltamisala",
+      "nonGoals": "2. Ei lipunmyynti- tai turvallisuuspalvelu",
+      "accounts": "3. Tilit ja API-avaimet",
+      "acceptableUse": "4. Sallittu käyttö",
+      "accuracy": "5. Reaaliaikadatan vastuunrajoitus",
+      "attribution": "6. Datalähteet ja attribuutiot",
+      "ip": "7. Immateriaalioikeudet ja avoin lähdekoodi",
+      "liability": "8. Vastuunrajoitus",
+      "termination": "9. Käytön keskeytys ja päättäminen",
+      "law": "10. Sovellettava laki ja muutokset",
+      "contact": "11. Yhteystiedot"
+    }
+  },
+  "privacy": {
+    "eyebrow": "TIETOSUOJA & GDPR",
+    "title": "Tietosuojaseloste",
+    "date": "28.12.2026",
+    "note": "Laadittu EU:n yleisen tietosuoja-asetuksen (GDPR 2016/679) ja Suomen tietosuojalain (1050/2018) mukaisesti.",
+    "lead": "Interscope noudattaa tietojen minimoinnin periaatetta. Emme myy henkilötietoja, emme käytä mainosseurantaa ja karttaa voi käyttää ilman tiliä.",
+    "toc": {
+      "controller": "1. Rekisterinpitäjä",
+      "dataCollected": "2. Käsiteltävät tiedot",
+      "legalBases": "3. Tarkoitukset ja oikeusperusteet",
+      "location": "4. Sijaintitiedot ja selaimen tallennus",
+      "processors": "5. Käsittelijät ja tiedonsiirrot",
+      "retention": "6. Säilytysaika ja poistaminen",
+      "security": "7. Tietoturvatoimenpiteet",
+      "rights": "8. Rekisteröidyn oikeudet",
+      "children": "9. Lasten tietosuoja",
+      "updates": "10. Muutokset ja yhteystiedot"
+    }
+  },
+  "preview": {
+    "loadingRoute": "Ladataan reittiä…",
+    "routeUnavailable": "Reittigeometriaa ei ole saatavilla tälle ajoneuvolle",
+    "feedUnavailable": "Datalähde ei ole saatavilla: {{error}}",
+    "clearSelection": "Poista ajoneuvon valinta",
+    "clearTitle": "Poista valinta",
+    "stopsInline": "{{count}} pysäkkiä"
+  },
+  "viewerAria": {
+    "changeCity": "Vaihda kaupunki tai alue",
+    "clearSearch": "Tyhjennä haku",
+    "displayLayers": "Näkymä & tasot",
+    "tiltTo2d": "Vaihda 2D-ylhäältänäkymään",
+    "tiltTo3d": "Vaihda 3D-kaltevaan näkymään",
+    "tiltTitle3d": "2D / 3D-kallistus (nyt 3D)",
+    "tiltTitle2d": "2D / 3D-kallistus (nyt 2D)",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "resetNorth": "Suuntaa pohjoiseen",
+    "aboutSources": "Tietoja & datalähteet"
+  },
+  "apiDocs": {
+    "eyebrow": "KEHITTÄJÄDOKUMENTAATIO",
+    "title": "Unified Transit API (v1)",
+    "lead": "Yksi normalisoitu REST- ja WebSocket-sopimus kaikille liitetyille maille ja liikennöitsijöille. Alueelliset adapterit on eriytetty taustalla, joten kaikki sovellukset käyttävät samaa JSON-skeemaa.",
+    "wipTitle": "Kehitysvaiheessa",
+    "wipBody": "Tämä alusta ja API-määritys kehittyvät aktiivisesti. Ilmoita puutteista tai virheistä:",
+    "baseUrlLabel": "Perus-URL (paikallinen kehitys)",
+    "wsUrlLabel": "Reaaliaikainen WebSocket",
+    "toc": {
+      "overview": "Yleiskatsaus",
+      "authentication": "Tunnistautuminen & API-avaimet",
+      "quickstart": "Pika-aloitus",
+      "endpoints": "REST-päätepisteet",
+      "filtering": "Suodatus, järjestely & sivutus",
+      "schema": "Yhtenäinen ajoneuvoskeema",
+      "websocket": "WebSocket-virta",
+      "freshness": "Tuoreus & virheet",
+      "sources": "Datalähteet & attribuutiot",
+      "roadmap": "Tiekartta & osallistuminen"
+    },
+    "h": {
+      "auth": "Tunnistautuminen & API-avaimet",
+      "quickstart": "Pika-aloitus",
+      "endpoints": "REST-päätepisteet",
+      "filtering": "Suodatus, järjestely & sivutus",
+      "schema": "Yhtenäinen ajoneuvoskeema",
+      "websocket": "WebSocket-virta",
+      "freshness": "Tuoreuden elinkaari & virheet",
+      "sources": "Datalähteet & attribuutiot",
+      "roadmap": "Tiekartta & osallistuminen"
+    },
+    "p": {
+      "authCurrent": "Paikallisen taustapalvelimen julkiset päätepisteet eivät vielä vaadi API-avainta. Datalähteiden avaimet säilytetään tiukasti backendin .env-tiedostossa eikä niitä paljasteta asiakkaille.",
+      "authPlanned": "Suunniteltu kaupalliseen API:in (vaihe 3): tiivistetyt API-avaimet PostgreSQL:ssä, tasokohtaiset nopeusrajoitukset, avainten kierto ja allekirjoitetut WebSocket-tokenit.",
+      "quickstart": "Hae reaaliaikaiset ajoneuvot Helsingistä tai koko Suomesta yhdellä HTTP-pyynnöllä.",
+      "filtering": "Kaikki listauspäätepisteet tukevat yhtenäisiä kyselyparametreja suodatukseen, järjestelyyn ja sivutukseen.",
+      "schema": "Puuttuvat kentät merkitään aina arvolla null. Interscope ei koskaan keksi GPS-koordinaatteja, nopeuksia tai myöhästymisiä.",
+      "websocket": "Yhdistä kerran osoitteeseen /api/v1/realtime ja tilaa vain tarvitsemasi alue. Alueelliset workerit käynnistyvät tarvittaessa ja sammuvat turvallisesti tyhjäkäynnillä.",
+      "freshness": "Jokaisen ajoneuvon tila päivittyy deterministisesti aikaleiman perusteella, jotta vanhentunutta tietoa ei näytetä reaaliaikaisena.",
+      "contributing": "Projekti on avointa lähdekoodia ja kehittyy edelleen. Osallistu tai ilmoita virheestä:"
+    },
+    "col": {
+      "method": "Metodi",
+      "path": "Polku",
+      "description": "Kuvaus",
+      "parameter": "Parametri",
+      "endpoints": "Päätepisteet",
+      "example": "Arvot / Esimerkki",
+      "region": "Alue / Maa",
+      "adapter": "Syöte & adapteri",
+      "license": "Lisenssi"
+    }
+  },
+  "termsFull": {
+    "s2Title": "2. Vain visualisointipalvelu — ei lipunmyynti- tai turvallisuuspalvelu",
+    "s2p1": "Interscope on itsenäinen joukkoliikenteen visualisointialusta. Emme myy matkalippuja, käsittele maksuja, liikennöi ajoneuvoja emmekä korvaa virallisia reittioppaita tai häiriötiedotteita. Linkit virallisiin lippukauppoihin ovat vain mukavuussyistä.",
+    "s2p2": "Älä luota pelkästään Interscopeen aikakriittisissä vaihdoissa, hätätilanteissa tai navigoinnissa ajaessasi. Tarkista aikataulut ja poikkeukset aina suoraan liikennöitsijältä.",
+    "s3Title": "3. Tilit ja kehittäjä-API-avaimet",
+    "s3p1": "Julkisen 3D-kartan katselu ei vaadi tiliä. API-avainten luominen tai suosikkipysäkkien synkronointi vaatii kirjautumisen (GitHub, Google tai sähköpostilinkki).",
+    "s3items": [
+      "Vastaat tilillesi myönnettyjen API-avainten luottamuksellisuudesta.",
+      "API-avaimet tallennetaan vain kryptografisina tiivisteinä ja näytetään kerran luonnin yhteydessä. Älä koskaan upota salaisia avaimia julkiseen koodiin.",
+      "Sinun tulee noudattaa nopeusrajoituksia, attribuutiovaatimuksia ja käyttöehtoja.",
+      "Jos epäilet väärinkäyttöä, peruuta tai vaihda avain välittömästi."
+    ],
+    "s4Title": "4. Sallittu käyttö",
+    "s4p1": "Sitoudut olemaan:",
+    "s4items": [
+      "Kiertämättä nopeusrajoituksia, tunnistautumista tai pääsynhallintaa.",
+      "Tekemättä palvelunestohyökkäyksiä tai luvatonta kuormitustestausta.",
+      "Käyttämättä palvelua lain tai avoimen datan lisenssien vastaisesti.",
+      "Esittämättä dataa virallisena liikennöitsijän telemetriana tai poistamatta lähdemerkintöjä.",
+      "Lataamatta haitallisia tai oikeuksia loukkaavia tiedostoja tallennustilaan."
+    ],
+    "s5Title": "5. Reaaliaikadatan vastuunrajoitus",
+    "s5p1": "Ajoneuvojen sijainnit, suunnat, nopeudet, viiveet ja reitit kootaan kolmannen osapuolen syötteistä. Viiveiden, GPS-virheiden tai katkosten vuoksi emme takaa jatkuvaa saatavuutta tai virheettömyyttä.",
+    "s5p2": "Simuloitu POV-tila on GPS:n ja 3D-kartan perusteella muodostettu näkymä — ei suoraa videokuvaa. Satelliittikuvat ovat arkistoituja ilmakuvia eivätkä reaaliaikaisia.",
+    "s6Title": "6. Datalähteet ja avoimen datan attribuutiot",
+    "s6p1": "Interscope hyödyntää avoimia joukkoliikenne- ja kartta-aineistoja. Käyttäessäsi palvelua tai API:a sinun tulee säilyttää vaaditut lähdemerkinnät:",
+    "s6colProvider": "Tarjoaja / Aineisto",
+    "s6colScope": "Kattavuus",
+    "s6colLicense": "Lisenssi / Attribuutio",
+    "s6p2": "Kolmannen osapuolen liikennöitsijöiden nimet, linjatunnukset ja logot ovat omistajiensa tavaramerkkejä.",
+    "s7Title": "7. Immateriaalioikeudet ja avoin lähdekoodi",
+    "s7p1": "Avoimen lähdekoodin osia koskevat GitHub-repositorion lisenssit. Interscope-brändi, logo ja kaupallinen infrastruktuuri ovat suojattua omaisuutta.",
+    "s8Title": "8. Vastuunrajoitus",
+    "s8p1": "PALVELU TARJOTAAN ”SELLAISENA KUIN SE ON” JA ”SAATAVUUDEN MUKAAN” ILMAN MINKÄÄNLAISIA TAKUITA.",
+    "s8p2": "Interscope ja sen kehittäjät eivät lain sallimissa rajoissa vastaa välillisistä vahingoista, myöhästyneistä vaihdoista tai tietojen katoamisesta. Pakottavaa EU- tai Suomen kuluttajansuojalainsäädäntöä ei rajoiteta.",
+    "s9Title": "9. Käytön keskeytys ja päättäminen",
+    "s9p1": "Voimme keskeyttää tai peruuttaa ehtoja rikkovien tilien tai avainten pääsyn. Voit pyytää tilin poistoa milloin tahansa osoitteesta interscope.map@gmail.com.",
+    "s10Title": "10. Sovellettava laki ja muutokset",
+    "s10p1": "Näihin ehtoihin sovelletaan Suomen lakia rajoittamatta EU:n pakottavaa kuluttajansuojaa. Päivitetyt ehdot julkaistaan tällä sivulla uuden päivämäärän kera.",
+    "s11Title": "11. Yhteystiedot",
+    "s11p1": "Oikeudellisiin ilmoituksiin, attribuutiokysymyksiin tai kaupallisiin API-kyselyihin vastaa interscope.map@gmail.com tai"
+  },
+  "privacyFull": {
+    "s2Title": "2. Käsiteltävät tietoryhmät",
+    "s2items": [
+      "Tili- ja kirjautumistiedot (valinnainen): GitHub-, Google- tai sähköpostikirjautumisessa Supabase Auth käsittelee sähköpostin, tunnisteen ja perustiedot.",
+      "API-avainten metatiedot: avaimen nimi, etuliite (is_live_…), HMAC-SHA256-tiiviste, taso, nopeusraja, aikaleimat ja peruutustila. Raaka-avainta ei koskaan tallenneta.",
+      "Tallennetut asetukset ja suosikkipysäkit: kirjautuneet voivat tallentaa suosikkipysäkkejä tietokantaan. Vieraiden asetukset pysyvät vain selaimessa.",
+      "Tekniset lokit ja tietoturvalokit: IP-osoite, selain, aikaleima ja pyynnön polku luotettavuuden ja väärinkäytön eston vuoksi.",
+      "Tuki- ja B2B-yhteydenotot: vapaaehtoisesti lähetetyt viestit osoitteeseen interscope.map@gmail.com tai lomakkeella."
+    ],
+    "s3Title": "3. Tarkoitukset ja GDPR-oikeusperusteet",
+    "s3colActivity": "Käsittelytoimi",
+    "s3colPurpose": "Tarkoitus",
+    "s3colBasis": "Oikeusperuste (GDPR art. 6)",
+    "s4Title": "4. Sijaintitiedot ja selaimen paikallinen tallennus (ePrivacy)",
+    "s4p1": "Emme käytä mainosevästeitä tai seurantapikseleitä. Käytössä on vain välttämätön toiminnallinen tallennus:",
+    "s4items": [
+      "interscope.language.v1, interscope.siteTheme.v1, interscope.selectedLocation.v1 — muistavat kielen, teeman ja viimeksi avatun kaupungin.",
+      "interscope.userLocation.v1 — tallentaa myönnetyn GPS-sijainnin vain omalle laitteellesi, ei koskaan tietokantaamme.",
+      "Supabase Auth -istuntoevästeet — välttämättömiä kehittäjäportaaliin (/api/keys) kirjautuneena pysymiseen."
+    ],
+    "s5Title": "5. Alikäsittelijät ja tiedonsiirrot",
+    "s5p1": "Teknisiä pyyntöjä välitetään suoraan näille palveluntarjoajille:",
+    "s5items": [
+      "Supabase — tunnistautuminen, PostgreSQL, Storage, Realtime ja Edge Functions (EU — Irlanti / eu-west-1).",
+      "Google / GitHub OAuth — vain jos valitset kirjautumisen kyseisellä palvelulla.",
+      "Karttalaattojen tarjoajat — OpenFreeMap, Helsingin kaupunki, Esri ja/tai Mapbox vastaanottavat tavallisia karttapyyntöjä (IP, zoom/koordinaatit)."
+    ],
+    "s5p2": "Jos tietoja käsitellään ETA-alueen ulkopuolella, käytetään EU:n vastaavuuspäätöksiä tai vakiosopimuslausekkeita (SCC).",
+    "s6Title": "6. Säilytysaika ja poistaminen",
+    "s6items": [
+      "Tilit, API-avaimet ja suosikkipysäkit: säilytetään kunnes ne peruutetaan tai tili poistetaan (cascade-poisto).",
+      "Tietoturva- ja käyttölokit: säilytetään vain lyhyen ajan vianetsintään ja suojaukseen.",
+      "Tuki-/B2B-viestit: säilytetään vain asian käsittelyn tai lakisääteisten velvoitteiden vaatiman ajan."
+    ],
+    "s7Title": "7. Tietoturvatoimenpiteet",
+    "s7p1": "Käytämme TLS/HTTPS-salausta, Row Level Security (RLS) -sääntöjä jokaisessa käyttäjätaulussa, HMAC-SHA256-tiivistystä API-avaimille ja tiukkaa jakoa julkisten sekä palvelinavainten välillä. Ilmoita haavoittuvuuksista osoitteeseen interscope.map@gmail.com.",
+    "s8Title": "8. GDPR-oikeutesi",
+    "s8p1": "Sinulla on GDPR:n (art. 15–22) mukaisesti oikeus:",
+    "s8items": [
+      "Saada kopio omista henkilötiedoistasi.",
+      "Oikaista virheelliset tai puutteelliset tiedot.",
+      "Poistaa tilisi ja tietosi (”oikeus tulla unohdetuksi”).",
+      "Rajoittaa tai vastustaa oikeutettuun etuun perustuvaa käsittelyä.",
+      "Saada tietosi siirrettävässä koneluettavassa muodossa.",
+      "Peruuttaa suostumuksesi (esim. sijainti) milloin tahansa.",
+      "Tehdä valitus valvontaviranomaiselle (Suomessa: Tietosuojavaltuutetun toimisto — tietosuoja.fi)."
+    ],
+    "s9Title": "9. Lasten tietosuoja",
+    "s9p1": "Emme tietoisesti kerää tilitietoja alle 13-vuotiailta lapsilta (tai jäsenvaltion vähimmäisikää nuoremmilta). Ota yhteyttä, jos epäilet tällaisen tilin olemassaoloa.",
+    "s10Title": "10. Muutokset ja yhteystiedot",
+    "s10p1": "Päivitämme tätä selostetta tarvittaessa ja merkitsemme muutospäivän sivun yläosaan. Yhteydenotot: interscope.map@gmail.com."
+  },
+  "countryDir": {
+    "eyebrow": "MAAHAKEMISTO",
+    "subtitle_one": "{{count}} liikennealue saatavilla · Reaaliaikainen visualisointi",
+    "subtitle_other": "{{count}} liikennealuetta saatavilla · Reaaliaikainen visualisointi",
+    "searchPlaceholder": "Hae aluetta, liikennöitsijää tai kaupunkia…",
+    "noResults": "Ei vastaavia alueita tai kaupunkeja.",
+    "otherCountries": "MUUT MAAT",
+    "live": "Live",
+    "partial": "Osittainen",
+    "simulated": "Simuloitu",
+    "allInRegion": "Koko alue"
+  },
+  "catalog": {
+    "countries": {
+      "FI": "Suomi",
+      "EE": "Viro",
+      "NO": "Norja"
+    },
+    "regions": {
+      "fi-hsl": "Pääkaupunkiseutu (HSL)",
+      "fi-tampere": "Tampereen seutu (Nysse)",
+      "fi-turku": "Turun seutu (Föli)",
+      "fi-rail": "Suomen rautatiet (VR)",
+      "fi-oulu": "Oulun seutu (OSL)",
+      "fi-jyvaskyla": "Jyväskylän seutu (Linkki)",
+      "fi-vaasa": "Vaasan seutu (Lifti)",
+      "fi-rovaniemi": "Rovaniemi (Linkkari)",
+      "fi-kuopio": "Kuopion seutu (Vilkku)",
+      "fi-lahti": "Lahden seutu (LSL)",
+      "fi-joensuu": "Joensuun seutu (Jojo)",
+      "fi-lappeenranta": "Lappeenrannan seutu (Jouko)",
+      "fi-hameenlinna": "Hämeenlinnan joukkoliikenne",
+      "fi-kotka": "Kotkan seutu",
+      "fi-kouvola": "Kouvola (Koutsi)",
+      "fi-mikkeli": "Mikkelin joukkoliikenne",
+      "fi-pori": "Porin seutu (Porin Linjat)",
+      "fi-rauma": "Rauman joukkoliikenne",
+      "fi-salo": "Salo (Paikku)",
+      "fi-kajaani": "Kajaanin joukkoliikenne",
+      "ee-tallinn": "Tallinnan joukkoliikenne",
+      "no-bergen": "Bergenin seutu (Skyss)",
+      "no-trondheim": "Trondheimin seutu (AtB)",
+      "no-stavanger": "Stavanger & Sandnes (Kolumbus)",
+      "no-oslo": "Oslon seutu"
+    },
+    "areas": {
+      "uusimaa": "Uusimaa",
+      "pirkanmaa": "Pirkanmaa",
+      "southwest-finland": "Varsinais-Suomi",
+      "nationwide": "Valtakunnallinen",
+      "north-ostrobothnia": "Pohjois-Pohjanmaa",
+      "central-finland": "Keski-Suomi",
+      "ostrobothnia": "Pohjanmaa",
+      "lapland": "Lappi",
+      "north-savo": "Pohjois-Savo",
+      "paijat-hame": "Päijät-Häme",
+      "north-karelia": "Pohjois-Karjala",
+      "south-karelia": "Etelä-Karjala",
+      "kanta-hame": "Kanta-Häme",
+      "kymenlaakso": "Kymenlaakso",
+      "south-savo": "Etelä-Savo",
+      "satakunta": "Satakunta",
+      "kainuu": "Kainuu",
+      "harju-county": "Harjumaa",
+      "vestland": "Vestland",
+      "trondelag": "Trøndelag",
+      "rogaland": "Rogaland",
+      "oslo-akershus": "Oslo & Akershus"
+    },
+    "cities": {
+      "finland-rail": "Koko Suomi"
+    },
+    "coverageNotes": {
+      "no-oslo": "Vain junat ja aluebussit; Ruterin kaupunkiliikenne ei ole mukana Enturissa."
+    }
+  },
+  "faq": {
+    "eyebrow": "Usein kysytyt kysymykset",
+    "title": "Vastaukset ennen lähtöä.",
+    "subtitle": "Miksi Interscope luotiin, miten reaaliaikainen data toimii, mitä yksityisyydestäsi suojataan ja miten kehittäjät voivat osallistua.",
+    "expandAll": "Avaa kaikki",
+    "collapseAll": "Sulje kaikki",
+    "devPanelShow": "Näytä kehittäjä- ja API-tiedot",
+    "devPanelHide": "Piilota kehittäjä- ja API-tiedot",
+    "devContributeTitle": "Osallistu GitHubissa",
+    "devContributeBody": "Avaa issue uuden alueen ehdottamiseksi tai tee pull request adapterista, joka toteuttaa jaetun UnifiedVehicle-skeeman (packages/shared-types).",
+    "devApiTitle": "Unified Transit API",
+    "devApiBody": "Hae normalisoituja reaaliaikaisia ajoneuvoja, reittejä, pysäkkejä ja OTP2-reittihakuja yhden REST + WebSocket -rajapinnan kautta.",
+    "categories": {
+      "all": "Kaikki",
+      "product": "Tuote & Vastuuvapaus",
+      "data": "Data & Kartta",
+      "privacy": "Yksityisyys & Mobiili",
+      "developers": "Kehittäjät"
+    },
+    "items": [
+      {
+        "id": "why-created",
+        "category": "product",
+        "q": "Miksi Interscope luotiin?",
+        "a": "Viralliset joukkoliikennesovellukset näyttävät joskus bussin tai ratikan saapuvan minuutin päästä, mutta 3–4 minuutin jälkeen mitään ei näy. Interscope näyttää suoraan kartalla, missä ajoneuvo oikeasti kulkee reaaliajassa nopeuden, suunnan ja myöhästymistiedon kera."
+      },
+      {
+        "id": "replace-official",
+        "category": "product",
+        "q": "Korvaako Interscope viralliset sovellukset tai myykö se lippuja?",
+        "a": "Ei. Interscope ei myy lippuja, ei vahvista lipun kelpoisuutta eikä korvaa virallisia joukkoliikennesovelluksia tai paikallisia liikennöitsijöitä. Se on itsenäinen reaaliaikainen visualisointi- ja reittitutkimustyökalu. Käytä lippuihin ja virallisiin tietoihin aina paikallisen liikennöitsijän sovellusta."
+      },
+      {
+        "id": "data-accuracy",
+        "category": "data",
+        "q": "Mistä reaaliaikainen data tulee ja onko se 100 % tarkkaa?",
+        "a": "Sijainnit tulevat suoraan julkisista avoimista joukkoliikennesyötteistä ympäri maailmaa (esim. GTFS-Realtime, MQTT ja SIRI). Viive on pieni, mutta GPS-katveet, tunnelit ja operaattorien viiveet voivat silti vaikuttaa tarkkuuteen."
+      },
+      {
+        "id": "satellite-live",
+        "category": "data",
+        "q": "Ovatko satelliitti- ja 3D-kuvat reaaliaikaisia?",
+        "a": "Eivät. Google Photorealistic 3D Tiles ja satelliittikerrokset perustuvat arkistoituun aineistoon eivätkä näytä säätä tai liikennettä livenä. Vain joukkoliikenteen ajoneuvot ovat reaaliaikaisia."
+      },
+      {
+        "id": "locate-me",
+        "category": "privacy",
+        "q": "Seuraako tai tallentaako Locate Me sijaintiani?",
+        "a": "Ei. Sijaintia pyydetään vain pyynnöstäsi, kun painat Locate Me -painiketta. Interscope ei tallenna henkilökohtaista liikkumishistoriaa."
+      },
+      {
+        "id": "coverage",
+        "category": "product",
+        "q": "Mitä kaupunkeja ja alueita tuetaan?",
+        "a": "Interscope on rakennettu globaaliksi joukkoliikennealustaksi modulaarisilla alueadaptereilla. Kattavuus alkaa Pohjoismaista ja laajenee jatkuvasti uusiin kaupunkeihin ja maihin ympäri maailmaa."
+      },
+      {
+        "id": "performance-battery",
+        "category": "data",
+        "q": "Kuluttavatko 3D-näkymä, POV/Chase ja karttatyylit akkua tai hidastavatko ne laitetta?",
+        "a": "Vanhemmilla laitteilla kyllä. 3D-kallistus, Follow/POV/Chase ja Google 3D Tiles käyttävät enemmän GPU:ta kuin 2D-kartta. Kevyempi karttatyyli (OpenFreeMap Bright/Dark tai OSM) säästää akkua."
+      },
+      {
+        "id": "free-account",
+        "category": "privacy",
+        "q": "Onko Interscope ilmainen ja vaatiiko se tilin?",
+        "a": "Kyllä, Interscope on ilmainen henkilökohtaiseen käyttöön eikä vaadi kirjautumista. Tiliä tarvitaan vain kehittäjien API-avainten hallintaan."
+      },
+      {
+        "id": "mobile-launch",
+        "category": "privacy",
+        "q": "Milloin Android- ja iOS-sovellukset julkaistaan?",
+        "a": "React Native (Expo) -mobiilisovellukset ovat aktiivisessa kehityksessä. Web-versio toimii jo nyt sekä tietokoneella että puhelimella."
+      },
+      {
+        "id": "developers-contribute",
+        "category": "developers",
+        "q": "Kehittäjille: miten GitHub-osallistuminen, alueadapterit ja unified API toimivat?",
+        "a": "Interscope on avoin monorepo jaetuilla TypeScript-skeemoilla. Avaa lisätiedot alta nähdäksesi GitHub-linkit, API-dokumentaation ja esimerkkikutsun."
+      }
+    ]
+  }
+}

@@ -1,0 +1,294 @@
+/* ============================================================================
+   Responsive Adjustments (Tablet & Mobile)
+   ============================================================================ */
+
+@media (max-width: 960px) {
+  .vehicle-inspector-card {
+    width: 288px;
+  }
+
+  .roadmap-float-card {
+    width: 248px;
+  }
+}
+
+@media (max-width: 860px) {
+  .mode-filter-strip {
+    align-self: stretch;
+    display: flex;
+    flex-wrap: nowrap;
+    min-width: 0;
+    width: calc(100% + 20px);
+    max-width: calc(100% + 20px);
+    margin: -8px -10px -10px;
+    padding: 8px 16px 10px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hud-top {
+    top: max(10px, env(safe-area-inset-top));
+    left: 10px;
+    right: 10px;
+    gap: 8px;
+  }
+
+  .hud-top-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .floating-nav-pill {
+    padding: 4px 6px 4px 8px;
+    gap: 6px;
+    min-height: 42px;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    justify-content: space-between;
+    overflow: visible;
+  }
+
+  .brand-logo-img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .city-trigger-pill {
+    height: 32px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 12.5px;
+    min-width: 0;
+    max-width: 150px;
+    overflow: hidden;
+  }
+
+  .city-trigger-pill > span:first-of-type {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .status-badge {
+    padding: 4px 8px;
+    font-size: 11px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .hud-right-pill {
+    min-height: 42px;
+    padding: 4px 5px;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .theme-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lang-trigger-btn {
+    height: 32px;
+    padding: 0 7px;
+    gap: 4px;
+  }
+
+  .search-pill-wide {
+    height: 40px;
+    padding: 0 13px;
+    gap: 8px;
+  }
+
+  .search-input {
+    font-size: 13.5px;
+  }
+
+  .mode-chip {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .mode-chip-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav-divider {
+    display: none;
+  }
+
+  .nav-link-pill {
+    display: none;
+  }
+
+  .search-pill,
+  .search-pill:focus-within {
+    width: 170px;
+    height: 40px;
+  }
+
+  .search-results-dropdown {
+    width: calc(100vw - 20px);
+    right: 0;
+  }
+
+  .map-controls-dock {
+    right: 10px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+
+  .circle-btn-stack {
+    gap: 6px;
+    overflow: visible;
+    max-height: none;
+    padding: 0;
+  }
+
+  .circle-control-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  .circle-control-btn.zoom-step-btn {
+    display: none;
+  }
+
+  .layers-popover,
+  .info-modal {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    max-height: 72dvh;
+    overflow-y: auto;
+    z-index: 45;
+    border-radius: 24px;
+    padding: 16px;
+  }
+
+  .selected-dock {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    max-width: none;
+    max-height: calc(100dvh - 158px);
+    gap: 8px;
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .vehicle-inspector-card {
+    width: 100%;
+    padding: 14px 14px 12px;
+    border-radius: 24px;
+    gap: 10px;
+    max-height: 46dvh;
+  }
+
+  .roadmap-float-card {
+    width: 100%;
+    padding: 12px 14px 10px;
+    border-radius: 22px;
+    max-height: 28dvh;
+  }
+
+  .inspector-mode-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .inspector-title {
+    font-size: 18px;
+  }
+
+  .telemetry-cell {
+    padding: 8px 10px;
+  }
+
+  .pov-hud-bar {
+    left: 10px;
+    right: 10px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: none;
+    max-width: none;
+    border-radius: 22px;
+    padding: 9px 12px;
+    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pov-hud-info {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .pov-hud-sub {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .pov-hud-actions {
+    display: flex;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .vehicle-inspector {
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    border-radius: 28px;
+    padding: 16px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .floating-nav-pill .brand-mark > span {
+    display: none;
+  }
+
+  .city-modal-card {
+    padding: 20px 16px 18px;
+    border-radius: 26px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    gap: 14px;
+  }
+
+  .cascade-options {
+    max-height: 190px;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 740px) {
+  .circle-control-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .circle-btn-stack {
+    gap: 5px;
+  }
+}
+

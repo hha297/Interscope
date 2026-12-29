@@ -6,13 +6,32 @@ import {
   type UnifiedVehicle,
 } from '@interscope/shared-types';
 
+export type VehicleSortField = 'route' | 'speed' | 'delay' | 'updated';
+export type SortOrder = 'asc' | 'desc';
+
 export interface VehicleQuery {
+  country?: string;
   region?: string;
+  city?: string;
   mode?: TransportMode;
+  modes?: TransportMode[];
   route?: string;
   operator?: string;
+  status?: UnifiedVehicle['status'];
+  q?: string;
   bbox?: BBox;
+  sort?: VehicleSortField;
+  order?: SortOrder;
+  offset?: number;
   limit?: number;
+}
+
+export interface VehiclePage {
+  items: UnifiedVehicle[];
+  total: number;
+  offset: number;
+  limit: number;
+  hasMore: boolean;
 }
 
 export interface UpsertResult {
@@ -55,21 +74,66 @@ export class VehicleStore {
   }
 
   query(filter: VehicleQuery = {}): UnifiedVehicle[] {
-    const limit = filter.limit ?? 500;
-    const out: UnifiedVehicle[] = [];
-    const routeLower = filter.route?.toLowerCase();
-    const opLower = filter.operator?.toLowerCase();
+    return this.queryPage(filter).items;
+  }
+
+  queryPage(filter: VehicleQuery = {}): VehiclePage {
+    const limit = Math.max(1, Math.min(2500, filter.limit ?? 500));
+    const offset = Math.max(0, filter.offset ?? 0);
+    const matches: UnifiedVehicle[] = [];
+    const countryUpper = filter.country?.toUpperCase();
+    const cityLower = filter.city?.trim().toLowerCase();
+    const routeLower = filter.route?.trim().toLowerCase();
+    const opLower = filter.operator?.trim().toLowerCase();
+    const qLower = filter.q?.trim().toLowerCase();
+    const modeSet = filter.modes && filter.modes.length > 0 ? new Set(filter.modes) : null;
 
     for (const v of this.vehicles.values()) {
+      if (countryUpper && v.country.toUpperCase() !== countryUpper) continue;
       if (filter.region && v.region !== filter.region) continue;
+      if (cityLower && !v.city.toLowerCase().includes(cityLower)) continue;
       if (filter.mode && v.mode !== filter.mode) continue;
+      if (modeSet && !modeSet.has(v.mode)) continue;
       if (opLower && v.operator.toLowerCase() !== opLower) continue;
       if (routeLower && (!v.route || v.route.toLowerCase() !== routeLower)) continue;
+      if (filter.status && v.status !== filter.status) continue;
       if (filter.bbox && !isPointInBBox(v.position.lat, v.position.lon, filter.bbox)) continue;
-      out.push(v);
-      if (out.length >= limit) break;
+      if (qLower) {
+        const hay = `${v.route ?? ''} ${v.headsign ?? ''} ${v.operator} ${v.city} ${v.id}`.toLowerCase();
+        if (!hay.includes(qLower)) continue;
+      }
+      matches.push(v);
     }
-    return out;
+
+    if (filter.sort) {
+      const dir = filter.order === 'desc' ? -1 : 1;
+      matches.sort((a, b) => {
+        switch (filter.sort) {
+          case 'route':
+            return (
+              (a.route ?? '').localeCompare(b.route ?? '', undefined, { numeric: true }) * dir
+            );
+          case 'speed':
+            return ((a.position.speedMs ?? -1) - (b.position.speedMs ?? -1)) * dir;
+          case 'delay':
+            return ((a.delaySeconds ?? -9999) - (b.delaySeconds ?? -9999)) * dir;
+          case 'updated':
+            return (new Date(a.lastSeen).getTime() - new Date(b.lastSeen).getTime()) * dir;
+          default:
+            return 0;
+        }
+      });
+    }
+
+    const total = matches.length;
+    const items = matches.slice(offset, offset + limit);
+    return {
+      items,
+      total,
+      offset,
+      limit,
+      hasMore: offset + items.length < total,
+    };
   }
 
   sweepFreshness(nowMs = Date.now()): {

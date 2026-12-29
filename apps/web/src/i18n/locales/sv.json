@@ -1,0 +1,688 @@
+{
+  "live": "Live",
+  "connecting": "Ansluter…",
+  "loadingCity": "Laddar {{city}}…",
+  "searchPlaceholder": "Sök linje, rutt eller destination…",
+  "noResults": "Inga aktiva linjer matchar ”{{query}}”",
+  "toward": "Mot {{dest}}",
+  "activeCount": "{{count}} aktiva",
+  "all": "Alla",
+  "modes": {
+    "bus": "Buss",
+    "tram": "Spårvagn",
+    "metro": "Metro",
+    "train": "Tåg",
+    "ferry": "Färja"
+  },
+  "badgeModes": {
+    "bus": "Buss",
+    "tram": "Spårv.",
+    "metro": "Metro",
+    "train": "Tåg",
+    "ferry": "Färja"
+  },
+  "displayLayers": "VISNING & LAGER",
+  "mapStyle": "Kartstil",
+  "mapStyles": {
+    "street": "Gata",
+    "dark": "Mörk",
+    "satellite": "Satellit"
+  },
+  "satelliteArchivedNote": "Satellitbilder är arkiverade (ej realtid). Endast fordonen är i realtid.",
+  "vehicleStyle": "Fordonsstil",
+  "vehicleStyles": {
+    "auto": "Auto",
+    "3d": "3D-modell",
+    "icon2d": "2D-ikon",
+    "illustration2d": "2D-fordon"
+  },
+  "illustrationNote": "Vektorillustrationer ovanifrån (inga livefoton).",
+  "routeBadges": "Linjeskyltar",
+  "routeBadgesDesc": "Linjemärken på alla zoomnivåer",
+  "undergroundLines": "Underjordiska linjer",
+  "undergroundLinesDesc": "Dämpad stil för metrotunnlar",
+  "perspective3d": "3D-perspektiv",
+  "perspective3dDesc": "Luta kameran till 52° vy",
+  "zoomLabel": "Zoom {{value}}",
+  "readout3dBadges": "3D + skyltar",
+  "readout2dVehicles": "2D-fordon",
+  "readout2dIcons": "2D-ikoner",
+  "readoutBadgesOnly": "Endast skyltar",
+  "models": {
+    "bus_standard": "Stadsbuss (12m)",
+    "bus_articulated": "Ledbuss (18m)",
+    "bus_double_decker": "Dubbeldäckare",
+    "tram_module": "Ledspårvagn",
+    "metro_car": "Metrotåg",
+    "train_car": "Tågsätt",
+    "ferry": "Passagerarfärja"
+  },
+  "currentStop": "Aktuell hållplats",
+  "nextStop": "Nästa hållplats",
+  "speed": "Hastighet",
+  "schedule": "Tidtabell",
+  "onTime": "I tid",
+  "heading": "Riktning",
+  "vehicle": "Fordon",
+  "follow": "Följ",
+  "following": "Följer",
+  "pov": "POV",
+  "exitPov": "Avsluta POV",
+  "simulatedPov": "SIMULERAD POV",
+  "simulatedPovSub": "GPS + 3D-karta (ej livevideo)",
+  "rotateWithHeading": "Rotera kartan efter riktning",
+  "chase": "Följ nära",
+  "satelliteRoadView": "Satellitvy på gatan",
+  "asphaltView": "Asfalt",
+  "showRoadmap": "Visa rutt",
+  "hideRoadmap": "Dölj rutt",
+  "tickets": "Biljetter ↗",
+  "routeRoadmap": "RUTTÖVERSIKT",
+  "stopsCount": "{{count}} hållplatser",
+  "officialShape": "Officiell rutt",
+  "stopOrder": "Hållplatsordning",
+  "now": "Nu",
+  "underground": "Under jord",
+  "loadingRoute": "Laddar rutt och hållplatser…",
+  "lightTheme": "Byt till ljus karta",
+  "darkTheme": "Byt till mörk karta",
+  "myLocation": "Min plats",
+  "locating": "Hämtar plats…",
+  "recenterCity": "Centrera på {{city}}",
+  "locationDenied": "Platsbehörighet nekad. Tillåt platsåtkomst i webbläsaren.",
+  "locationUnavailable": "Kunde inte hämta din nuvarande plats.",
+  "aboutEyebrow": "OM INTERSCOPE",
+  "aboutTitle": "Realtids 3D-kollektivtrafik",
+  "aboutBody": "Följ bussar, spårvagnar, metro, tåg och färjor i realtid. Interscope säljer inte biljetter.",
+  "aboutAttribution": "Datakällor: HSL / Digitransit · Fintraffic / Digitraffic (CC BY 4.0) · Kartor: OpenFreeMap / © OpenStreetMap · Satellit: © Esri, © Mapbox, Helsingfors stad (CC BY 4.0).",
+  "unifiedApiDocs": "API-dokumentation",
+  "hslTickets": "HSL-biljetter ↗",
+  "vrTickets": "VR-biljetter ↗",
+  "cityPicker": {
+    "eyebrow": "VAR BOR DU?",
+    "title": "Välj din stad",
+    "subtitle": "Välj land, region och stad för att visa all kollektivtrafik i realtid.",
+    "country": "Land",
+    "region": "Region",
+    "city": "Stad / ort (valfritt)",
+    "selectCountry": "Välj ett land",
+    "selectRegion": "Välj en region",
+    "countryFirst": "Välj ett land först",
+    "allCitiesOptional": "Alla städer i regionen (valfritt)",
+    "regionFirst": "Välj en region först",
+    "searchCountry": "Sök land…",
+    "searchRegion": "Sök region…",
+    "searchCity": "Sök stad eller ort…",
+    "noCountry": "Inga matchande länder",
+    "noRegion": "Inga matchande regioner",
+    "noCity": "Inga matchande städer",
+    "regionsAvailable_one": "{{count}} region tillgänglig",
+    "regionsAvailable_other": "{{count}} regioner tillgängliga",
+    "activeShort": "{{count}} aktiva",
+    "live": "Live",
+    "partial": "Delvis",
+    "simulated": "Simulerad",
+    "loading": "Laddar länder och regioner…",
+    "errorPrefix": "Kunde inte nå servern",
+    "useMyLocation": "Använd min plats",
+    "skip": "Hoppa över",
+    "showLiveTransit": "Visa trafik"
+  },
+  "shell": {
+    "backToHome": "Tillbaka hem",
+    "onThisPage": "PÅ DENNA SIDA",
+    "lastUpdated": "Senast uppdaterad:",
+    "questionsContact": "Frågor? Kontakta",
+    "light": "Ljus",
+    "dark": "Mörk",
+    "legalSupport": "Villkor & Support",
+    "terms": "Användarvillkor",
+    "privacy": "Integritetspolicy",
+    "dataAttribution": "Datakällor",
+    "support": "Support",
+    "developers": "Utvecklare",
+    "apiDocs": "Unified API (v1)",
+    "apiKeys": "API-nycklar",
+    "contactB2B": "Kontakt & B2B",
+    "contactNote": "API-åtkomst, datapartnerskap eller support — lämna din e-post för att komma igång.",
+    "emailPlaceholder": "du@foretag.se",
+    "invalidEmail": "Ange en giltig e-postadress.",
+    "copyright": "© 2026 Interscope · Endast visualisering — biljetter säljs av officiella operatörer.",
+    "sections": {
+      "terms": "Användarvillkor",
+      "privacy": "Integritetspolicy",
+      "contact": "Kontakt & B2B",
+      "api": "API-dokumentation",
+      "keys": "API-nycklar"
+    }
+  },
+  "landing": {
+    "nav": {
+      "features": "Funktioner",
+      "coverage": "Områden",
+      "api": "API",
+      "mobile": "Mobilapp",
+      "openMap": "Öppna karta"
+    },
+    "hero": {
+      "eyebrow": "REALTIDS 3D-KOLLEKTIVTRAFIK",
+      "title": "Se städer röra sig i realtids-3D.",
+      "subtitle": "Följ bussar, spårvagnar, metro, tåg och färjor på riktiga kartor med lätta 3D-modeller, officiella rutter och mjuk rörelse.",
+      "primaryCta": "Öppna full 3D-karta",
+      "secondaryCta": "Utforska områden",
+      "disclaimer": "Endast visualiseringsplattform. Biljetter säljs direkt av respektive trafikoperatör."
+    },
+    "preview": {
+      "liveLabel": "LIVE",
+      "connecting": "Ansluter",
+      "openFull": "Öppna full karta",
+      "hint": "Interaktiv förhandsvisning — dra, luta eller klicka på ett fordon"
+    },
+    "stats": {
+      "countries": "Länder",
+      "regions": "Trafikregioner",
+      "cities": "Städer",
+      "modes": "Trafikslag"
+    },
+    "features": {
+      "eyebrow": "BYGGD FÖR ÖVERSIKT",
+      "title": "Allt du behöver för realtidstrafik",
+      "items": [
+        {
+          "title": "Lätta 3D-fordon",
+          "body": "Tydliga bussar, spårvagnar, metro, tåg och färjor med skuggor och operatörsfärger."
+        },
+        {
+          "title": "Officiella rutter",
+          "body": "Exakt väg- och spårgeometri med hållplatser och rörlig positionsmarkör."
+        },
+        {
+          "title": "Följ & simulerad POV",
+          "body": "Följ fordon mjukt eller upplev färden framåt från GPS-interpolerad vy."
+        },
+        {
+          "title": "Gata, Mörk & Satellit",
+          "body": "Byt kartstil direkt utan att tappa kamera eller ström. Stöder ortofoto."
+        },
+        {
+          "title": "Under jord",
+          "body": "Metrotåg i tunnlar visas halvgenomskinligt för tydligare översikt."
+        },
+        {
+          "title": "Ett enhetligt API",
+          "body": "Normaliserad REST & WebSocket med filtrering, sortering och paginering."
+        }
+      ]
+    },
+    "coverage": {
+      "eyebrow": "LIVENÄTVERK",
+      "title": "Välj en stad och öppna kartan",
+      "subtitle": "Starta fullskärmskartan direkt i städer i Finland, Estland och Norge.",
+      "viewAll": "Visa land",
+      "regionOne": "region",
+      "regionOther": "regioner"
+    },
+    "mobile": {
+      "eyebrow": "MOBILAPP",
+      "title": "Interscope för Android & iOS",
+      "subtitle": "Nativ mobilapp med inbäddad 3D-motor, favoriter och förseningsnotiser.",
+      "inDev": "Under utveckling",
+      "playTop": "KOMMER SNART PÅ",
+      "playMain": "Google Play",
+      "appTop": "KOMMER SNART PÅ",
+      "appMain": "App Store",
+      "noticeTitle": "Mobilappen är under utveckling",
+      "noticeBody": "Våra appar för Android (Google Play) och iOS (App Store) är under utveckling och underhåll. Använd webbkartan i realtid så länge.",
+      "noticeAction": "Öppna full 3D-karta",
+      "close": "Stäng"
+    },
+    "apiSection": {
+      "eyebrow": "UTVECKLARPLATTFORM",
+      "title": "Ett enhetligt API över länder",
+      "subtitle": "Regionala adaptrar normaliseras till ett enda schema med filter, sortering och sidindelning.",
+      "cta": "Läs API-dokumentation"
+    },
+    "contribute": {
+      "eyebrow": "ÖPPEN KÄLLKOD · UNDER UTVECKLING",
+      "title": "Hjälp till att förbättra Interscope på GitHub",
+      "body": "Interscope utvecklas aktivt — vissa städer, rutter och detaljer är fortfarande ofullständiga eller kan innehålla fel. Bidrag, felrapporter, nya adaptrar och översättningar välkomnas varmt.",
+      "cta": "Bidra på GitHub",
+      "issuesCta": "Rapportera ett fel"
+    },
+    "footer": {
+      "tagline": "Realtids 3D-visualisering av kollektivtrafik byggd för global skala."
+    }
+  },
+  "contact": {
+    "eyebrow": "B2B · PARTNERSKAP · SUPPORT",
+    "title": "Kontakta Interscope",
+    "subtitle": "Hör av dig om kommersiell API-åtkomst, stadsintegrationer, datapartnerskap, teknisk support eller GDPR-ärenden.",
+    "topicLabel": "Vad kan vi hjälpa dig med?",
+    "topics": [
+      "B2B / Kommersiellt API",
+      "Datapartnerskap",
+      "Teknisk support",
+      "Felrapport",
+      "GDPR / Integritet",
+      "Annat"
+    ],
+    "emailLabel": "Din e-post *",
+    "emailPlaceholder": "du@foretag.se",
+    "companyLabel": "Företag / organisation (valfritt)",
+    "companyPlaceholder": "Transit Lab AB",
+    "messageLabel": "Meddelande *",
+    "messagePlaceholder": "Önskade regioner, API-volym, supportfråga eller feedback…",
+    "errEmailRequired": "Ange din e-postadress.",
+    "errEmailInvalid": "Ange en giltig e-postadress.",
+    "errMessageRequired": "Skriv ett kort meddelande innan du skickar.",
+    "sendBtn": "Skicka via e-post",
+    "copyBtn": "Kopiera meddelande",
+    "copiedBtn": "Kopierat ✓",
+    "draftSuccess": "Ditt e-postprogram bör öppna ett utkast till {{email}}. Om inget öppnades, klicka på “Kopiera meddelande” och skicka det direkt."
+  },
+  "auth": {
+    "eyebrow": "UTVECKLARPORTAL",
+    "title": "Logga in på Interscope",
+    "subtitle": "Skapa och hantera hashade API-nycklar (is_live_…) för REST- och WebSocket-flöden i realtid.",
+    "github": "Fortsätt med GitHub",
+    "githubPending": "Omdirigerar till GitHub…",
+    "google": "Fortsätt med Google",
+    "googlePending": "Omdirigerar till Google…",
+    "divider": "eller fortsätt med e-post",
+    "emailPlaceholder": "utvecklare@exempel.se",
+    "sendLink": "Skicka inloggningslänk",
+    "sending": "Skickar…",
+    "linkSent": "Inloggningslänk skickad! Kontrollera din inkorg.",
+    "invalidEmail": "Ange en giltig e-postadress.",
+    "securityNote": "HMAC-SHA256-hashad · Visas en gång · Lagras aldrig i klartext",
+    "configEyebrow": "KONFIGURATION KRÄVS",
+    "configTitle": "Supabase är inte konfigurerat",
+    "checking": "Kontrollerar session…",
+    "signedIn": "INLOGGAD",
+    "dashboardTitle": "API-nycklar",
+    "signOut": "Logga ut",
+    "keyNamePlaceholder": "Nyckelnamn (t.ex. Helsinki Dashboard)",
+    "keyNameRequired": "Ange ett namn för din API-nyckel.",
+    "createKey": "Skapa API-nyckel",
+    "creatingKey": "Skapar…",
+    "copyWarning": "Kopiera denna API-nyckel nu — den visas inte igen:",
+    "copyKey": "Kopiera nyckel",
+    "copiedKey": "Kopierad ✓",
+    "yourKeys": "Dina nycklar",
+    "noKeys": "Inga API-nycklar ännu. Skapa din första Sandbox-nyckel ovan.",
+    "colName": "Namn",
+    "colPrefix": "Prefix",
+    "colTier": "Nivå",
+    "colStatus": "Status",
+    "colCreated": "Skapad",
+    "statusActive": "Aktiv",
+    "statusRevoked": "Återkallad",
+    "revoke": "Återkalla"
+  },
+  "terms": {
+    "eyebrow": "JURIDISKT",
+    "title": "Användarvillkor",
+    "date": "28 december 2026",
+    "lead": "Dessa användarvillkor reglerar din användning av Interscopes webbplats, 3D-karta i realtid, mobilappar och utvecklar-API:er. Genom att använda tjänsten godkänner du villkoren.",
+    "notice": "Viktigt: Detta dokument beskriver villkoren för en aktivt utvecklad öppen källkodsplattform och utgör inte formell juridisk rådgivning.",
+    "b2bLink": "B2B-kontaktformulär",
+    "toc": {
+      "acceptance": "1. Godkännande & omfattning",
+      "nonGoals": "2. Ej biljett- eller säkerhetstjänst",
+      "accounts": "3. Konton & API-nycklar",
+      "acceptableUse": "4. Tillåten användning",
+      "accuracy": "5. Realtidsdata & friskrivning",
+      "attribution": "6. Datakällor & attribuering",
+      "ip": "7. Immateriella rättigheter",
+      "liability": "8. Ansvarsbegränsning",
+      "termination": "9. Avstängning & uppsägning",
+      "law": "10. Tillämplig lag & ändringar",
+      "contact": "11. Kontakt"
+    }
+  },
+  "privacy": {
+    "eyebrow": "INTEGRITET & GDPR",
+    "title": "Integritetspolicy",
+    "date": "28 december 2026",
+    "note": "Anpassad till EU GDPR (2016/679) och Finlands dataskyddslag (1050/2018).",
+    "lead": "Interscope följer principen om dataminimering. Vi säljer inte personuppgifter, använder ingen annonsspårning och kartan fungerar utan konto.",
+    "toc": {
+      "controller": "1. Personuppgiftsansvarig",
+      "dataCollected": "2. Uppgifter vi behandlar",
+      "legalBases": "3. Ändamål & rättsliga grunder",
+      "location": "4. Platsdata & webbläsarlagring",
+      "processors": "5. Underbiträden & överföringar",
+      "retention": "6. Lagring & radering",
+      "security": "7. Säkerhetsåtgärder",
+      "rights": "8. Dina GDPR-rättigheter",
+      "children": "9. Barns integritet",
+      "updates": "10. Ändringar & kontakt"
+    }
+  },
+  "preview": {
+    "loadingRoute": "Laddar rutt…",
+    "routeUnavailable": "Ruttgeometri saknas för detta fordon",
+    "feedUnavailable": "Datakälla ej tillgänglig: {{error}}",
+    "clearSelection": "Rensa valt fordon",
+    "clearTitle": "Rensa val",
+    "stopsInline": "{{count}} hållplatser"
+  },
+  "viewerAria": {
+    "changeCity": "Byt stad eller region",
+    "clearSearch": "Rensa sökning",
+    "displayLayers": "Visning & lager",
+    "tiltTo2d": "Byt till 2D-vy uppifrån",
+    "tiltTo3d": "Byt till 3D-lutad vy",
+    "tiltTitle3d": "2D / 3D-lutning (nu 3D)",
+    "tiltTitle2d": "2D / 3D-lutning (nu 2D)",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut",
+    "resetNorth": "Återställ norr",
+    "aboutSources": "Om & datakällor"
+  },
+  "apiDocs": {
+    "eyebrow": "UTVECKLARDOKUMENTATION",
+    "title": "Unified Transit API (v1)",
+    "lead": "Ett normaliserat REST- och WebSocket-kontrakt för alla anslutna länder och operatörer. Regionala adaptrar isoleras internt så att alla appar alltid får samma JSON-schema.",
+    "wipTitle": "Under utveckling",
+    "wipBody": "Plattformen och API-specifikationen utvecklas aktivt. Rapportera brister eller fel på",
+    "baseUrlLabel": "Bas-URL (lokal utveckling)",
+    "wsUrlLabel": "Realtids-WebSocket",
+    "toc": {
+      "overview": "Översikt",
+      "authentication": "Autentisering & API-nycklar",
+      "quickstart": "Snabbstart",
+      "endpoints": "REST-ändpunkter",
+      "filtering": "Filtrering, sortering & paginering",
+      "schema": "Enhetligt fordonsschema",
+      "websocket": "WebSocket-ström",
+      "freshness": "Aktualitet & fel",
+      "sources": "Datakällor & attribuering",
+      "roadmap": "Roadmap & bidrag"
+    },
+    "h": {
+      "auth": "Autentisering & API-nycklar",
+      "quickstart": "Snabbstart",
+      "endpoints": "REST-ändpunkter",
+      "filtering": "Filtrering, sortering & paginering",
+      "schema": "Enhetligt fordonsschema",
+      "websocket": "WebSocket-ström",
+      "freshness": "Livscykel & fel",
+      "sources": "Datakällor & attribuering",
+      "roadmap": "Roadmap & bidrag"
+    },
+    "p": {
+      "authCurrent": "Offentliga ändpunkter på lokal backend kräver ännu ingen API-nyckel. Uppströmsnycklar hålls strikt i backendens .env och exponeras aldrig för klienter.",
+      "authPlanned": "Planerat för kommersiellt API (fas 3): hashade API-nycklar i PostgreSQL, nivåbaserade hastighetsgränser, nyckelrotation och signerade WebSocket-tokens.",
+      "quickstart": "Hämta realtidsfordon i Helsingfors eller hela Finland med ett enda HTTP-anrop.",
+      "filtering": "Alla samlingsändpunkter accepterar konsekventa frågeparametrar för filter, sortering och sidindelning.",
+      "schema": "Saknade fält anges uttryckligen som null. Interscope hittar aldrig på GPS-koordinater, hastigheter eller förseningar.",
+      "websocket": "Anslut en gång till /api/v1/realtime och prenumerera bara på den region du behöver.",
+      "freshness": "Varje fordon hanteras deterministiskt utifrån tidsstämpel så att inaktuell data aldrig visas som live.",
+      "contributing": "Projektet är öppen källkod och utvecklas fortfarande. Bidra eller rapportera fel:"
+    },
+    "col": {
+      "method": "Metod",
+      "path": "Sökväg",
+      "description": "Beskrivning",
+      "parameter": "Parameter",
+      "endpoints": "Ändpunkter",
+      "example": "Värden / Exempel",
+      "region": "Region / Land",
+      "adapter": "Flöde & adapter",
+      "license": "Licens"
+    }
+  },
+  "termsFull": {
+    "s2Title": "2. Endast visualisering — ej biljett- eller säkerhetstjänst",
+    "s2p1": "Interscope är en oberoende visualiseringsplattform för kollektivtrafik. Vi säljer inga biljetter, behandlar inga betalningar, kör inga fordon och ersätter inte officiella reseplanerare.",
+    "s2p2": "Förlita dig inte enbart på Interscope för tidskritiska byten, nödsituationer eller navigering under körning. Kontrollera alltid officiella tidtabeller hos operatören.",
+    "s3Title": "3. Konton & API-nycklar",
+    "s3p1": "Den offentliga 3D-kartan kräver inget konto. API-nycklar och sparade hållplatser kräver inloggning via GitHub, Google eller e-postlänk.",
+    "s3items": [
+      "Du ansvarar för att hålla dina API-nycklar konfidentiella.",
+      "API-nycklar lagras endast som hash och visas en gång. Bädda aldrig in hemliga nycklar i publik klientkod.",
+      "Du måste följa hastighetsgränser och attribuering för din nivå.",
+      "Återkalla eller rotera nycklar omedelbart vid misstanke om intrång."
+    ],
+    "s4Title": "4. Tillåten användning",
+    "s4p1": "Du godkänner att inte:",
+    "s4items": [
+      "Kringgå hastighetsgränser, autentisering eller åtkomstkontroller.",
+      "Genomföra överbelastningsattacker eller otillåten lasttestning.",
+      "Använda tjänsten i strid med lag eller öppna datalicenser.",
+      "Utge data för att vara officiell operatörstelemetri eller ta bort källhänvisningar.",
+      "Ladda upp skadliga eller olagliga filer."
+    ],
+    "s5Title": "5. Friskrivning för realtidsdata",
+    "s5p1": "Realtidspositioner, riktningar, hastigheter och rutter samlas från externa källor. På grund av fördröjningar eller avbrott garanterar vi inte oavbruten tillgänglighet.",
+    "s5p2": "Simulerad POV är datorgenererad utifrån GPS och 3D-karta — ej livevideo. Satellitbilder är arkiverade och inte realtid.",
+    "s6Title": "6. Datakällor & attribuering",
+    "s6p1": "Interscope använder öppna trafik- och kartdata. Behåll alltid obligatoriska källhänvisningar:",
+    "s6colProvider": "Leverantör / Dataset",
+    "s6colScope": "Omfattning",
+    "s6colLicense": "Licens / Attribuering",
+    "s6p2": "Tredje parts operatörsnamn, linjenummer och logotyper tillhör sina respektive ägare.",
+    "s7Title": "7. Immateriella rättigheter & öppen källkod",
+    "s7p1": "Öppen källkod omfattas av licenserna i GitHub-repositoriet. Varumärket Interscope, logotypen och kommersiell infrastruktur förblir skyddad egendom.",
+    "s8Title": "8. Friskrivningar & ansvarsbegränsning",
+    "s8p1": "TJÄNSTEN TILLHANDAHÅLLS “I BEFINTLIGT SKICK” OCH “I MÅN AV TILLGÄNGLIGHET” UTAN GARANTIER.",
+    "s8p2": "Så långt lagen medger ansvarar Interscope inte för indirekta skador, missade byten eller dataförlust. Tvingande konsumentskyddslagstiftning inom EU/Finland påverkas inte.",
+    "s9Title": "9. Avstängning & uppsägning",
+    "s9p1": "Vi kan stänga av konton eller nycklar som bryter mot villkoren. Kontakta interscope.map@gmail.com för att radera ditt konto.",
+    "s10Title": "10. Tillämplig lag & ändringar",
+    "s10p1": "Dessa villkor lyder under finsk lag utan att inskränka tvingande EU-konsumentskydd. Uppdateringsdatum visas överst på sidan.",
+    "s11Title": "11. Kontakt",
+    "s11p1": "För juridiska frågor, attribuering eller kommersiella API-förfrågningar: interscope.map@gmail.com eller"
+  },
+  "privacyFull": {
+    "s2Title": "2. Kategorier av personuppgifter",
+    "s2items": [
+      "Konto- och inloggningsuppgifter (valfritt): Supabase Auth behandlar e-post, ID och grundprofil vid inloggning.",
+      "Metadata för API-nycklar: namn, prefix (is_live_…), HMAC-SHA256-hash, nivå, gräns och tidsstämplar. Rånycklar lagras aldrig.",
+      "Sparade inställningar & favoriter: inloggade kan spara hållplatser; gäster lagrar val lokalt i webbläsaren.",
+      "Tekniska loggar & säkerhetsloggar: IP-adress, user-agent och anropsdata för drift och missbruksskydd.",
+      "Support & B2B: uppgifter du frivilligt skickar via e-post eller kontaktformuläret."
+    ],
+    "s3Title": "3. Ändamål & rättsliga grunder (GDPR)",
+    "s3colActivity": "Behandling",
+    "s3colPurpose": "Ändamål",
+    "s3colBasis": "Rättslig grund (GDPR art. 6)",
+    "s4Title": "4. Platsdata & lokal lagring (ePrivacy)",
+    "s4p1": "Vi använder inga annonscookies eller spårningspixlar. Endast funktionell lagring används:",
+    "s4items": [
+      "interscope.language.v1, interscope.siteTheme.v1, interscope.selectedLocation.v1 — minns språk, tema och vald stad.",
+      "interscope.userLocation.v1 — lagrar senast godkända GPS-position endast på din egen enhet.",
+      "Supabase Auth-cookies — nödvändiga för inloggning i utvecklarportalen (/api/keys)."
+    ],
+    "s5Title": "5. Underbiträden & överföringar",
+    "s5p1": "Begränsade tekniska anrop går direkt till:",
+    "s5items": [
+      "Supabase — autentisering, PostgreSQL, Storage, Realtime och Edge Functions (EU — Irland / eu-west-1).",
+      "Google / GitHub OAuth — endast om du väljer att logga in med dessa.",
+      "Kartleverantörer — OpenFreeMap, Helsingfors stad, Esri och/eller Mapbox får normala kartanrop."
+    ],
+    "s5p2": "Överföringar utanför EES omfattas av EU-kommissionens adekvansbeslut eller standardavtalsklausuler (SCC).",
+    "s6Title": "6. Lagring & radering",
+    "s6items": [
+      "Konton, API-nycklar & favoriter: lagras tills de återkallas eller kontot raderas.",
+      "Säkerhetsloggar: roteras rutinmässigt efter kort tid.",
+      "Support-/B2B-ärenden: sparas endast så länge ärendet kräver."
+    ],
+    "s7Title": "7. Säkerhetsåtgärder",
+    "s7p1": "Vi använder TLS/HTTPS, Row Level Security (RLS), HMAC-SHA256-hashning för API-nycklar och strikt separation mellan publika och hemliga nycklar. Rapportera sårbarheter till interscope.map@gmail.com.",
+    "s8Title": "8. Dina GDPR-rättigheter",
+    "s8p1": "Enligt GDPR (art. 15–22) har du rätt att:",
+    "s8items": [
+      "Begära tillgång till dina personuppgifter.",
+      "Rätta felaktiga uppgifter.",
+      "Radera ditt konto och dina uppgifter.",
+      "Begränsa eller invända mot behandling.",
+      "Få ut data i maskinläsbart format.",
+      "Återkalla samtycke (t.ex. plats) när som helst.",
+      "Lämna klagomål till tillsynsmyndighet (Finland: tietosuoja.fi)."
+    ],
+    "s9Title": "9. Barns integritet",
+    "s9p1": "Vi samlar inte medvetet in kontouppgifter från barn under 13 år (eller lägsta digitala samtyckesålder i ditt EU-land). Kontakta oss för omedelbar radering.",
+    "s10Title": "10. Ändringar & kontakt",
+    "s10p1": "Policyn kan uppdateras vid behov; datumet överst anger senaste ändring. Kontakt: interscope.map@gmail.com."
+  },
+  "countryDir": {
+    "eyebrow": "LANDSKATALOG",
+    "subtitle_one": "{{count}} trafikregion tillgänglig · Realtidsvisualisering",
+    "subtitle_other": "{{count}} trafikregioner tillgängliga · Realtidsvisualisering",
+    "searchPlaceholder": "Sök region, operatör eller stad…",
+    "noResults": "Inga matchande regioner eller städer.",
+    "otherCountries": "ANDRA LÄNDER",
+    "live": "Live",
+    "partial": "Delvis",
+    "simulated": "Simulerad",
+    "allInRegion": "Hela regionen"
+  },
+  "catalog": {
+    "countries": {
+      "FI": "Finland",
+      "EE": "Estland",
+      "NO": "Norge"
+    },
+    "regions": {
+      "fi-hsl": "Huvudstadsregionen (HSL)",
+      "fi-tampere": "Tammerforsregionen (Nysse)",
+      "fi-turku": "Åboregionen (Föli)",
+      "fi-rail": "Finlands järnvägar (VR)",
+      "fi-oulu": "Uleåborgsregionen (OSL)",
+      "fi-jyvaskyla": "Jyväskyläregionen (Linkki)",
+      "fi-vaasa": "Vasaregionen (Lifti)",
+      "fi-rovaniemi": "Rovaniemi (Linkkari)",
+      "fi-kuopio": "Kuopioregionen (Vilkku)",
+      "fi-lahti": "Lahtisregionen (LSL)",
+      "fi-joensuu": "Joensuuregionen (Jojo)",
+      "fi-lappeenranta": "Villmanstrandsregionen (Jouko)",
+      "fi-hameenlinna": "Tavastehus kollektivtrafik",
+      "fi-kotka": "Kotkaregionen",
+      "fi-kouvola": "Kouvola (Koutsi)",
+      "fi-mikkeli": "S:t Michels kollektivtrafik",
+      "fi-pori": "Björneborgsregionen (Porin Linjat)",
+      "fi-rauma": "Raumo kollektivtrafik",
+      "fi-salo": "Salo (Paikku)",
+      "fi-kajaani": "Kajana kollektivtrafik",
+      "ee-tallinn": "Tallinns kollektivtrafik",
+      "no-bergen": "Bergenregionen (Skyss)",
+      "no-trondheim": "Trondheimregionen (AtB)",
+      "no-stavanger": "Stavanger & Sandnes (Kolumbus)",
+      "no-oslo": "Osloregionen"
+    },
+    "areas": {
+      "uusimaa": "Nyland",
+      "pirkanmaa": "Birkaland",
+      "southwest-finland": "Egentliga Finland",
+      "nationwide": "Nationell",
+      "north-ostrobothnia": "Norra Österbotten",
+      "central-finland": "Mellersta Finland",
+      "ostrobothnia": "Österbotten",
+      "lapland": "Lappland",
+      "north-savo": "Norra Savolax",
+      "paijat-hame": "Päijänne-Tavastland",
+      "north-karelia": "Norra Karelen",
+      "south-karelia": "Södra Karelen",
+      "kanta-hame": "Egentliga Tavastland",
+      "kymenlaakso": "Kymmenedalen",
+      "south-savo": "Södra Savolax",
+      "satakunta": "Satakunta",
+      "kainuu": "Kajanaland",
+      "harju-county": "Harju län",
+      "vestland": "Vestland",
+      "trondelag": "Trøndelag",
+      "rogaland": "Rogaland",
+      "oslo-akershus": "Oslo & Akershus"
+    },
+    "cities": {
+      "finland-rail": "Hela Finland"
+    },
+    "coverageNotes": {
+      "no-oslo": "Endast tåg och regionbussar; Ruters stadstrafik publiceras inte i Entur."
+    }
+  },
+  "faq": {
+    "eyebrow": "Vanliga frågor",
+    "title": "Svar innan du reser.",
+    "subtitle": "Varför Interscope skapades, hur realtidsdata fungerar, hur din integritet skyddas och hur utvecklare kan bidra.",
+    "expandAll": "Visa alla",
+    "collapseAll": "Dölj alla",
+    "devPanelShow": "Visa bidrags- och API-detaljer",
+    "devPanelHide": "Dölj bidrags- och API-detaljer",
+    "devContributeTitle": "Bidra på GitHub",
+    "devContributeBody": "Öppna en issue för en ny region eller skicka en pull request med en adapter mot vårt delade UnifiedVehicle-schema i packages/shared-types.",
+    "devApiTitle": "Unified Transit API",
+    "devApiBody": "Hämta normaliserade fordon i realtid, linjer, hållplatser och OTP2-reseförslag via ett enhetligt REST + WebSocket-API.",
+    "categories": {
+      "all": "Alla",
+      "product": "Produkt & Ansvar",
+      "data": "Data & Karta",
+      "privacy": "Integritet & Mobil",
+      "developers": "Utvecklare"
+    },
+    "items": [
+      {
+        "id": "why-created",
+        "category": "product",
+        "q": "Varför skapades Interscope?",
+        "a": "Officiella kollektivtrafikappar visar ibland att en buss eller spårvagn kommer om 1 minut, men efter 3–4 minuter har inget dykt upp. Interscope visar direkt på kartan var fordonet faktiskt befinner sig i realtid."
+      },
+      {
+        "id": "replace-official",
+        "category": "product",
+        "q": "Ersätter Interscope officiella appar eller säljer biljetter?",
+        "a": "Nej. Interscope säljer inga biljetter, validerar inte biljetter och ersätter inte officiella kollektivtrafikappar eller lokala operatörer. Det är ett oberoende visualiserings- och utforskningsverktyg i realtid. Använd alltid din lokala operatörs officiella app för biljetter och resevillkor."
+      },
+      {
+        "id": "data-accuracy",
+        "category": "data",
+        "q": "Varifrån kommer realtidsdatan och är den 100 % exakt?",
+        "a": "Positioner kommer direkt från öppna offentliga trafikflöden världen över (t.ex. GTFS-Realtime, MQTT och SIRI). GPS-bortfall, tunnlar och driftstörningar kan fortfarande påverka precisionen."
+      },
+      {
+        "id": "satellite-live",
+        "category": "data",
+        "q": "Är satellit- och 3D-bilderna i realtid?",
+        "a": "Nej. Google Photorealistic 3D Tiles och satellitlager är arkiverade bilder. Endast kollektivtrafikfordonen uppdateras live."
+      },
+      {
+        "id": "locate-me",
+        "category": "privacy",
+        "q": "Spårar eller lagrar Locate Me min plats?",
+        "a": "Nej. Plats används bara när du själv trycker på Locate Me för att centrera kartan eller välja startpunkt. Ingen rörelsehistorik sparas."
+      },
+      {
+        "id": "coverage",
+        "category": "product",
+        "q": "Vilka städer och regioner stöds?",
+        "a": "Interscope är byggt som en global kollektivtrafikplattform med modulära regionadaptrar. Täckningen startar i Norden och utökas löpande till nya städer och länder världen över."
+      },
+      {
+        "id": "performance-battery",
+        "category": "data",
+        "q": "Drar 3D-vy, POV/Chase och kartlägen batteri eller laggar de?",
+        "a": "På äldre enheter kan GPU-belastningen bli högre. Byt till ett lättare kartläge (OpenFreeMap Bright/Dark eller OSM) för bättre batteritid och flyt."
+      },
+      {
+        "id": "free-account",
+        "category": "privacy",
+        "q": "Är Interscope gratis och krävs ett konto?",
+        "a": "Ja, gratis för personligt bruk och utan krav på konto. Konto behövs endast för utvecklare som hanterar API-nycklar."
+      },
+      {
+        "id": "mobile-launch",
+        "category": "privacy",
+        "q": "När lanseras apparna för Android och iOS?",
+        "a": "React Native (Expo)-apparna är under aktiv utveckling. Webbappen är redo att användas redan nu."
+      },
+      {
+        "id": "developers-contribute",
+        "category": "developers",
+        "q": "För utvecklare: hur fungerar GitHub-bidrag, regionadaptrar och det enhetliga API:et?",
+        "a": "Interscope är en öppen monorepo med delade TypeScript-scheman. Fäll ut utvecklarpanelen nedan för länkar och exempelanrop."
+      }
+    ]
+  }
+}

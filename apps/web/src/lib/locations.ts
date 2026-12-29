@@ -28,10 +28,27 @@ const FALLBACK_REGIONS: RegionInfo[] = [
     city: 'Helsinki',
     name: 'Helsinki Metropolitan Area',
     cities: [
-      { id: 'helsinki', name: 'Helsinki', center: { lat: 60.1699, lon: 24.9384 }, zoom: 13.8 },
-      { id: 'espoo', name: 'Espoo', center: { lat: 60.2055, lon: 24.6559 }, zoom: 13.0 },
-      { id: 'vantaa', name: 'Vantaa', center: { lat: 60.2934, lon: 25.0378 }, zoom: 13.0 },
-      { id: 'kauniainen', name: 'Kauniainen', center: { lat: 60.2102, lon: 24.7267 }, zoom: 14.0 },
+      {
+        id: 'helsinki',
+        name: 'Helsinki',
+        center: { lat: 60.1699, lon: 24.9384 },
+        zoom: 13.8,
+        bbox: [24.838, 60.11, 25.28, 60.27],
+      },
+      {
+        id: 'espoo',
+        name: 'Espoo',
+        center: { lat: 60.2055, lon: 24.6559 },
+        zoom: 13.0,
+        bbox: [24.53, 60.1, 24.838, 60.34],
+      },
+      {
+        id: 'vantaa',
+        name: 'Vantaa',
+        center: { lat: 60.2934, lon: 25.0378 },
+        zoom: 13.0,
+        bbox: [24.82, 60.255, 25.22, 60.41],
+      },
     ],
     operators: ['HSL', 'VR'],
     modes: ['bus', 'tram', 'metro', 'train', 'ferry'],
@@ -60,10 +77,6 @@ const FALLBACK_REGIONS: RegionInfo[] = [
     name: 'Tampere Region (Nysse)',
     cities: [
       { id: 'tampere', name: 'Tampere', center: { lat: 61.4978, lon: 23.761 }, zoom: 13.4 },
-      { id: 'nokia', name: 'Nokia', center: { lat: 61.4774, lon: 23.5053 }, zoom: 13.2 },
-      { id: 'ylojarvi', name: 'Ylöjärvi', center: { lat: 61.5572, lon: 23.5963 }, zoom: 13.2 },
-      { id: 'kangasala', name: 'Kangasala', center: { lat: 61.4638, lon: 24.0658 }, zoom: 13.0 },
-      { id: 'pirkkala', name: 'Pirkkala', center: { lat: 61.4664, lon: 23.6439 }, zoom: 13.2 },
     ],
     operators: ['Nysse', 'Tampere Tramway'],
     modes: ['bus', 'tram'],
@@ -92,9 +105,6 @@ const FALLBACK_REGIONS: RegionInfo[] = [
     name: 'Turku Region (Föli)',
     cities: [
       { id: 'turku', name: 'Turku', center: { lat: 60.4518, lon: 22.2666 }, zoom: 13.4 },
-      { id: 'kaarina', name: 'Kaarina', center: { lat: 60.4071, lon: 22.369 }, zoom: 13.2 },
-      { id: 'raisio', name: 'Raisio', center: { lat: 60.486, lon: 22.1689 }, zoom: 13.2 },
-      { id: 'naantali', name: 'Naantali', center: { lat: 60.4675, lon: 22.0258 }, zoom: 13.2 },
     ],
     operators: ['Föli'],
     modes: ['bus'],
@@ -122,12 +132,7 @@ const FALLBACK_REGIONS: RegionInfo[] = [
     city: 'Helsinki',
     name: 'Finland Railways (VR)',
     cities: [
-      { id: 'helsinki-rail', name: 'Helsinki', center: { lat: 60.1719, lon: 24.9414 }, zoom: 11.5 },
-      { id: 'tampere-rail', name: 'Tampere', center: { lat: 61.4986, lon: 23.7739 }, zoom: 10.8 },
-      { id: 'turku-rail', name: 'Turku', center: { lat: 60.4539, lon: 22.2535 }, zoom: 10.8 },
-      { id: 'oulu-rail', name: 'Oulu', center: { lat: 65.0121, lon: 25.4651 }, zoom: 10.5 },
-      { id: 'jyvaskyla-rail', name: 'Jyväskylä', center: { lat: 62.2426, lon: 25.7473 }, zoom: 10.5 },
-      { id: 'kuopio-rail', name: 'Kuopio', center: { lat: 62.8924, lon: 27.677 }, zoom: 10.5 },
+      { id: 'finland-rail', name: 'Finland Nationwide', center: { lat: 61.5, lon: 24.9 }, zoom: 6.4 },
     ],
     operators: ['VR'],
     modes: ['train'],
@@ -239,8 +244,20 @@ const FALLBACK_REGIONS: RegionInfo[] = [
     city: 'Stavanger',
     name: 'Stavanger & Sandnes (Kolumbus)',
     cities: [
-      { id: 'stavanger', name: 'Stavanger', center: { lat: 58.97, lon: 5.7331 }, zoom: 13.0 },
-      { id: 'sandnes', name: 'Sandnes', center: { lat: 58.8524, lon: 5.7352 }, zoom: 13.2 },
+      {
+        id: 'stavanger',
+        name: 'Stavanger',
+        center: { lat: 58.97, lon: 5.7331 },
+        zoom: 13.0,
+        bbox: [5.52, 58.91, 5.88, 59.06],
+      },
+      {
+        id: 'sandnes',
+        name: 'Sandnes',
+        center: { lat: 58.8524, lon: 5.7352 },
+        zoom: 13.2,
+        bbox: [5.52, 58.82, 5.88, 58.915],
+      },
     ],
     operators: ['KOL'],
     modes: ['bus', 'ferry'],
@@ -392,7 +409,23 @@ export function resolveCityLocation(
   }
 
   for (const region of country.regions) {
-    if (slugifySegment(region.id) === targetCity || slugifySegment(region.city) === targetCity) {
+    if (slugifySegment(region.id) === targetCity) {
+      return {
+        region,
+        city: {
+          id: `${region.id}:all`,
+          name: region.name,
+          center: region.center,
+          zoom:
+            region.cities.length > 1
+              ? Math.min(region.defaultZoom, 11.4)
+              : region.defaultZoom,
+        },
+        countrySlug: country.slug,
+        citySlug: slugifySegment(region.id),
+      };
+    }
+    if (slugifySegment(region.city) === targetCity) {
       const primaryCity = region.cities[0] ?? {
         id: `${region.id}:all`,
         name: region.city || region.name,

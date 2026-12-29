@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  BASEMAP_MODES,
   BRIDGE_CONTRACT_VERSION,
+  normalizeBasemapMode,
   parseRNToWebMessage,
   parseWebToRNMessage,
   serializeBridgeMessage,
@@ -45,8 +47,8 @@ describe('bridge-contract', () => {
     expect(parsed?.version).toBe(1);
   });
 
-  it('validates MAP_SET_THEME for light, dark, and satellite', () => {
-    for (const theme of ['light', 'dark', 'satellite'] as const) {
+  it('validates MAP_SET_THEME (6 basemaps + legacy) and MAP_SET_BASEMAP', () => {
+    for (const theme of ['light', 'dark', 'satellite', 'street', ...BASEMAP_MODES] as const) {
       const parsed = parseRNToWebMessage({
         version: BRIDGE_CONTRACT_VERSION,
         type: 'MAP_SET_THEME',
@@ -58,6 +60,27 @@ describe('bridge-contract', () => {
         payload: { theme },
       });
     }
+    for (const basemap of BASEMAP_MODES) {
+      const parsed = parseRNToWebMessage({
+        version: BRIDGE_CONTRACT_VERSION,
+        type: 'MAP_SET_BASEMAP',
+        payload: { basemap },
+      });
+      expect(parsed).toEqual({
+        version: 1,
+        type: 'MAP_SET_BASEMAP',
+        payload: { basemap },
+      });
+    }
+    expect(normalizeBasemapMode('light')).toBe('open-bright');
+    expect(normalizeBasemapMode('street')).toBe('open-bright');
+    expect(normalizeBasemapMode('dark')).toBe('open-dark');
+    expect(normalizeBasemapMode('satellite')).toBe('google-satellite');
+    expect(normalizeBasemapMode('mapbox-globe')).toBe('osm-standard');
+    expect(normalizeBasemapMode('mapbox-markers')).toBe('osm-standard');
+    expect(normalizeBasemapMode('google-default')).toBe('osm-standard');
+    expect(normalizeBasemapMode('osm-standard')).toBe('osm-standard');
+
     expect(
       parseRNToWebMessage({
         version: BRIDGE_CONTRACT_VERSION,
@@ -65,5 +88,71 @@ describe('bridge-contract', () => {
         payload: { theme: 'hybrid' },
       }),
     ).toBeNull();
+  });
+
+  it('validates MAP_SET_OPTIONS, MAP_SET_PAUSED, and MAP_SET_QUALITY', () => {
+    expect(
+      parseRNToWebMessage({
+        type: 'MAP_SET_OPTIONS',
+        payload: { show3DModels: true, pitch: 52, vehicleRenderMode: 'auto' },
+      })?.type,
+    ).toBe('MAP_SET_OPTIONS');
+
+    expect(
+      parseRNToWebMessage({
+        type: 'MAP_SET_PAUSED',
+        payload: { paused: true },
+      }),
+    ).toEqual({ version: 1, type: 'MAP_SET_PAUSED', payload: { paused: true } });
+
+    expect(
+      parseRNToWebMessage({
+        type: 'MAP_SET_QUALITY',
+        payload: { quality: 'battery_saver' },
+      })?.type,
+    ).toBe('MAP_SET_QUALITY');
+
+    expect(
+      parseRNToWebMessage({
+        type: 'MAP_SET_OPTIONS',
+        payload: { pitch: 120 },
+      }),
+    ).toBeNull();
+  });
+
+  it('validates MAP_FOLLOW_VEHICLE mode and followSatelliteUnderlay options', () => {
+    expect(
+      parseRNToWebMessage({
+        type: 'MAP_FOLLOW_VEHICLE',
+        payload: { vehicleId: 'fi-hsl:tram:3', mode: 'pov' },
+      }),
+    ).toEqual({
+      version: 1,
+      type: 'MAP_FOLLOW_VEHICLE',
+      payload: { vehicleId: 'fi-hsl:tram:3', mode: 'pov' },
+    });
+
+    // Legacy payload without optional mode still parses cleanly
+    expect(
+      parseRNToWebMessage({
+        type: 'MAP_FOLLOW_VEHICLE',
+        payload: { vehicleId: null },
+      }),
+    ).toEqual({
+      version: 1,
+      type: 'MAP_FOLLOW_VEHICLE',
+      payload: { vehicleId: null },
+    });
+
+    expect(
+      parseRNToWebMessage({
+        type: 'MAP_SET_OPTIONS',
+        payload: { followSatelliteUnderlay: true },
+      }),
+    ).toEqual({
+      version: 1,
+      type: 'MAP_SET_OPTIONS',
+      payload: { followSatelliteUnderlay: true },
+    });
   });
 });

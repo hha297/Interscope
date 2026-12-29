@@ -85,7 +85,7 @@ export function createDefaultAdapterFactory(config: AppConfig): AdapterFactory {
             ]
           : [];
       case 'ee-tallinn':
-        return [new TallinnGpsAdapter({ region: regionId, bbox: region.bbox, pollIntervalMs: 3000 })];
+        return [new TallinnGpsAdapter({ region: regionId, bbox: region.bbox, pollIntervalMs: 10000 })];
       case 'no-bergen':
       case 'no-trondheim':
       case 'no-stavanger':

@@ -53,6 +53,7 @@ export default async function CityRoutePage({ params }: RoutePageProps) {
         lat: cityInfo.center.lat,
         lon: cityInfo.center.lon,
         zoom: cityInfo.zoom,
+        bbox: cityInfo.bbox ?? null,
       }}
     />
   );

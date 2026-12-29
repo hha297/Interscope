@@ -12,12 +12,15 @@
     "sync:logo": "node scripts/sync-logo.mjs",
     "build": "node scripts/sync-logo.mjs && turbo run build",
     "dev": "node scripts/sync-logo.mjs && turbo run dev",
+    "dev:all": "node scripts/sync-logo.mjs && node scripts/dev-all.mjs",
+    "dev:android": "node scripts/sync-logo.mjs && node scripts/dev-all.mjs --android",
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint",
     "clean": "turbo run clean"
   },
   "devDependencies": {
+    "supabase": "^3.8.0",
     "turbo": "^2.5.4",
     "typescript": "^5.8.3"
   }

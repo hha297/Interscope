@@ -7,6 +7,52 @@ import {
 
 export const BRIDGE_CONTRACT_VERSION = 1 as const;
 
+export const BASEMAP_MODES = [
+  'mapbox-3d',
+  'mapbox-2d-overlay',
+  'google-satellite',
+  'open-bright',
+  'open-dark',
+  'osm-standard',
+] as const;
+
+export const DEFAULT_BASEMAP_MODE = 'mapbox-3d' as const;
+
+export const BasemapModeSchema = z.enum(BASEMAP_MODES);
+export type BasemapMode = z.infer<typeof BasemapModeSchema>;
+
+export const LegacyMapThemeSchema = z.enum([
+  'dark',
+  'light',
+  'satellite',
+  'street',
+  'mapbox-globe',
+  'mapbox-markers',
+  'google-default',
+]);
+export type LegacyMapTheme = z.infer<typeof LegacyMapThemeSchema>;
+
+export const MapThemeValueSchema = z.union([BasemapModeSchema, LegacyMapThemeSchema]);
+export type MapThemeValue = z.infer<typeof MapThemeValueSchema>;
+
+export function normalizeBasemapMode(input: MapThemeValue): BasemapMode {
+  switch (input) {
+    case 'light':
+    case 'street':
+      return 'open-bright';
+    case 'dark':
+      return 'open-dark';
+    case 'satellite':
+      return 'google-satellite';
+    case 'mapbox-globe':
+    case 'mapbox-markers':
+    case 'google-default':
+      return 'osm-standard';
+    default:
+      return input;
+  }
+}
+
 export const RNToWebMessageSchema = z.discriminatedUnion('type', [
   z.object({
     version: z.literal(BRIDGE_CONTRACT_VERSION).default(BRIDGE_CONTRACT_VERSION),
@@ -33,13 +79,29 @@ export const RNToWebMessageSchema = z.discriminatedUnion('type', [
     type: z.literal('MAP_FOLLOW_VEHICLE'),
     payload: z.object({
       vehicleId: z.string().min(1).nullable(),
+      mode: z.enum(['follow', 'follow3d', 'pov']).optional(),
+    }),
+  }),
+  z.object({
+    version: z.literal(BRIDGE_CONTRACT_VERSION).default(BRIDGE_CONTRACT_VERSION),
+    type: z.literal('MAP_SELECT_VEHICLE'),
+    payload: z.object({
+      vehicleId: z.string().min(1).nullable(),
+      flyTo: z.boolean().optional(),
     }),
   }),
   z.object({
     version: z.literal(BRIDGE_CONTRACT_VERSION).default(BRIDGE_CONTRACT_VERSION),
     type: z.literal('MAP_SET_THEME'),
     payload: z.object({
-      theme: z.enum(['dark', 'light', 'satellite']),
+      theme: MapThemeValueSchema,
+    }),
+  }),
+  z.object({
+    version: z.literal(BRIDGE_CONTRACT_VERSION).default(BRIDGE_CONTRACT_VERSION),
+    type: z.literal('MAP_SET_BASEMAP'),
+    payload: z.object({
+      basemap: BasemapModeSchema,
     }),
   }),
   z.object({
@@ -47,6 +109,36 @@ export const RNToWebMessageSchema = z.discriminatedUnion('type', [
     type: z.literal('MAP_SET_QUALITY'),
     payload: z.object({
       quality: z.enum(['high', 'balanced', 'battery_saver']),
+    }),
+  }),
+  z.object({
+    version: z.literal(BRIDGE_CONTRACT_VERSION).default(BRIDGE_CONTRACT_VERSION),
+    type: z.literal('MAP_SET_OPTIONS'),
+    payload: z.object({
+      show3DModels: z.boolean().optional(),
+      showMarkers: z.boolean().optional(),
+      showUnderground: z.boolean().optional(),
+      pitch: z.number().finite().min(0).max(82).optional(),
+      vehicleRenderMode: z.enum(['auto', '3d', 'icon2d', 'illustration2d']).optional(),
+      followSatelliteUnderlay: z.boolean().optional(),
+    }),
+  }),
+  z.object({
+    version: z.literal(BRIDGE_CONTRACT_VERSION).default(BRIDGE_CONTRACT_VERSION),
+    type: z.literal('MAP_SET_PAUSED'),
+    payload: z.object({
+      paused: z.boolean(),
+    }),
+  }),
+  z.object({
+    version: z.literal(BRIDGE_CONTRACT_VERSION).default(BRIDGE_CONTRACT_VERSION),
+    type: z.literal('MAP_SET_USER_LOCATION'),
+    payload: z.object({
+      lat: z.number().finite().min(-90).max(90),
+      lon: z.number().finite().min(-180).max(180),
+      accuracyMeters: z.number().finite().min(0).nullable().optional(),
+      flyTo: z.boolean().optional(),
+      zoom: z.number().finite().min(1).max(20).optional(),
     }),
   }),
   z.object({

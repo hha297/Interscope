@@ -189,7 +189,7 @@ export async function fetchJson<T>(url: string, options: FetchJsonOptions = {}):
 export async function fetchText(url: string, options: FetchJsonOptions = {}): Promise<string> {
   const response = await fetch(url, {
     method: options.method ?? 'GET',
-    headers: { 'Accept-Encoding': 'gzip', ...options.headers },
+    headers: { ...options.headers },
     body: options.body,
     signal: options.signal,
   });

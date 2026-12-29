@@ -1,0 +1,688 @@
+{
+  "live": "Trực tiếp",
+  "connecting": "Đang kết nối…",
+  "loadingCity": "Đang tải {{city}}…",
+  "searchPlaceholder": "Tìm số tuyến, ga, điểm đến…",
+  "noResults": "Không có tuyến nào khớp “{{query}}”",
+  "toward": "Hướng {{dest}}",
+  "activeCount": "{{count}} xe",
+  "all": "Tất cả",
+  "modes": {
+    "bus": "Xe buýt",
+    "tram": "Tàu điện",
+    "metro": "Metro",
+    "train": "Tàu hỏa",
+    "ferry": "Phà"
+  },
+  "badgeModes": {
+    "bus": "Buýt",
+    "tram": "Tàu điện",
+    "metro": "Metro",
+    "train": "Tàu",
+    "ferry": "Phà"
+  },
+  "displayLayers": "HIỂN THỊ & LỚP BẢN ĐỒ",
+  "mapStyle": "Kiểu bản đồ",
+  "mapStyles": {
+    "street": "Đường phố",
+    "dark": "Tối",
+    "satellite": "Vệ tinh"
+  },
+  "satelliteArchivedNote": "Ảnh vệ tinh là ảnh lưu trữ (không theo thời gian thực). Chỉ phương tiện giao thông là trực tiếp.",
+  "vehicleStyle": "Kiểu phương tiện",
+  "vehicleStyles": {
+    "auto": "Tự động",
+    "3d": "Mô hình 3D",
+    "icon2d": "Icon 2D",
+    "illustration2d": "Xe 2D"
+  },
+  "illustrationNote": "Hình minh họa vector từ trên xuống (không có ảnh chụp thật).",
+  "routeBadges": "Nhãn số tuyến",
+  "routeBadgesDesc": "Hiển thị tuyến ở mọi mức zoom",
+  "undergroundLines": "Tuyến chạy ngầm",
+  "undergroundLinesDesc": "Làm mờ các đoạn metro trong hầm",
+  "perspective3d": "Góc nhìn 3D",
+  "perspective3dDesc": "Nghiêng camera góc 52°",
+  "zoomLabel": "Thu phóng {{value}}",
+  "readout3dBadges": "3D + Nhãn",
+  "readout2dVehicles": "Xe 2D",
+  "readout2dIcons": "Icon 2D",
+  "readoutBadgesOnly": "Chỉ nhãn",
+  "models": {
+    "bus_standard": "Xe buýt đô thị (12m)",
+    "bus_articulated": "Xe buýt nối toa (18m)",
+    "bus_double_decker": "Xe buýt hai tầng",
+    "tram_module": "Tàu điện nối toa",
+    "metro_car": "Đoàn tàu Metro",
+    "train_car": "Đoàn tàu hỏa",
+    "ferry": "Phà chở khách"
+  },
+  "currentStop": "Trạm hiện tại",
+  "nextStop": "Trạm tiếp theo",
+  "speed": "Tốc độ",
+  "schedule": "Lịch trình",
+  "onTime": "Đúng giờ",
+  "heading": "Hướng",
+  "vehicle": "Loại xe",
+  "follow": "Theo dõi",
+  "following": "Đang theo dõi",
+  "pov": "POV",
+  "exitPov": "Thoát POV",
+  "simulatedPov": "POV MÔ PHỎNG",
+  "simulatedPovSub": "GPS + bản đồ 3D (không phải video thật)",
+  "rotateWithHeading": "Xoay bản đồ theo hướng xe",
+  "chase": "Bám sát",
+  "satelliteRoadView": "Nền vệ tinh mặt đường",
+  "asphaltView": "Đường nhựa",
+  "showRoadmap": "Hiện lộ trình",
+  "hideRoadmap": "Ẩn lộ trình",
+  "tickets": "Mua vé ↗",
+  "routeRoadmap": "LỘ TRÌNH TUYẾN",
+  "stopsCount": "{{count}} trạm",
+  "officialShape": "Tuyến chính thức",
+  "stopOrder": "Thứ tự trạm",
+  "now": "Hiện tại",
+  "underground": "Dưới hầm",
+  "loadingRoute": "Đang tải lộ trình & trạm…",
+  "lightTheme": "Chuyển bản đồ sáng",
+  "darkTheme": "Chuyển bản đồ tối",
+  "myLocation": "Vị trí của tôi",
+  "locating": "Đang định vị…",
+  "recenterCity": "Về trung tâm {{city}}",
+  "locationDenied": "Bị từ chối quyền vị trí. Hãy cho phép định vị trên trình duyệt.",
+  "locationUnavailable": "Không thể lấy vị trí hiện tại của bạn.",
+  "aboutEyebrow": "VỀ INTERSCOPE",
+  "aboutTitle": "Giao thông công cộng 3D thời gian thực",
+  "aboutBody": "Theo dõi xe buýt, tàu điện, metro, tàu hỏa và phà theo thời gian thực. Interscope không bán vé.",
+  "aboutAttribution": "Nguồn dữ liệu: HSL / Digitransit · Fintraffic / Digitraffic (CC BY 4.0) · Bản đồ: OpenFreeMap / © OpenStreetMap · Ảnh vệ tinh: © Esri, © Mapbox, City of Helsinki (CC BY 4.0).",
+  "unifiedApiDocs": "Tài liệu API",
+  "hslTickets": "Vé HSL ↗",
+  "vrTickets": "Vé VR ↗",
+  "cityPicker": {
+    "eyebrow": "BẠN ĐANG SỐNG Ở ĐÂU?",
+    "title": "Chọn thành phố của bạn",
+    "subtitle": "Chọn quốc gia, khu vực và thành phố/thị trấn để tải toàn bộ phương tiện đang chạy.",
+    "country": "Quốc gia",
+    "region": "Khu vực",
+    "city": "Thành phố / thị trấn (tùy chọn)",
+    "selectCountry": "Chọn quốc gia",
+    "selectRegion": "Chọn khu vực",
+    "countryFirst": "Hãy chọn quốc gia trước",
+    "allCitiesOptional": "Tất cả thành phố trong khu vực (tùy chọn)",
+    "regionFirst": "Hãy chọn khu vực trước",
+    "searchCountry": "Tìm quốc gia…",
+    "searchRegion": "Tìm khu vực…",
+    "searchCity": "Tìm thành phố hoặc thị trấn…",
+    "noCountry": "Không tìm thấy quốc gia",
+    "noRegion": "Không tìm thấy khu vực",
+    "noCity": "Không tìm thấy thành phố",
+    "regionsAvailable_one": "{{count}} khu vực khả dụng",
+    "regionsAvailable_other": "{{count}} khu vực khả dụng",
+    "activeShort": "{{count}} xe",
+    "live": "Trực tiếp",
+    "partial": "Một phần",
+    "simulated": "Mô phỏng",
+    "loading": "Đang tải danh sách quốc gia và khu vực…",
+    "errorPrefix": "Không kết nối được backend",
+    "useMyLocation": "Dùng vị trí của tôi",
+    "skip": "Bỏ qua",
+    "showLiveTransit": "Xem giao thông"
+  },
+  "shell": {
+    "backToHome": "Về trang chủ",
+    "onThisPage": "TRÊN TRANG NÀY",
+    "lastUpdated": "Cập nhật lần cuối:",
+    "questionsContact": "Có thắc mắc? Liên hệ",
+    "light": "Sáng",
+    "dark": "Tối",
+    "legalSupport": "Pháp lý & Hỗ trợ",
+    "terms": "Điều khoản sử dụng",
+    "privacy": "Chính sách bảo mật",
+    "dataAttribution": "Nguồn dữ liệu",
+    "support": "Hỗ trợ",
+    "developers": "Lập trình viên",
+    "apiDocs": "Unified API (v1)",
+    "apiKeys": "API Keys",
+    "contactB2B": "Liên hệ & B2B",
+    "contactNote": "API thương mại, hợp tác dữ liệu hoặc hỗ trợ — để lại email để bắt đầu.",
+    "emailPlaceholder": "ban@congty.com",
+    "invalidEmail": "Vui lòng nhập email hợp lệ.",
+    "copyright": "© 2026 Interscope · Chỉ là nền tảng trực quan hóa — vé do nhà vận hành chính thức phát hành.",
+    "sections": {
+      "terms": "Điều khoản sử dụng",
+      "privacy": "Chính sách bảo mật",
+      "contact": "Liên hệ & B2B",
+      "api": "Tài liệu API v1",
+      "keys": "API Keys"
+    }
+  },
+  "landing": {
+    "nav": {
+      "features": "Tính năng",
+      "coverage": "Khu vực",
+      "api": "API",
+      "mobile": "Ứng dụng",
+      "openMap": "Mở bản đồ"
+    },
+    "hero": {
+      "eyebrow": "GIAO THÔNG CÔNG CỘNG 3D THỜI GIAN THỰC",
+      "title": "Ngắm nhìn thành phố chuyển động trong 3D.",
+      "subtitle": "Theo dõi xe buýt, tàu điện, metro, tàu hỏa và phà trên bản đồ thực với mô hình 3D nhẹ, lộ trình chính thức và chuyển động mượt mà theo thời gian thực.",
+      "primaryCta": "Mở bản đồ 3D đầy đủ",
+      "secondaryCta": "Xem các thành phố",
+      "disclaimer": "Nền tảng trực quan hóa dữ liệu trực tiếp. Vé chính thức được bán trực tiếp bởi từng nhà vận hành."
+    },
+    "preview": {
+      "liveLabel": "TRỰC TIẾP",
+      "connecting": "Đang kết nối",
+      "openFull": "Mở bản đồ đầy đủ",
+      "hint": "Bản xem trước trực tiếp — kéo, xoay nghiêng hoặc bấm vào xe bất kỳ"
+    },
+    "stats": {
+      "countries": "Quốc gia",
+      "regions": "Khu vực vận hành",
+      "cities": "Thành phố",
+      "modes": "Loại phương tiện"
+    },
+    "features": {
+      "eyebrow": "THIẾT KẾ ĐỂ DỄ NHÌN",
+      "title": "Mọi thứ bạn cần để theo dõi giao thông trực tiếp",
+      "items": [
+        {
+          "title": "Mô hình 3D siêu nhẹ",
+          "body": "Xe buýt nối toa, tàu điện, metro, tàu hỏa và phà dễ nhận diện, có bóng tiếp đất và màu sơn đặc trưng."
+        },
+        {
+          "title": "Lộ trình & Roadmap chính thức",
+          "body": "Hình học đường bộ/đường ray thật, chấm xe trượt trực tiếp theo tiến độ từng trạm và dự kiến ETA."
+        },
+        {
+          "title": "Follow & POV mô phỏng",
+          "body": "Bám theo mượt mà bất kỳ phương tiện nào hoặc trải nghiệm góc nhìn thứ nhất mô phỏng theo GPS."
+        },
+        {
+          "title": "Đường phố, Tối & Vệ tinh",
+          "body": "Chuyển đổi tức thì không gián đoạn dữ liệu, hỗ trợ lớp ảnh hàng không siêu nét theo khu vực."
+        },
+        {
+          "title": "Phân biệt ngầm & nổi",
+          "body": "Metro đi trong hầm tự động làm mờ tinh tế để không rối mắt với luồng giao thông trên mặt đất."
+        },
+        {
+          "title": "Một Unified API duy nhất",
+          "body": "REST & WebSocket đồng nhất cho mọi quốc gia, có sẵn lọc, sắp xếp, bbox và phân trang."
+        }
+      ]
+    },
+    "coverage": {
+      "eyebrow": "MẠNG LƯỚI TRỰC TIẾP",
+      "title": "Chọn thành phố để vào bản đồ full",
+      "subtitle": "Mở thẳng bản đồ 3D toàn màn hình với dữ liệu mở thời gian thực tại Phần Lan, Estonia và Na Uy.",
+      "viewAll": "Xem quốc gia",
+      "regionOne": "khu vực",
+      "regionOther": "khu vực"
+    },
+    "mobile": {
+      "eyebrow": "ỨNG DỤNG DI ĐỘNG",
+      "title": "Interscope cho Android & iOS",
+      "subtitle": "Ứng dụng native tích hợp sẵn 3D engine cục bộ, lưu trạm yêu thích, cảnh báo trễ và chế độ Follow mượt mà.",
+      "inDev": "Đang phát triển",
+      "playTop": "SẮP RA MẮT TRÊN",
+      "playMain": "Google Play",
+      "appTop": "SẮP RA MẮT TRÊN",
+      "appMain": "App Store",
+      "noticeTitle": "Ứng dụng di động đang phát triển / bảo trì",
+      "noticeBody": "Phiên bản Android (Google Play) và iOS (App Store) hiện đang trong quá trình phát triển và hoàn thiện. Trong lúc đó bạn có thể trải nghiệm đầy đủ bản đồ 3D trực tiếp ngay trên trình duyệt.",
+      "noticeAction": "Mở bản đồ 3D đầy đủ",
+      "close": "Đóng"
+    },
+    "apiSection": {
+      "eyebrow": "NỀN TẢNG DEVELOPER",
+      "title": "Một API thống nhất cho toàn cầu",
+      "subtitle": "Mỗi nguồn dữ liệu được tách adapter riêng phía sau, đầu ra REST/WebSocket dùng chung 1 schema chuẩn với filter, sort và pagination.",
+      "cta": "Xem tài liệu API"
+    },
+    "contribute": {
+      "eyebrow": "MÃ NGUỒN MỞ · ĐANG HOÀN THIỆN",
+      "title": "Cùng đóng góp cho Interscope trên GitHub",
+      "body": "Dự án vẫn đang trong quá trình hoàn thiện nên còn nhiều thiếu sót — một số thành phố, tuyến đường, dữ liệu hãng hoặc chi tiết hiển thị có thể chưa đầy đủ hoặc còn sai lệch. Rất mong nhận được góp ý, báo lỗi, adapter vùng mới và bản dịch từ cộng đồng.",
+      "cta": "Đóng góp trên GitHub",
+      "issuesCta": "Báo lỗi / đề xuất"
+    },
+    "footer": {
+      "tagline": "Nền tảng trực quan hóa giao thông công cộng 3D thời gian thực, sẵn sàng mở rộng toàn cầu."
+    }
+  },
+  "contact": {
+    "eyebrow": "B2B · HỢP TÁC · HỖ TRỢ",
+    "title": "Liên hệ Interscope",
+    "subtitle": "Liên hệ về gói API thương mại, tích hợp thành phố mới, hợp tác dữ liệu, hỗ trợ kỹ thuật hoặc yêu cầu GDPR.",
+    "topicLabel": "Bạn cần hỗ trợ vấn đề gì?",
+    "topics": [
+      "B2B / API thương mại",
+      "Hợp tác dữ liệu",
+      "Hỗ trợ kỹ thuật",
+      "Báo lỗi",
+      "GDPR / Bảo mật",
+      "Khác"
+    ],
+    "emailLabel": "Email của bạn *",
+    "emailPlaceholder": "ban@congty.com",
+    "companyLabel": "Công ty / Tổ chức (tùy chọn)",
+    "companyPlaceholder": "Transit Lab",
+    "messageLabel": "Nội dung *",
+    "messagePlaceholder": "Khu vực cần dữ liệu, lưu lượng API, câu hỏi hỗ trợ hoặc góp ý…",
+    "errEmailRequired": "Vui lòng nhập địa chỉ email.",
+    "errEmailInvalid": "Vui lòng nhập email hợp lệ.",
+    "errMessageRequired": "Vui lòng nhập nội dung ngắn trước khi gửi.",
+    "sendBtn": "Gửi qua email",
+    "copyBtn": "Sao chép nội dung",
+    "copiedBtn": "Đã sao chép ✓",
+    "draftSuccess": "Ứng dụng email sẽ mở sẵn bản nháp gửi tới {{email}}. Nếu không tự mở, bấm “Sao chép nội dung” và gửi trực tiếp nhé."
+  },
+  "auth": {
+    "eyebrow": "CỔNG LẬP TRÌNH VIÊN",
+    "title": "Đăng nhập Interscope",
+    "subtitle": "Tạo và quản lý API key đã mã hóa (is_live_…) cho REST & WebSocket giao thông 3D thời gian thực.",
+    "github": "Tiếp tục với GitHub",
+    "githubPending": "Đang chuyển sang GitHub…",
+    "google": "Tiếp tục với Google",
+    "googlePending": "Đang chuyển sang Google…",
+    "divider": "hoặc tiếp tục bằng email",
+    "emailPlaceholder": "developer@example.com",
+    "sendLink": "Gửi liên kết đăng nhập",
+    "sending": "Đang gửi…",
+    "linkSent": "Đã gửi liên kết đăng nhập! Hãy kiểm tra hộp thư email.",
+    "invalidEmail": "Vui lòng nhập địa chỉ email hợp lệ.",
+    "securityNote": "Băm HMAC-SHA256 · Chỉ hiện 1 lần · Không lưu dạng chữ thường",
+    "configEyebrow": "CẦN CẤU HÌNH",
+    "configTitle": "Chưa cấu hình Supabase",
+    "checking": "Đang kiểm tra phiên đăng nhập…",
+    "signedIn": "ĐÃ ĐĂNG NHẬP",
+    "dashboardTitle": "API Keys của bạn",
+    "signOut": "Đăng xuất",
+    "keyNamePlaceholder": "Tên key (vd: Helsinki Dashboard)",
+    "keyNameRequired": "Vui lòng nhập tên cho API key.",
+    "createKey": "Tạo API Key",
+    "creatingKey": "Đang tạo…",
+    "copyWarning": "Hãy sao chép API key ngay bây giờ — nó sẽ không hiển thị lại:",
+    "copyKey": "Sao chép key",
+    "copiedKey": "Đã sao chép ✓",
+    "yourKeys": "Danh sách key",
+    "noKeys": "Chưa có API key nào. Hãy tạo key Sandbox đầu tiên ở trên.",
+    "colName": "Tên",
+    "colPrefix": "Tiền tố",
+    "colTier": "Gói",
+    "colStatus": "Trạng thái",
+    "colCreated": "Ngày tạo",
+    "statusActive": "Hoạt động",
+    "statusRevoked": "Đã thu hồi",
+    "revoke": "Thu hồi"
+  },
+  "terms": {
+    "eyebrow": "PHÁP LÝ",
+    "title": "Điều khoản sử dụng",
+    "date": "28/12/2026",
+    "lead": "Điều khoản sử dụng này điều chỉnh việc bạn truy cập và sử dụng website, bản đồ 3D thời gian thực, ứng dụng di động và API của Interscope. Khi sử dụng dịch vụ, bạn đồng ý với các điều khoản này.",
+    "notice": "Lưu ý: Văn bản này mô tả minh bạch điều khoản cho nền tảng mã nguồn mở đang phát triển và không thay thế tư vấn pháp lý chính thức.",
+    "b2bLink": "form liên hệ B2B",
+    "toc": {
+      "acceptance": "1. Chấp nhận & phạm vi",
+      "nonGoals": "2. Không bán vé / không thay thế an toàn",
+      "accounts": "3. Tài khoản & API key",
+      "acceptableUse": "4. Sử dụng hợp lệ",
+      "accuracy": "5. Miễn trừ dữ liệu thời gian thực",
+      "attribution": "6. Nguồn dữ liệu & ghi công",
+      "ip": "7. Sở hữu trí tuệ & mã nguồn mở",
+      "liability": "8. Giới hạn trách nhiệm",
+      "termination": "9. Tạm ngưng & chấm dứt",
+      "law": "10. Luật áp dụng & thay đổi",
+      "contact": "11. Liên hệ"
+    }
+  },
+  "privacy": {
+    "eyebrow": "BẢO MẬT & GDPR",
+    "title": "Chính sách bảo mật",
+    "date": "28/12/2026",
+    "note": "Tuân thủ định hướng EU GDPR (2016/679) và Đạo luật bảo vệ dữ liệu Phần Lan (1050/2018).",
+    "lead": "Interscope áp dụng nguyên tắc tối thiểu hóa dữ liệu. Chúng tôi không bán dữ liệu cá nhân, không gắn trình theo dõi quảng cáo và bạn có thể xem bản đồ mà không cần đăng nhập.",
+    "toc": {
+      "controller": "1. Bên kiểm soát dữ liệu",
+      "dataCollected": "2. Dữ liệu thu thập",
+      "legalBases": "3. Mục đích & cơ sở pháp lý",
+      "location": "4. Vị trí & lưu trữ trình duyệt",
+      "processors": "5. Bên xử lý & chuyển dữ liệu",
+      "retention": "6. Lưu trữ & xóa dữ liệu",
+      "security": "7. Biện pháp bảo mật",
+      "rights": "8. Quyền GDPR của bạn",
+      "children": "9. Quyền riêng tư trẻ em",
+      "updates": "10. Thay đổi & liên hệ"
+    }
+  },
+  "preview": {
+    "loadingRoute": "Đang tải lộ trình…",
+    "routeUnavailable": "Chưa có hình học lộ trình cho xe này",
+    "feedUnavailable": "Nguồn dữ liệu tạm gián đoạn: {{error}}",
+    "clearSelection": "Bỏ chọn phương tiện",
+    "clearTitle": "Bỏ chọn",
+    "stopsInline": "{{count}} trạm"
+  },
+  "viewerAria": {
+    "changeCity": "Đổi thành phố hoặc khu vực",
+    "clearSearch": "Xóa tìm kiếm",
+    "displayLayers": "Hiển thị & lớp bản đồ",
+    "tiltTo2d": "Chuyển góc nhìn 2D từ trên xuống",
+    "tiltTo3d": "Chuyển góc nhìn nghiêng 3D",
+    "tiltTitle3d": "Nghiêng 2D / 3D (đang bật 3D)",
+    "tiltTitle2d": "Nghiêng 2D / 3D (đang bật 2D)",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "resetNorth": "Xoay về hướng Bắc",
+    "aboutSources": "Thông tin & nguồn dữ liệu"
+  },
+  "apiDocs": {
+    "eyebrow": "TÀI LIỆU LẬP TRÌNH VIÊN",
+    "title": "Unified Transit API (v1)",
+    "lead": "Một chuẩn REST và WebSocket thống nhất cho mọi quốc gia và nhà vận hành. Mỗi nguồn dữ liệu được tách adapter riêng bên trong để mọi ứng dụng luôn nhận chung một schema JSON.",
+    "wipTitle": "Đang hoàn thiện",
+    "wipBody": "Nền tảng và tài liệu API vẫn đang phát triển liên tục. Vui lòng báo lỗi hoặc góp ý tại",
+    "baseUrlLabel": "Base URL (môi trường local)",
+    "wsUrlLabel": "Realtime WebSocket",
+    "toc": {
+      "overview": "Tổng quan",
+      "authentication": "Xác thực & API Keys",
+      "quickstart": "Bắt đầu nhanh",
+      "endpoints": "REST Endpoints",
+      "filtering": "Lọc, Sắp xếp & Phân trang",
+      "schema": "Schema phương tiện chuẩn",
+      "websocket": "Luồng WebSocket Realtime",
+      "freshness": "Độ mới & mã lỗi",
+      "sources": "Nguồn dữ liệu & ghi công",
+      "roadmap": "Lộ trình & đóng góp"
+    },
+    "h": {
+      "auth": "Xác thực & API Keys",
+      "quickstart": "Bắt đầu nhanh",
+      "endpoints": "REST Endpoints",
+      "filtering": "Lọc, Sắp xếp & Phân trang",
+      "schema": "Schema phương tiện chuẩn",
+      "websocket": "Luồng WebSocket Realtime",
+      "freshness": "Vòng đời độ mới & mã lỗi",
+      "sources": "Nguồn dữ liệu & ghi công",
+      "roadmap": "Lộ trình & đóng góp"
+    },
+    "p": {
+      "authCurrent": "Các endpoint public trên backend local hiện chưa bắt buộc API key. Key nguồn dữ liệu gốc được giữ kín hoàn toàn trong .env backend và không lộ ra client.",
+      "authPlanned": "Kế hoạch cho bản public / B2B (Giai đoạn 3): API key băm lưu trong PostgreSQL, rate limit theo gói (Sandbox / Pro / Business), xoay vòng key và token WebSocket.",
+      "quickstart": "Truy vấn xe trực tiếp tại Helsinki hoặc toàn Phần Lan chỉ với một HTTP request.",
+      "filtering": "Tất cả collection endpoint đều dùng chung tham số filter, sort, bbox và pagination.",
+      "schema": "Trường thiếu từ nguồn gốc luôn trả về null. Interscope tuyệt đối không tự bịa tọa độ GPS, tốc độ hay độ trễ.",
+      "websocket": "Kết nối một lần tới /api/v1/realtime và đăng ký đúng khu vực cần xem. Worker vùng tự bật khi có người nghe và tắt an toàn khi rảnh.",
+      "freshness": "Mỗi phương tiện chuyển trạng thái theo timestamp thực để không bao giờ hiển thị xe cũ như đang chạy trực tiếp.",
+      "contributing": "Dự án mã nguồn mở đang được hoàn thiện. Đóng góp hoặc báo lỗi tại"
+    },
+    "col": {
+      "method": "Method",
+      "path": "Đường dẫn",
+      "description": "Mô tả",
+      "parameter": "Tham số",
+      "endpoints": "Endpoints",
+      "example": "Giá trị / Ví dụ",
+      "region": "Khu vực / Quốc gia",
+      "adapter": "Nguồn & Adapter",
+      "license": "Giấy phép"
+    }
+  },
+  "termsFull": {
+    "s2Title": "2. Chỉ trực quan hóa — không bán vé hay dịch vụ an toàn",
+    "s2p1": "Interscope là nền tảng trực quan hóa giao thông công cộng độc lập. Chúng tôi không bán vé, không xử lý thanh toán, không vận hành phương tiện và không thay thế công cụ tra cứu hay thông báo chính thức của nhà vận hành.",
+    "s2p2": "Không dựa hoàn toàn vào Interscope cho các chuyến nối quan trọng, tình huống khẩn cấp hoặc điều hướng khi đang lái xe. Luôn kiểm tra lịch trình và thay đổi chính thức từ nhà vận hành.",
+    "s3Title": "3. Tài khoản & Developer API Keys",
+    "s3p1": "Xem bản đồ 3D công khai không cần đăng nhập. Tạo API key hoặc đồng bộ trạm yêu thích yêu cầu đăng nhập (GitHub, Google hoặc email magic link).",
+    "s3items": [
+      "Bạn chịu trách nhiệm bảo mật mọi API key được cấp cho tài khoản của mình.",
+      "API key chỉ lưu dạng băm mật mã và chỉ hiển thị một lần khi tạo. Không nhúng key bí mật vào code client công khai.",
+      "Tuân thủ rate limit, yêu cầu ghi công nguồn và chính sách sử dụng hợp lý theo gói.",
+      "Thu hồi hoặc xoay vòng key ngay lập tức nếu nghi ngờ bị lộ."
+    ],
+    "s4Title": "4. Sử dụng hợp lệ",
+    "s4p1": "Bạn đồng ý không:",
+    "s4items": [
+      "Vượt rào rate limit, xác thực hoặc cơ chế bảo vệ của nguồn dữ liệu gốc.",
+      "Tấn công từ chối dịch vụ, cào dữ liệu ồ ạt hoặc kiểm thử tải khi chưa được cho phép.",
+      "Sử dụng dịch vụ trái pháp luật hoặc vi phạm giấy phép dữ liệu mở.",
+      "Mạo danh dữ liệu là telemetry chính thức hoặc gỡ bỏ thông tin ghi công nguồn.",
+      "Tải lên tệp độc hại hoặc vi phạm bản quyền lên bộ nhớ cộng đồng."
+    ],
+    "s5Title": "5. Miễn trừ về dữ liệu thời gian thực",
+    "s5p1": "Vị trí, hướng, tốc độ, độ trễ và lộ trình được tổng hợp từ nguồn bên thứ ba. Do có thể xảy ra trễ mạng, sai lệch GPS, mất sóng trong hầm hoặc bảo trì nguồn, chúng tôi không đảm bảo tính liên tục tuyệt đối.",
+    "s5p2": "Chế độ POV mô phỏng được dựng từ GPS và bản đồ 3D — không phải camera trực tiếp trên xe. Ảnh vệ tinh là ảnh lưu trữ, không phải thời gian thực.",
+    "s6Title": "6. Nguồn dữ liệu & ghi công dữ liệu mở",
+    "s6p1": "Interscope sử dụng dữ liệu giao thông mở và nhà cung cấp bản đồ bên dưới. Khi sử dụng dịch vụ hoặc API, bạn phải giữ nguyên thông tin ghi công:",
+    "s6colProvider": "Nhà cung cấp / Bộ dữ liệu",
+    "s6colScope": "Phạm vi",
+    "s6colLicense": "Giấy phép / Ghi công",
+    "s6p2": "Tên hãng, số tuyến và logo bên thứ ba thuộc quyền sở hữu của các đơn vị tương ứng.",
+    "s7Title": "7. Sở hữu trí tuệ & mã nguồn mở",
+    "s7p1": "Các phần mã nguồn mở tuân theo giấy phép trong kho GitHub. Thương hiệu Interscope, logo và hạ tầng thương mại thuộc quyền sở hữu trí tuệ được bảo hộ.",
+    "s8Title": "8. Miễn trừ bảo đảm & giới hạn trách nhiệm",
+    "s8p1": "DỊCH VỤ ĐƯỢC CUNG CẤP “NGUYÊN TRẠNG” VÀ “THEO KHẢ NĂNG” KHÔNG KÈM BẤT KỲ BẢO ĐẢM NÀO.",
+    "s8p2": "Trong phạm vi tối đa pháp luật cho phép, Interscope và cộng tác viên không chịu trách nhiệm đối với thiệt hại gián tiếp, trễ chuyến hoặc mất dữ liệu. Không loại trừ trách nhiệm bắt buộc theo luật bảo vệ người tiêu dùng EU/Phần Lan.",
+    "s9Title": "9. Tạm ngưng & chấm dứt",
+    "s9p1": "Chúng tôi có thể tạm ngưng hoặc thu hồi tài khoản/API key vi phạm điều khoản. Bạn có thể yêu cầu xóa tài khoản bất kỳ lúc nào qua email interscope.map@gmail.com.",
+    "s10Title": "10. Luật áp dụng & thay đổi",
+    "s10p1": "Điều khoản này chịu sự điều chỉnh của pháp luật Phần Lan mà không ảnh hưởng quyền lợi người tiêu dùng bắt buộc tại EU. Ngày cập nhật luôn hiển thị ở đầu trang.",
+    "s11Title": "11. Liên hệ",
+    "s11p1": "Với yêu cầu pháp lý, ghi công dữ liệu hoặc hợp tác API thương mại, hãy gửi email tới interscope.map@gmail.com hoặc dùng"
+  },
+  "privacyFull": {
+    "s2Title": "2. Các loại dữ liệu chúng tôi xử lý",
+    "s2items": [
+      "Dữ liệu tài khoản & đăng nhập (tùy chọn): khi đăng nhập qua GitHub, Google hoặc email, Supabase Auth xử lý email, mã người dùng và hồ sơ cơ bản.",
+      "Metadata của API key: tên key, tiền tố (is_live_…), mã băm HMAC-SHA256, gói, rate limit, thời gian tạo/dùng và trạng thái thu hồi. Không bao giờ lưu key gốc.",
+      "Cài đặt & trạm yêu thích: người dùng đăng nhập có thể lưu trạm yêu thích vào DB; khách chỉ lưu trên trình duyệt.",
+      "Log kỹ thuật & bảo mật: địa chỉ IP, user-agent, timestamp và endpoint nhằm duy trì ổn định và chống lạm dụng.",
+      "Yêu cầu hỗ trợ & B2B: thông tin bạn chủ động gửi qua interscope.map@gmail.com hoặc form liên hệ."
+    ],
+    "s3Title": "3. Mục đích & cơ sở pháp lý GDPR",
+    "s3colActivity": "Hoạt động xử lý",
+    "s3colPurpose": "Mục đích",
+    "s3colBasis": "Cơ sở pháp lý (GDPR Art. 6)",
+    "s4Title": "4. Vị trí & bộ nhớ trình duyệt (ePrivacy)",
+    "s4p1": "Chúng tôi không dùng cookie quảng cáo hay trình theo dõi chéo trang. Chỉ dùng bộ nhớ chức năng thiết yếu:",
+    "s4items": [
+      "interscope.language.v1, interscope.siteTheme.v1, interscope.selectedLocation.v1 — ghi nhớ ngôn ngữ, giao diện và thành phố.",
+      "interscope.userLocation.v1 — chỉ lưu tọa độ GPS trên thiết bị của bạn, không tải lên cơ sở dữ liệu.",
+      "Cookie phiên Supabase Auth — cần thiết để duy trì đăng nhập tại /api/keys."
+    ],
+    "s5Title": "5. Bên xử lý phụ & chuyển dữ liệu",
+    "s5p1": "Một số yêu cầu kỹ thuật đi trực tiếp tới các hạ tầng sau:",
+    "s5items": [
+      "Supabase — xác thực, PostgreSQL, Storage, Realtime và Edge Functions (EU — Ireland / eu-west-1).",
+      "Google / GitHub OAuth — chỉ khi bạn chọn đăng nhập bằng các tài khoản đó.",
+      "Nhà cung cấp bản đồ — OpenFreeMap, City of Helsinki, Esri và/hoặc Mapbox nhận yêu cầu tile tiêu chuẩn (IP, zoom/tọa độ)."
+    ],
+    "s5p2": "Mọi chuyển dữ liệu ngoài EEA đều tuân theo quyết định đầy đủ của EU hoặc Điều khoản hợp đồng chuẩn (SCC).",
+    "s6Title": "6. Thời hạn lưu trữ & xóa dữ liệu",
+    "s6items": [
+      "Tài khoản, API key & trạm yêu thích: lưu cho tới khi thu hồi hoặc xóa tài khoản (tự động xóa cascade).",
+      "Log bảo mật & vận hành: chỉ lưu ngắn hạn phục vụ chẩn đoán và bảo vệ hệ thống.",
+      "Email hỗ trợ / B2B: chỉ lưu trong thời gian xử lý yêu cầu hoặc nghĩa vụ pháp lý."
+    ],
+    "s7Title": "7. Biện pháp bảo mật",
+    "s7p1": "Chúng tôi áp dụng mã hóa TLS/HTTPS, Row Level Security (RLS) trên mọi bảng người dùng, băm HMAC-SHA256 cho API key và tách biệt hoàn toàn key công khai với bí mật server. Báo lỗ hổng bảo mật tại interscope.map@gmail.com.",
+    "s8Title": "8. Quyền GDPR của bạn",
+    "s8p1": "Theo GDPR (Điều 15–22), bạn có quyền:",
+    "s8items": [
+      "Truy cập bản sao dữ liệu cá nhân của mình.",
+      "Chỉnh sửa dữ liệu không chính xác.",
+      "Xóa tài khoản và dữ liệu (“quyền được lãng quên”).",
+      "Hạn chế hoặc phản đối việc xử lý dựa trên lợi ích hợp pháp.",
+      "Nhận dữ liệu ở định dạng máy đọc được.",
+      "Rút lại sự đồng ý (như quyền vị trí) bất cứ lúc nào.",
+      "Khiếu nại với cơ quan bảo vệ dữ liệu (Phần Lan: tietosuoja.fi)."
+    ],
+    "s9Title": "9. Quyền riêng tư trẻ em",
+    "s9p1": "Chúng tôi không cố ý thu thập dữ liệu tài khoản từ trẻ em dưới 13 tuổi (hoặc độ tuổi đồng ý tối thiểu tại quốc gia EU của bạn). Liên hệ ngay để xóa nếu phát hiện.",
+    "s10Title": "10. Thay đổi & liên hệ",
+    "s10p1": "Chính sách có thể được cập nhật khi có tính năng mới; ngày cập nhật luôn nằm đầu trang. Liên hệ: interscope.map@gmail.com."
+  },
+  "countryDir": {
+    "eyebrow": "DANH MỤC QUỐC GIA",
+    "subtitle_one": "{{count}} khu vực khả dụng · Trực quan hóa thời gian thực",
+    "subtitle_other": "{{count}} khu vực khả dụng · Trực quan hóa thời gian thực",
+    "searchPlaceholder": "Tìm khu vực, nhà vận hành hoặc thành phố…",
+    "noResults": "Không tìm thấy khu vực hoặc thành phố phù hợp.",
+    "otherCountries": "QUỐC GIA KHÁC",
+    "live": "Trực tiếp",
+    "partial": "Một phần",
+    "simulated": "Mô phỏng",
+    "allInRegion": "Toàn bộ khu vực"
+  },
+  "catalog": {
+    "countries": {
+      "FI": "Phần Lan",
+      "EE": "Estonia",
+      "NO": "Na Uy"
+    },
+    "regions": {
+      "fi-hsl": "Vùng đô thị Helsinki (HSL)",
+      "fi-tampere": "Khu vực Tampere (Nysse)",
+      "fi-turku": "Khu vực Turku (Föli)",
+      "fi-rail": "Đường sắt Phần Lan (VR)",
+      "fi-oulu": "Khu vực Oulu (OSL)",
+      "fi-jyvaskyla": "Khu vực Jyväskylä (Linkki)",
+      "fi-vaasa": "Khu vực Vaasa (Lifti)",
+      "fi-rovaniemi": "Rovaniemi (Linkkari)",
+      "fi-kuopio": "Khu vực Kuopio (Vilkku)",
+      "fi-lahti": "Khu vực Lahti (LSL)",
+      "fi-joensuu": "Khu vực Joensuu (Jojo)",
+      "fi-lappeenranta": "Khu vực Lappeenranta (Jouko)",
+      "fi-hameenlinna": "Giao thông Hämeenlinna",
+      "fi-kotka": "Khu vực Kotka",
+      "fi-kouvola": "Kouvola (Koutsi)",
+      "fi-mikkeli": "Giao thông Mikkeli",
+      "fi-pori": "Khu vực Pori (Porin Linjat)",
+      "fi-rauma": "Giao thông Rauma",
+      "fi-salo": "Salo (Paikku)",
+      "fi-kajaani": "Giao thông Kajaani",
+      "ee-tallinn": "Giao thông công cộng Tallinn",
+      "no-bergen": "Khu vực Bergen (Skyss)",
+      "no-trondheim": "Khu vực Trondheim (AtB)",
+      "no-stavanger": "Stavanger & Sandnes (Kolumbus)",
+      "no-oslo": "Khu vực Oslo"
+    },
+    "areas": {
+      "uusimaa": "Uusimaa",
+      "pirkanmaa": "Pirkanmaa",
+      "southwest-finland": "Tây Nam Phần Lan",
+      "nationwide": "Toàn quốc",
+      "north-ostrobothnia": "Bắc Ostrobothnia",
+      "central-finland": "Miền Trung Phần Lan",
+      "ostrobothnia": "Ostrobothnia",
+      "lapland": "Lapland",
+      "north-savo": "Bắc Savo",
+      "paijat-hame": "Päijät-Häme",
+      "north-karelia": "Bắc Karelia",
+      "south-karelia": "Nam Karelia",
+      "kanta-hame": "Kanta-Häme",
+      "kymenlaakso": "Kymenlaakso",
+      "south-savo": "Nam Savo",
+      "satakunta": "Satakunta",
+      "kainuu": "Kainuu",
+      "harju-county": "Hạt Harju",
+      "vestland": "Vestland",
+      "trondelag": "Trøndelag",
+      "rogaland": "Rogaland",
+      "oslo-akershus": "Oslo & Akershus"
+    },
+    "cities": {
+      "finland-rail": "Toàn Phần Lan"
+    },
+    "coverageNotes": {
+      "no-oslo": "Chỉ gồm tàu hỏa và xe liên vùng; xe buýt nội đô Ruter không được Entur công bố."
+    }
+  },
+  "faq": {
+    "eyebrow": "Câu hỏi thường gặp",
+    "title": "Giải đáp trước khi di chuyển.",
+    "subtitle": "Lý do Interscope ra đời, cách dữ liệu live hoạt động, cam kết quyền riêng tư và cách lập trình viên có thể đóng góp.",
+    "expandAll": "Mở tất cả",
+    "collapseAll": "Thu gọn tất cả",
+    "devPanelShow": "Xem chi tiết đóng góp & API",
+    "devPanelHide": "Ẩn chi tiết đóng góp & API",
+    "devContributeTitle": "Đóng góp trên GitHub",
+    "devContributeBody": "Mở issue để đề xuất khu vực mới hoặc gửi pull request triển khai adapter theo schema UnifiedVehicle dùng chung trong packages/shared-types.",
+    "devApiTitle": "Unified Transit API",
+    "devApiBody": "Truy vấn xe live, tuyến đường, trạm dừng và lộ trình OTP2 đã chuẩn hóa qua một REST + WebSocket API duy nhất.",
+    "categories": {
+      "all": "Tất cả",
+      "product": "Sản phẩm & Miễn trừ",
+      "data": "Dữ liệu & Bản đồ",
+      "privacy": "Riêng tư & Mobile",
+      "developers": "Lập trình viên"
+    },
+    "items": [
+      {
+        "id": "why-created",
+        "category": "product",
+        "q": "Vì sao Interscope được tạo ra?",
+        "a": "Các ứng dụng giao thông chính thức đôi khi báo xe buýt/tàu sắp tới trong 1 phút nhưng đợi 3–4 phút vẫn không thấy đâu. Interscope ra đời để bạn nhìn thấy trực tiếp phương tiện đang ở đâu trên bản đồ theo thời gian thực (hướng di chuyển, tốc độ, trạng thái trễ/đúng giờ) thay vì chờ đợi trong vô định."
+      },
+      {
+        "id": "replace-official",
+        "category": "product",
+        "q": "Interscope có thay thế app chính thức hay bán vé không?",
+        "a": "Không. Interscope không bán vé, không xác thực giá vé và không thay thế ứng dụng giao thông chính thức hay các nhà vận hành địa phương. Đây là công cụ trực quan hóa và khám phá lộ trình thời gian thực độc lập. Hãy luôn dùng ứng dụng nhà vận hành chính thức tại khu vực của bạn để mua vé và kiểm tra thông tin pháp lý."
+      },
+      {
+        "id": "data-accuracy",
+        "category": "data",
+        "q": "Dữ liệu live lấy từ đâu và có chính xác 100% không?",
+        "a": "Tọa độ xe được lấy trực tiếp từ các nguồn dữ liệu giao thông mở do cơ quan địa phương và quốc gia trên toàn thế giới công bố (như GTFS-Realtime, MQTT và SIRI). Độ trễ thấp nhưng vẫn phụ thuộc vào GPS trên xe, đoạn mất sóng hầm, độ trễ vận hành và tình trạng nguồn cấp upstream."
+      },
+      {
+        "id": "satellite-live",
+        "category": "data",
+        "q": "Ảnh vệ tinh / 3D có phải hình ảnh trực tiếp không?",
+        "a": "Không. Google Photorealistic 3D Tiles và lớp ảnh vệ tinh là dữ liệu ảnh đã lưu trữ, không phản ánh thời tiết, kẹt xe hay video đường phố trực tiếp. Chỉ có vị trí phương tiện, badge tuyến và trạng thái trễ là dữ liệu thời gian thực."
+      },
+      {
+        "id": "locate-me",
+        "category": "privacy",
+        "q": "Nút Locate Me có theo dõi hay lưu lịch sử vị trí của tôi không?",
+        "a": "Không. Vị trí chỉ được xin quyền theo nhu cầu khi bạn bấm Locate Me (để đưa camera về chỗ bạn hoặc điền điểm xuất phát trong Journey Planner). Interscope không ghi lại hay lưu trữ lịch sử di chuyển cá nhân."
+      },
+      {
+        "id": "coverage",
+        "category": "product",
+        "q": "Hiện hỗ trợ những thành phố / khu vực nào?",
+        "a": "Interscope được thiết kế như một nền tảng giao thông toàn cầu với kiến trúc adapter tách theo từng khu vực. Độ phủ bắt đầu từ Bắc Âu và liên tục mở rộng sang các thành phố, quốc gia mới trên thế giới khi có nguồn dữ liệu mở thời gian thực."
+      },
+      {
+        "id": "performance-battery",
+        "category": "data",
+        "q": "Chế độ 3D, POV/Chase và các lớp bản đồ (Mapbox, Google Satellite, OpenFreeMap, OSM) có tốn pin hay giật lag không?",
+        "a": "Có thể có trên thiết bị cũ hoặc khi dùng pin. Góc nghiêng 3D, camera Follow/POV/Chase và Google Photorealistic 3D Tiles dùng GPU nhiều hơn chế độ 2D. Để mượt và tiết kiệm pin hơn, bạn có thể chuyển sang bản đồ nhẹ (OpenFreeMap Bright/Dark, OSM) hoặc chọn chất lượng tiết kiệm pin."
+      },
+      {
+        "id": "free-account",
+        "category": "privacy",
+        "q": "Interscope có miễn phí không và có cần tạo tài khoản không?",
+        "a": "Có — Interscope miễn phí cho nhu cầu sử dụng cá nhân và không cần đăng nhập để xem bản đồ live, theo dõi xe hay tìm đường. Tài khoản chỉ dành cho lập trình viên muốn quản lý API key trong Developer Portal."
+      },
+      {
+        "id": "mobile-launch",
+        "category": "privacy",
+        "q": "Khi nào ra mắt ứng dụng Android & iOS?",
+        "a": "Ứng dụng di động React Native (Expo) cho Android và iOS đang được phát triển tích cực với giao diện map-first gốc kết hợp engine 3D WebView dùng chung và chế độ Follow mượt hơn. Phiên bản web hiện đã sẵn sàng trên cả máy tính và điện thoại."
+      },
+      {
+        "id": "developers-contribute",
+        "category": "developers",
+        "q": "Dành cho lập trình viên: cách đóng góp GitHub, viết adapter vùng mới và dùng Unified API?",
+        "a": "Interscope được tổ chức theo mô hình monorepo mở với TypeScript schema dùng chung. Bạn có thể tạo issue, gửi PR thêm adapter khu vực mới hoặc kết nối trực tiếp vào Unified REST + WebSocket API. Mở phần chi tiết bên dưới để xem link và ví dụ request."
+      }
+    ]
+  }
+}

@@ -4,6 +4,13 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import '@/i18n/config';
 import type { CityInfo, RegionInfo } from '@interscope/shared-types';
+import {
+  translateAdminArea,
+  translateCityName,
+  translateCountryName,
+  translateCoverageNote,
+  translateRegionName,
+} from '@/lib/catalogI18n';
 import { CountryFlag } from './CountryFlag';
 import { OperatorBadge } from './OperatorBadge';
 import { CloseIcon, SearchIcon } from './TransitIcons';
@@ -245,34 +252,41 @@ export function CityPickerModal({
       }
     }
     return Array.from(map.values())
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((c) => ({
-        value: c.code,
-        label: c.name,
-        sublabel: t('cityPicker.regionsAvailable', { count: c.regionCount }),
-        searchText: c.name,
-        leading: <CountryFlag country={c.code} width={22} height={15} />,
-        data: { code: c.code, name: c.name },
-      }));
+      .map((c) => {
+        const displayName = translateCountryName(t, c.code, c.name);
+        return {
+          value: c.code,
+          label: displayName,
+          sublabel: t('cityPicker.regionsAvailable', { count: c.regionCount }),
+          searchText: `${displayName} ${c.name}`,
+          leading: <CountryFlag country={c.code} width={22} height={15} />,
+          data: { code: c.code, name: c.name },
+        };
+      })
+      .sort((a, b) => a.label.localeCompare(b.label));
   }, [regions, t]);
 
   const regionOptions = useMemo<SelectOption<RegionInfo>[]>(() => {
     if (!countryCode) return [];
     return regions
       .filter((r) => r.country === countryCode)
-      .map((r) => ({
-        value: r.id,
-        label: r.name,
-        sublabel: `${r.adminArea}${r.vehicleCount > 0 ? ` · ${t('cityPicker.activeShort', { count: r.vehicleCount })}` : ''}`,
-        searchText: `${r.name} ${r.adminArea} ${r.cities.map((c) => c.name).join(' ')} ${r.operators.join(' ')}`,
-        leading: <OperatorBadge regionId={r.id} operator={r.operators[0]} />,
-        badge: r.simulated
-          ? { text: t('cityPicker.simulated'), tone: 'partial' as const }
-          : r.coverage === 'partial'
-            ? { text: t('cityPicker.partial'), tone: 'partial' as const }
-            : { text: t('cityPicker.live'), tone: 'live' as const },
-        data: r,
-      }));
+      .map((r) => {
+        const displayName = translateRegionName(t, r.id, r.name);
+        const displayArea = translateAdminArea(t, r.adminArea);
+        return {
+          value: r.id,
+          label: displayName,
+          sublabel: `${displayArea}${r.vehicleCount > 0 ? ` · ${t('cityPicker.activeShort', { count: r.vehicleCount })}` : ''}`,
+          searchText: `${displayName} ${r.name} ${displayArea} ${r.adminArea} ${r.cities.map((c) => `${translateCityName(t, c.id, r.id, c.name)} ${c.name}`).join(' ')} ${r.operators.join(' ')}`,
+          leading: <OperatorBadge regionId={r.id} operator={r.operators[0]} />,
+          badge: r.simulated
+            ? { text: t('cityPicker.simulated'), tone: 'partial' as const }
+            : r.coverage === 'partial'
+              ? { text: t('cityPicker.partial'), tone: 'partial' as const }
+              : { text: t('cityPicker.live'), tone: 'live' as const },
+          data: r,
+        };
+      });
   }, [regions, countryCode, t]);
 
   const selectedRegion = useMemo(
@@ -282,19 +296,55 @@ export function CityPickerModal({
 
   const cityOptions = useMemo<SelectOption<CityInfo>[]>(() => {
     if (!selectedRegion) return [];
-    return selectedRegion.cities.map((c) => ({
-      value: c.id,
-      label: c.name,
-      sublabel: `${selectedRegion.adminArea}, ${selectedRegion.countryName}`,
-      searchText: c.name,
-      data: c,
-    }));
-  }, [selectedRegion]);
+    const displayRegion = translateRegionName(t, selectedRegion.id, selectedRegion.name);
+    const displayArea = translateAdminArea(t, selectedRegion.adminArea);
+    const displayCountry = translateCountryName(
+      t,
+      selectedRegion.country,
+      selectedRegion.countryName,
+    );
+    const items: SelectOption<CityInfo>[] = [];
+    if (selectedRegion.cities.length > 1) {
+      const allId = `${selectedRegion.id}:all`;
+      const allLabel = t('countryDir.allInRegion');
+      items.push({
+        value: allId,
+        label: allLabel,
+        sublabel: `${displayRegion} · ${displayArea}`,
+        searchText: `${allLabel} all region ${displayRegion} ${selectedRegion.name}`,
+        data: {
+          id: allId,
+          name: selectedRegion.name,
+          center: selectedRegion.center,
+          zoom: Math.min(selectedRegion.defaultZoom, 11.4),
+        },
+      });
+    }
+    for (const c of selectedRegion.cities) {
+      const displayCity = translateCityName(t, c.id, selectedRegion.id, c.name);
+      items.push({
+        value: c.id,
+        label: displayCity,
+        sublabel: `${displayArea}, ${displayCountry}`,
+        searchText: `${displayCity} ${c.name}`,
+        data: c,
+      });
+    }
+    return items;
+  }, [selectedRegion, t]);
 
-  const selectedCity = useMemo(
-    () => selectedRegion?.cities.find((c) => c.id === cityId) ?? null,
-    [selectedRegion, cityId],
-  );
+  const selectedCity = useMemo(() => {
+    if (!selectedRegion || !cityId) return null;
+    if (cityId.endsWith(':all')) {
+      return {
+        id: `${selectedRegion.id}:all`,
+        name: selectedRegion.name,
+        center: selectedRegion.center,
+        zoom: Math.min(selectedRegion.defaultZoom, 11.4),
+      };
+    }
+    return selectedRegion.cities.find((c) => c.id === cityId) ?? null;
+  }, [selectedRegion, cityId]);
 
   if (!open) return null;
 
@@ -398,7 +448,9 @@ export function CityPickerModal({
             />
 
             {selectedRegion?.coverageNote ? (
-              <p className="coverage-note">{selectedRegion.coverageNote}</p>
+              <p className="coverage-note">
+                {translateCoverageNote(t, selectedRegion.id, selectedRegion.coverageNote)}
+              </p>
             ) : null}
           </div>
         )}
@@ -433,12 +485,15 @@ export function CityPickerModal({
               disabled={!selectedRegion}
               onClick={() => {
                 if (!selectedRegion) return;
-                // City/Town is optional: fall back to the region's default center & zoom
+                // City/Town is optional: fall back to the entire region with no municipal bbox
                 const fallbackCity: CityInfo = selectedCity ?? {
                   id: `${selectedRegion.id}:all`,
                   name: selectedRegion.name,
                   center: selectedRegion.center,
-                  zoom: selectedRegion.defaultZoom,
+                  zoom:
+                    selectedRegion.cities.length > 1
+                      ? Math.min(selectedRegion.defaultZoom, 11.4)
+                      : selectedRegion.defaultZoom,
                 };
                 onSelect({ region: selectedRegion, city: fallbackCity });
               }}

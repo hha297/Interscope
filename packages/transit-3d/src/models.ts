@@ -177,6 +177,10 @@ export class VehicleModelFactory {
           transparent: isGhost,
           opacity,
           depthWrite: !isGhost,
+          depthTest: true,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1,
         });
         this.materials.set(fullKey, mat);
       }
@@ -214,6 +218,10 @@ export class VehicleModelFactory {
           transparent: true,
           opacity: this.shadowOpacity * opacity,
           depthWrite: false,
+          depthTest: true,
+          polygonOffset: true,
+          polygonOffsetFactor: -2,
+          polygonOffsetUnits: -2,
         });
         this.materials.set(fullKey, mat);
       }
@@ -237,9 +245,11 @@ export class VehicleModelFactory {
     x = 0,
     y = 0,
     z = 0,
+    renderOrder = 5,
   ): THREE.Mesh {
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(x, y, z);
+    mesh.renderOrder = renderOrder;
     // Crucial: MapLibre passes a custom projectionMatrix; prevent false Three.js frustum culling
     mesh.frustumCulled = false;
     return mesh;
@@ -313,7 +323,7 @@ export class VehicleModelFactory {
       dim.width * 1.38,
       dim.length * 1.18,
     );
-    const shadow = this.makeMesh(shadowGeo, mats.shadow, 0, 0.05, 0);
+    const shadow = this.makeMesh(shadowGeo, mats.shadow, 0, 0.05, 0, 3);
     group.add(shadow);
 
     switch (modelType) {
@@ -875,6 +885,9 @@ export class VehicleModelFactory {
       opacity: 0.92,
       side: THREE.DoubleSide,
       depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
     });
     this.materials.set('selection_ring_outer', outerMaterial);
 
@@ -884,11 +897,14 @@ export class VehicleModelFactory {
       opacity: 0.38,
       side: THREE.DoubleSide,
       depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+      polygonOffsetUnits: -2,
     });
     this.materials.set('selection_ring_ink', inkMat);
 
-    ringGroup.add(this.makeMesh(outerGeo, outerMaterial, 0, 0.12, 0));
-    ringGroup.add(this.makeMesh(innerGeo, inkMat, 0, 0.1, 0));
+    ringGroup.add(this.makeMesh(outerGeo, outerMaterial, 0, 0.12, 0, 4));
+    ringGroup.add(this.makeMesh(innerGeo, inkMat, 0, 0.1, 0, 4));
     ringGroup.visible = false;
     return { group: ringGroup, outerMaterial };
   }
