@@ -420,6 +420,8 @@ export class Transit3DEngine {
   private lastProjectedVisible = false;
   private lastMarkerSyncMs = 0;
   private markersDirty = true;
+  private isActivelyZooming = false;
+  private zoomSettleTimer: number | null = null;
   private markerSyncScheduled = false;
   private lastCameraNotifyMs = 0;
 
@@ -845,13 +847,22 @@ export class Transit3DEngine {
     for (const evtName of ['zoomstart', 'rotatestart', 'pitchstart'] as const) {
       this.map.on(evtName, (e: { originalEvent?: unknown }) => {
         if (e?.originalEvent) releaseOnUserGesture();
+        if (evtName === 'zoomstart') {
+          this.isActivelyZooming = true;
+          if (this.zoomSettleTimer !== null) {
+            window.clearTimeout(this.zoomSettleTimer);
+            this.zoomSettleTimer = null;
+          }
+          this.google3DTiles.setErrorTarget(22);
+        }
       });
     }
 
     this.map.on('move', () => {
       if (!this.map) return;
       const now = performance.now();
-      if (now - this.lastCameraNotifyMs >= 80) {
+      const minInterval = this.isActivelyZooming ? 140 : 80;
+      if (now - this.lastCameraNotifyMs >= minInterval) {
         this.lastCameraNotifyMs = now;
         this.options.onCameraChange?.({
           zoom: this.map.getZoom(),
@@ -865,15 +876,25 @@ export class Transit3DEngine {
       if (!this.map || !this.styleReady) return;
       this.syncGlobeLabelsVisibility();
       this.syncGlobeDragLock();
-      if (this.activeMapEngine === 'maplibre') {
-        const want =
-          (this.options.buildingFacadeDetail ?? true) &&
-          this.quality !== 'battery_saver' &&
-          this.map.getZoom() >= BUILDING_FACADE_MIN_ZOOM;
-        if (want !== this.buildingRealism.isFacadeActive()) {
-          this.applyBuildingRealism();
+    });
+
+    this.map.on('zoomend', () => {
+      if (this.zoomSettleTimer !== null) window.clearTimeout(this.zoomSettleTimer);
+      this.zoomSettleTimer = window.setTimeout(() => {
+        this.isActivelyZooming = false;
+        this.zoomSettleTimer = null;
+        this.google3DTiles.setErrorTarget(12);
+        if (this.map && this.styleReady && this.activeMapEngine === 'maplibre') {
+          const want =
+            (this.options.buildingFacadeDetail ?? true) &&
+            this.quality !== 'battery_saver' &&
+            this.map.getZoom() >= BUILDING_FACADE_MIN_ZOOM;
+          if (want !== this.buildingRealism.isFacadeActive()) {
+            this.applyBuildingRealism();
+          }
         }
-      }
+        this.markersDirty = true;
+      }, 160);
     });
 
     this.map.on('moveend', () => {
@@ -1596,8 +1617,15 @@ export class Transit3DEngine {
                 : zoom < 13.8
                   ? 220
                   : 90;
-          const markerSyncIntervalMs = Math.max(baseIntervalMs, profile.minMarkerIntervalMs);
-          if (this.markersDirty || now - this.lastMarkerSyncMs >= markerSyncIntervalMs) {
+          const markerSyncIntervalMs = Math.max(
+            baseIntervalMs,
+            profile.minMarkerIntervalMs,
+            this.isActivelyZooming ? 420 : 0,
+          );
+          if (
+            (!this.isActivelyZooming && this.markersDirty) ||
+            now - this.lastMarkerSyncMs >= markerSyncIntervalMs
+          ) {
             this.lastMarkerSyncMs = now;
             this.markersDirty = false;
             this.scheduleMarkerSync();
@@ -2109,7 +2137,7 @@ export class Transit3DEngine {
         this.isGoogleSatelliteMode() ? 'google-satellite' : this.mapStyleId,
       ) === 'google-3d-tiles';
     const googleTilesReady = isGoogleMode && this.google3DTiles.isActive();
-    if (googleTilesReady) {
+    if (googleTilesReady && !this.isActivelyZooming) {
       this.google3DTiles.ensureBaselineProbe(nowMs);
     }
     const googleBaselineY = googleTilesReady ? this.google3DTiles.getBaselineGroundY() : null;
@@ -2167,6 +2195,7 @@ export class Transit3DEngine {
         const highPriority = isSelected || isFollowed;
 
         if (
+          !this.isActivelyZooming &&
           (movedFar || expired) &&
           (highPriority || raycastsUsed < MAX_ELEVATION_RAYCASTS_PER_FRAME)
         ) {
@@ -4316,6 +4345,10 @@ export class Transit3DEngine {
     this.stopTrackingLoop();
     this.stopGlobeSpin();
     this.stopLightPresetWatcher();
+    if (this.zoomSettleTimer !== null) {
+      window.clearTimeout(this.zoomSettleTimer);
+      this.zoomSettleTimer = null;
+    }
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
     if (this.reconnectTimer !== null) {

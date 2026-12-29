@@ -58,6 +58,13 @@ export class GooglePhotorealisticTilesManager {
     return this.active && this.loadedModelCount > 0;
   }
 
+  /** Dynamically adjust screen-space error target (higher during rapid zoom to keep FPS smooth). */
+  setErrorTarget(target: number): void {
+    if (this.tiles) {
+      this.tiles.errorTarget = target;
+    }
+  }
+
   getStatus(): City3DTilesStatus {
     return this.status;
   }

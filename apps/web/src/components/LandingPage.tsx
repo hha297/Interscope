@@ -274,7 +274,7 @@ export function LandingPage({ countries, totalRegions, totalCities }: LandingPag
           <p className="lp-hero-subtitle">{copy.hero.subtitle}</p>
 
           <div className="lp-hero-actions">
-            <Link href={primaryMapHref} className="lp-btn-primary lp-btn-lg">
+            <Link href="/fi/helsinki" className="lp-btn-primary lp-btn-lg">
               <span>{copy.hero.primaryCta}</span>
               <span className="arrow-right" aria-hidden="true">→</span>
             </Link>
@@ -693,7 +693,7 @@ export function LandingPage({ countries, totalRegions, totalCities }: LandingPag
                 {copy.mobile.close}
               </button>
               <Link
-                href={primaryMapHref}
+                href="/fi/helsinki"
                 className="pill-btn-primary"
                 style={{ flex: 'none', height: 40, padding: '0 20px' }}
                 onClick={() => setStoreNotice(null)}

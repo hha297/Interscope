@@ -1119,11 +1119,12 @@ button:hover .arrow-left {
   .roadmap-float-card {
     position: fixed;
     left: 16px;
-    top: 138px;
+    top: calc(50% + 44px);
+    transform: translateY(-50%);
     z-index: 27;
     width: 396px;
-    height: min(74dvh, calc(100dvh - 166px));
-    max-height: calc(100dvh - 166px);
+    height: auto;
+    max-height: min(74dvh, calc(100dvh - 166px));
     padding: 20px 22px 16px;
     border-radius: 30px;
     gap: 14px;
