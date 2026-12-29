@@ -633,13 +633,13 @@
         "id": "replace-official",
         "category": "product",
         "q": "Does Interscope replace official transit apps or sell tickets?",
-        "a": "No. Interscope does not sell tickets, validate fares, or replace official regional operators such as HSL, VR, Föli, or Nysse. It is an independent real-time visualization and route exploration tool. Always use your official transit operator app for tickets, legal fare validity, and service guarantees."
+        "a": "No. Interscope does not sell tickets, validate fares, or replace official public transit apps or regional operators. It is an independent real-time visualization and route exploration tool. Always use your local official transit operator app for tickets, legal fare validity, and service guarantees."
       },
       {
         "id": "data-accuracy",
         "category": "data",
         "q": "Where does live data come from, and is it 100% accurate?",
-        "a": "Live positions come directly from open public regional feeds—such as HSL / Digitransit (HFP v2 MQTT), Fintraffic / Digitraffic Railway API (VR trains), and open Nordic feeds under CC BY 4.0. Updates are low-latency, but accuracy still depends on onboard GPS hardware, tunnel dropouts (for example underground Metro segments), operator delays, and upstream feed outages."
+        "a": "Live positions come directly from open public transit feeds published by local and national authorities worldwide (for example GTFS-Realtime, MQTT, and SIRI streams). Updates are low-latency, but accuracy still depends on onboard GPS hardware, tunnel dropouts, operator delays, and upstream feed outages."
       },
       {
         "id": "satellite-live",
@@ -657,7 +657,7 @@
         "id": "coverage",
         "category": "product",
         "q": "Which cities and regions are supported?",
-        "a": "Greater Helsinki (HSL: buses, trams, metro, commuter trains, ferries) and Finnish rail (VR) are the primary flagship coverage, alongside expanding regional adapters across Finland (Waltti cities such as Turku, Tampere, Oulu, and others) and open Nordic feeds. New cities are added continuously via modular per-region adapters."
+        "a": "Interscope is built as a global transit platform powered by modular per-region adapters. Coverage launches in the Nordics and expands continuously to new cities and countries worldwide as open real-time feeds are integrated."
       },
       {
         "id": "performance-battery",

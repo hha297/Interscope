@@ -633,13 +633,13 @@
         "id": "replace-official",
         "category": "product",
         "q": "Korvaako Interscope viralliset sovellukset tai myykö se lippuja?",
-        "a": "Ei. Interscope ei myy lippuja, ei vahvista lipun kelpoisuutta eikä korvaa HSL:n, VR:n, Fölin tai Nyssen virallisia sovelluksia. Se on itsenäinen reaaliaikainen visualisointityökalu. Käytä lippuihin aina virallista sovellusta."
+        "a": "Ei. Interscope ei myy lippuja, ei vahvista lipun kelpoisuutta eikä korvaa virallisia joukkoliikennesovelluksia tai paikallisia liikennöitsijöitä. Se on itsenäinen reaaliaikainen visualisointi- ja reittitutkimustyökalu. Käytä lippuihin ja virallisiin tietoihin aina paikallisen liikennöitsijän sovellusta."
       },
       {
         "id": "data-accuracy",
         "category": "data",
         "q": "Mistä reaaliaikainen data tulee ja onko se 100 % tarkkaa?",
-        "a": "Sijainnit tulevat avoimista julkisista rajapinnoista, kuten HSL / Digitransit (HFP v2 MQTT) ja Fintraffic / Digitraffic (VR-junat), CC BY 4.0 -lisenssillä. Viive on pieni, mutta GPS-katveet, tunnelit (esim. metro) ja operaattorien viiveet voivat silti vaikuttaa tarkkuuteen."
+        "a": "Sijainnit tulevat suoraan julkisista avoimista joukkoliikennesyötteistä ympäri maailmaa (esim. GTFS-Realtime, MQTT ja SIRI). Viive on pieni, mutta GPS-katveet, tunnelit ja operaattorien viiveet voivat silti vaikuttaa tarkkuuteen."
       },
       {
         "id": "satellite-live",
@@ -657,7 +657,7 @@
         "id": "coverage",
         "category": "product",
         "q": "Mitä kaupunkeja ja alueita tuetaan?",
-        "a": "Pääkaupunkiseutu (HSL) ja VR:n junaliikenne ovat ensisijainen kattavuus, ja mukana on myös laajeneva tuki muille Suomen alueille (Waltti-kaupungit kuten Turku, Tampere, Oulu) ja pohjoismaisille avoimille syötteille."
+        "a": "Interscope on rakennettu globaaliksi joukkoliikennealustaksi modulaarisilla alueadaptereilla. Kattavuus alkaa Pohjoismaista ja laajenee jatkuvasti uusiin kaupunkeihin ja maihin ympäri maailmaa."
       },
       {
         "id": "performance-battery",

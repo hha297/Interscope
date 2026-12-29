@@ -96,14 +96,14 @@ export function LandingMapPreview({
       styleUrl,
       satelliteTileUrl,
       mapboxAccessToken,
-      // Keep the landing preview map locked to the light street style so toggling site theme is instant (0 tile reloads).
-      mapStyleId: 'street',
+      // Mirror full map quality & flagship basemap (multi-car consists + realistic vehicle lengths)
+      mapStyleId: mapboxAccessToken ? 'mapbox-3d' : 'open-bright',
       modes: activeCity.modes ?? ALL_MODES,
-      quality: 'battery_saver',
+      quality: 'high',
       showAttributionControl: false,
       center: [activeCity.lon, activeCity.lat],
       zoom: activeCity.zoom,
-      pitch: 48,
+      pitch: 52,
       onReady: () => setReady(true),
       onVehicleSelected: (v) => setSelectedVehicle(v),
       onSelectedVehicleUpdated: (v) => setSelectedVehicle(v),
@@ -153,7 +153,7 @@ export function LandingMapPreview({
       activeCity.lat,
       activeCity.lon,
       activeCity.zoom,
-      48,
+      52,
       false,
     );
     engineRef.current.setFilters(activeCity.modes ?? ALL_MODES);

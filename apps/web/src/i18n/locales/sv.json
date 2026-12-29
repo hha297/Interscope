@@ -633,13 +633,13 @@
         "id": "replace-official",
         "category": "product",
         "q": "Ersätter Interscope officiella appar eller säljer biljetter?",
-        "a": "Nej. Interscope säljer inga biljetter, validerar inte biljetter och ersätter inte officiella operatörsappar som HSL, VR, Föli eller Nysse."
+        "a": "Nej. Interscope säljer inga biljetter, validerar inte biljetter och ersätter inte officiella kollektivtrafikappar eller lokala operatörer. Det är ett oberoende visualiserings- och utforskningsverktyg i realtid. Använd alltid din lokala operatörs officiella app för biljetter och resevillkor."
       },
       {
         "id": "data-accuracy",
         "category": "data",
         "q": "Varifrån kommer realtidsdatan och är den 100 % exakt?",
-        "a": "Datan kommer från öppna offentliga källor som HSL / Digitransit (HFP v2 MQTT) och Fintraffic / Digitraffic (VR-tåg) under CC BY 4.0. GPS-bortfall, tunnlar (t.ex. tunnelbana) och driftstörningar kan fortfarande påverka precisionen."
+        "a": "Positioner kommer direkt från öppna offentliga trafikflöden världen över (t.ex. GTFS-Realtime, MQTT och SIRI). GPS-bortfall, tunnlar och driftstörningar kan fortfarande påverka precisionen."
       },
       {
         "id": "satellite-live",
@@ -657,7 +657,7 @@
         "id": "coverage",
         "category": "product",
         "q": "Vilka städer och regioner stöds?",
-        "a": "Huvudstadsregionen (HSL) och VR:s tågtrafik är kärnan, tillsammans med växande stöd för andra finska städer (Waltti som Åbo, Tammerfors, Uleåborg) och nordiska öppna flöden."
+        "a": "Interscope är byggt som en global kollektivtrafikplattform med modulära regionadaptrar. Täckningen startar i Norden och utökas löpande till nya städer och länder världen över."
       },
       {
         "id": "performance-battery",

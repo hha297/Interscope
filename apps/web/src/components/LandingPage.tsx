@@ -254,7 +254,7 @@ export function LandingPage({ countries, totalRegions, totalCities }: LandingPag
 
             <span className="lp-nav-sep" aria-hidden="true" />
 
-            <Link href={primaryMapHref} className="lp-btn-primary lp-nav-cta">
+            <Link href="/fi/helsinki" className="lp-btn-primary lp-nav-cta">
               <span>{copy.nav.openMap}</span>
               <span className="arrow-right" aria-hidden="true">→</span>
             </Link>

@@ -1,0 +1,35 @@
+/* MapLibre / Mapbox GL third-party attribution overrides (cannot be replaced cleanly with utilities) */
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  margin: 0 12px 10px 0 !important;
+  min-height: 24px !important;
+  border-radius: 999px !important;
+  background: var(--surface-float) !important;
+  color: var(--text-muted) !important;
+  border: 1px solid var(--hairline) !important;
+  box-shadow: var(--shadow-pill) !important;
+  font-family: inherit !important;
+  font-size: 10.5px !important;
+  opacity: 0.72;
+  transition: opacity 140ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact:hover,
+.maplibregl-ctrl-attrib.maplibregl-compact[open] {
+  opacity: 1;
+}
+
+.maplibregl-ctrl-attrib-button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--text-secondary) !important;
+}
+
+.maplibregl-ctrl-attrib-inner {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
