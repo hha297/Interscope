@@ -30,6 +30,7 @@ export interface EnturVehicle {
   speed?: number | null;
   delay?: number | null;
   line?: { publicCode?: string | null; lineName?: string | null };
+  serviceJourney?: { id?: string | null } | null;
   destinationName?: string | null;
   location?: { latitude?: number; longitude?: number };
 }
@@ -76,6 +77,7 @@ export function normalizeEnturVehicle(
     mode: mapped.mode,
     route: raw.line?.publicCode?.trim() || null,
     headsign: raw.destinationName?.trim() || null,
+    tripId: raw.serviceJourney?.id?.trim() || undefined,
     position: {
       lat,
       lon,
@@ -115,6 +117,7 @@ const QUERY = `query Vehicles($minLat: Float!, $minLon: Float!, $maxLat: Float!,
     speed
     delay
     line { publicCode }
+    serviceJourney { id }
     destinationName
     location { latitude longitude }
   }

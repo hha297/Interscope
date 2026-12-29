@@ -18,7 +18,9 @@
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
+    "3d-tiles-renderer": "^0.5.5",
     "@interscope/shared-types": "workspace:*",
+    "mapbox-gl": "^3.37.1",
     "maplibre-gl": "^5.5.0",
     "three": "^0.177.0"
   },

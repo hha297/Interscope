@@ -5,10 +5,11 @@ import {
   parseBBoxParam,
   type RouteInfo,
   type TransitAdapter,
+  type TransportMode,
 } from '@interscope/shared-types';
 import type { AppConfig } from './config.js';
 import { STATIC_OPERATORS, STATIC_REGIONS, STATIC_STOPS, findRegion } from './catalog.js';
-import { VehicleStore } from './store.js';
+import { VehicleStore, type SortOrder, type VehicleSortField } from './store.js';
 import { RealtimeGateway } from './realtime.js';
 import { RouteDetailService } from './routeService.js';
 import {
@@ -125,11 +126,12 @@ export async function createServer(
   app.get('/ready', healthHandler);
   app.get('/api/v1/health', healthHandler);
 
-  // Regions (searchable by country name, adminArea, city name, or region id)
+  // Regions (filter by country/query + sort by name or active vehicleCount)
   app.get('/api/v1/regions', async (request) => {
-    const q = request.query as { country?: string; q?: string };
+    const q = request.query as { country?: string; q?: string; sort?: string; order?: string };
     const country = q.country?.toUpperCase();
     const search = q.q?.trim().toLowerCase();
+    const dir = q.order === 'desc' ? -1 : 1;
 
     const items = STATIC_REGIONS.filter((r) => {
       if (country && r.country !== country) return false;
@@ -154,7 +156,14 @@ export async function createServer(
       status: regions.getStatus(r.id),
       vehicleCount: store.count(r.id),
     }));
-    return { regions: items };
+
+    if (q.sort === 'vehicleCount') {
+      items.sort((a, b) => (a.vehicleCount - b.vehicleCount) * dir);
+    } else if (q.sort === 'name') {
+      items.sort((a, b) => a.name.localeCompare(b.name) * dir);
+    }
+
+    return { count: items.length, regions: items };
   });
 
   // Operators
@@ -169,13 +178,33 @@ export async function createServer(
     return { operators: items };
   });
 
-  // Routes (derived dynamically from active vehicles)
+  // Routes (unified across countries; supports filter, sort, and pagination)
   app.get('/api/v1/routes', async (request) => {
-    const q = request.query as { region?: string; mode?: string; q?: string };
+    const q = request.query as {
+      country?: string;
+      region?: string;
+      mode?: string;
+      modes?: string;
+      q?: string;
+      sort?: string;
+      order?: string;
+      offset?: string;
+      limit?: string;
+    };
     const modeParsed = q.mode ? TransportModeSchema.safeParse(q.mode) : null;
+    const modesList = q.modes
+      ? q.modes
+          .split(',')
+          .map((m) => TransportModeSchema.safeParse(m.trim()))
+          .filter((r) => r.success)
+          .map((r) => r.data)
+      : undefined;
+
     const vehicles = store.query({
+      country: q.country,
       region: q.region,
       mode: modeParsed?.success ? modeParsed.data : undefined,
+      modes: modesList,
       limit: 2500,
     });
     const map = new Map<string, RouteInfo>();
@@ -204,8 +233,25 @@ export async function createServer(
       }
     }
 
+    const dir = q.order === 'desc' ? -1 : 1;
+    const sorted = Array.from(map.values()).sort((a, b) => {
+      if (q.sort === 'activeVehicles') {
+        return (a.activeVehicles - b.activeVehicles) * dir;
+      }
+      return a.shortName.localeCompare(b.shortName, undefined, { numeric: true }) * dir;
+    });
+
+    const offset = Math.max(0, Number(q.offset) || 0);
+    const limit = Math.min(500, Math.max(1, Number(q.limit) || 200));
+    const items = sorted.slice(offset, offset + limit);
+
     return {
-      routes: Array.from(map.values()).sort((a, b) => a.shortName.localeCompare(b.shortName)),
+      total: sorted.length,
+      count: items.length,
+      offset,
+      limit,
+      hasMore: offset + items.length < sorted.length,
+      routes: items,
     };
   });
 
@@ -221,14 +267,22 @@ export async function createServer(
     return { stops: items };
   });
 
-  // Vehicles snapshot (starts requested region on demand if valid and idle)
+  // Vehicles snapshot (unified multi-country API with filter, sort, and pagination)
   app.get('/api/v1/vehicles', async (request, reply) => {
     const q = request.query as {
+      country?: string;
       region?: string;
+      city?: string;
       mode?: string;
+      modes?: string;
       route?: string;
       operator?: string;
+      status?: string;
+      q?: string;
       bbox?: string;
+      sort?: string;
+      order?: string;
+      offset?: string;
       limit?: string;
     };
 
@@ -252,26 +306,81 @@ export async function createServer(
       mode = parsed.data;
     }
 
+    let modesList: TransportMode[] | undefined;
+    if (q.modes) {
+      const tokens = q.modes.split(',').map((t) => t.trim()).filter(Boolean);
+      const valid: TransportMode[] = [];
+      for (const tok of tokens) {
+        const parsed = TransportModeSchema.safeParse(tok);
+        if (!parsed.success) {
+          return reply.status(400).send({
+            error: 'INVALID_MODE',
+            message: `Invalid mode "${tok}" in modes. Use bus,tram,metro,train,ferry.`,
+          });
+        }
+        valid.push(parsed.data);
+      }
+      modesList = valid;
+    }
+
+    let statusFilter: 'live' | 'delayed' | 'stale' | 'offline' | undefined;
+    if (q.status) {
+      if (['live', 'delayed', 'stale', 'offline'].includes(q.status)) {
+        statusFilter = q.status as 'live' | 'delayed' | 'stale' | 'offline';
+      } else {
+        return reply.status(400).send({
+          error: 'INVALID_STATUS',
+          message: 'status must be one of live, delayed, stale, offline.',
+        });
+      }
+    }
+
+    let sortField: VehicleSortField | undefined;
+    if (q.sort) {
+      if (['route', 'speed', 'delay', 'updated'].includes(q.sort)) {
+        sortField = q.sort as VehicleSortField;
+      } else {
+        return reply.status(400).send({
+          error: 'INVALID_SORT',
+          message: 'sort must be one of route, speed, delay, updated.',
+        });
+      }
+    }
+    const order: SortOrder = q.order === 'desc' ? 'desc' : 'asc';
+
     if (q.region && findRegion(q.region)) {
       await regions.ensureActive(q.region);
     }
 
+    const offsetNum = q.offset ? Math.max(0, Number(q.offset) || 0) : 0;
     const limitNum = q.limit ? Math.min(2500, Math.max(1, Number(q.limit) || 2000)) : 2000;
-    const vehicles = store.query({
+    const page = store.queryPage({
+      country: q.country,
       region: q.region,
+      city: q.city,
       mode,
+      modes: modesList,
       route: q.route,
       operator: q.operator,
+      status: statusFilter,
+      q: q.q,
       bbox: bbox ?? undefined,
+      sort: sortField,
+      order,
+      offset: offsetNum,
       limit: limitNum,
     });
 
     return {
-      count: vehicles.length,
+      total: page.total,
+      count: page.items.length,
+      offset: page.offset,
+      limit: page.limit,
+      hasMore: page.hasMore,
       serverTime: new Date().toISOString(),
       mode: config.mockFeeds ? 'mock' : 'live',
       regionStatus: q.region ? regions.getStatus(q.region) : undefined,
-      vehicles,
+      vehicles: page.items,
     };
   });
 
@@ -300,6 +409,42 @@ export async function createServer(
     }
     const route = await routeService.getVehicleRoute(vehicle);
     return { route };
+  });
+
+  // Real multi-modal A -> B journey planning (Digitransit OTP2)
+  app.get('/api/v1/plan', async (request, reply) => {
+    const q = request.query as {
+      fromLat?: string;
+      fromLon?: string;
+      toLat?: string;
+      toLon?: string;
+      regionId?: string;
+      numItineraries?: string;
+    };
+    const fromLat = Number(q.fromLat);
+    const fromLon = Number(q.fromLon);
+    const toLat = Number(q.toLat);
+    const toLon = Number(q.toLon);
+    if (
+      !Number.isFinite(fromLat) ||
+      !Number.isFinite(fromLon) ||
+      !Number.isFinite(toLat) ||
+      !Number.isFinite(toLon)
+    ) {
+      return reply.status(400).send({
+        error: 'INVALID_COORDINATES',
+        message: 'fromLat, fromLon, toLat, and toLon must be valid numbers.',
+      });
+    }
+    const result = await routeService.planJourney({
+      fromLat,
+      fromLon,
+      toLat,
+      toLon,
+      regionId: q.regionId,
+      numItineraries: q.numItineraries ? Number(q.numItineraries) : 5,
+    });
+    return result;
   });
 
   // Warm up default region (does not block server start on external networks in live mode)

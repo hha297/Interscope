@@ -19,8 +19,12 @@ if (!existsSync(src)) {
 mkdirSync(webPub, { recursive: true });
 mkdirSync(mobAssets, { recursive: true });
 
-// Remove legacy JPEG logo/icon copies if present
-for (const legacy of [resolve(webPub, 'logo.jpeg'), resolve(webApp, 'icon.jpeg')]) {
+// Remove legacy JPEG logo/icon copies and conflicting App Router favicon.ico if present
+for (const legacy of [
+  resolve(webPub, 'logo.jpeg'),
+  resolve(webApp, 'icon.jpeg'),
+  resolve(webApp, 'favicon.ico'),
+]) {
   if (existsSync(legacy)) rmSync(legacy);
 }
 
@@ -32,7 +36,6 @@ const copies = [
   ['favicon-16x16.png', resolve(webPub, 'favicon-16x16.png')],
   ['favicon-32x32.png', resolve(webPub, 'favicon-32x32.png')],
   ['favicon.ico', resolve(webPub, 'favicon.ico')],
-  ['favicon.ico', resolve(webApp, 'favicon.ico')],
   ['android-chrome-512x512.png', resolve(webApp, 'icon.png')],
   ['apple-touch-icon.png', resolve(webApp, 'apple-icon.png')],
   ['android-chrome-512x512.png', resolve(mobAssets, 'icon.png')],

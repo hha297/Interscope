@@ -43,9 +43,23 @@ export const VehiclePositionSchema = z.object({
 });
 export type VehiclePosition = z.infer<typeof VehiclePositionSchema>;
 
+export const ArticulationTypeSchema = z.enum([
+  'rigid',
+  'articulated',
+  'bi_articulated',
+  'multi_car',
+]);
+export type ArticulationType = z.infer<typeof ArticulationTypeSchema>;
+
 export const VehicleAssetSchema = z.object({
   modelType: VehicleModelTypeSchema,
   liveryId: z.string().min(1),
+  /** Optional explicit physical consist length in meters from fleet/feed metadata. */
+  lengthMeters: z.number().finite().min(4).max(400).optional(),
+  /** Optional explicit number of coupled cars or articulated modules (1..16). */
+  carCount: z.number().int().min(1).max(16).optional(),
+  /** Optional articulation / coupling topology. */
+  articulation: ArticulationTypeSchema.optional(),
 });
 export type VehicleAsset = z.infer<typeof VehicleAssetSchema>;
 
@@ -117,6 +131,8 @@ export const CityInfoSchema = z.object({
     lon: z.number().min(-180).max(180),
   }),
   zoom: z.number().min(1).max(20),
+  /** Optional municipal bounding box `[minLon, minLat, maxLon, maxLat]` to scope vehicles when multiple cities share a single feed. */
+  bbox: BBoxSchema.optional(),
 });
 export type CityInfo = z.infer<typeof CityInfoSchema>;
 

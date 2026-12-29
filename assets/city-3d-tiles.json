@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "tilesets": [
+    {
+      "id": "fi-helsinki-3d",
+      "name": "Helsinki 3D+ (Open)",
+      "country": "FI",
+      "bbox": [24.82, 60.13, 25.18, 60.29],
+      "minZoom": 15.0,
+      "tilesetUrl": "",
+      "format": "3dtiles",
+      "envVar": "NEXT_PUBLIC_TILES3D_FI_HELSINKI_URL",
+      "license": "CC BY 4.0",
+      "attribution": "City of Helsinki / Helsinki 3D+"
+    },
+    {
+      "id": "ee-tallinn-3d",
+      "name": "Tallinn 3D City Model",
+      "country": "EE",
+      "bbox": [24.64, 59.38, 24.88, 59.49],
+      "minZoom": 15.0,
+      "tilesetUrl": "",
+      "format": "3dtiles",
+      "envVar": "NEXT_PUBLIC_TILES3D_EE_TALLINN_URL",
+      "license": "Open Data",
+      "attribution": "Tallinn Urban Planning Department"
+    },
+    {
+      "id": "no-oslo-3d",
+      "name": "Oslo 3D City Model",
+      "country": "NO",
+      "bbox": [10.65, 59.87, 10.85, 59.96],
+      "minZoom": 15.0,
+      "tilesetUrl": "",
+      "format": "3dtiles",
+      "envVar": "NEXT_PUBLIC_TILES3D_NO_OSLO_URL",
+      "license": "NLOD 2.0",
+      "attribution": "Oslo Kommune / Kartverket"
+    },
+    {
+      "id": "de-berlin-3d",
+      "name": "Berlin LoD2 3D Buildings",
+      "country": "DE",
+      "bbox": [13.28, 52.45, 13.52, 52.57],
+      "minZoom": 15.0,
+      "tilesetUrl": "",
+      "format": "3dtiles",
+      "envVar": "NEXT_PUBLIC_TILES3D_DE_BERLIN_URL",
+      "license": "dl-de/by-2-0",
+      "attribution": "Berlin Partner / FIS-Broker"
+    },
+    {
+      "id": "us-nyc-3d",
+      "name": "New York City 3D Buildings",
+      "country": "US",
+      "bbox": [-74.05, 40.68, -73.9, 40.82],
+      "minZoom": 15.0,
+      "tilesetUrl": "",
+      "format": "3dtiles",
+      "envVar": "NEXT_PUBLIC_TILES3D_US_NYC_URL",
+      "license": "NYC Open Data",
+      "attribution": "NYC DoITT"
+    },
+    {
+      "id": "jp-tokyo-3d",
+      "name": "Tokyo Plateau 3D City Model",
+      "country": "JP",
+      "bbox": [139.67, 35.62, 139.82, 35.74],
+      "minZoom": 15.0,
+      "tilesetUrl": "",
+      "format": "3dtiles",
+      "envVar": "NEXT_PUBLIC_TILES3D_JP_TOKYO_URL",
+      "license": "CC BY 4.0",
+      "attribution": "Project PLATEAU / MLIT Japan"
+    }
+  ]
+}

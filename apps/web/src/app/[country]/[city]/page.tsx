@@ -65,6 +65,7 @@ export default async function CityTransitPage({ params }: CityPageProps) {
         lat: cityInfo.center.lat,
         lon: cityInfo.center.lon,
         zoom: cityInfo.zoom,
+        bbox: cityInfo.bbox ?? null,
       }}
     />
   );

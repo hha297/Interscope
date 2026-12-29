@@ -12,6 +12,8 @@ export interface AppConfig {
   vrFeedEnabled: boolean;
   fintrafficBaseUrl: string;
   fintrafficUserAgent: string;
+  fintrafficMobilityApiKey: string;
+  fintrafficMobilityBaseUrl: string;
   enturClientName: string;
   staleAfterMs: number;
   expiredAfterMs: number;
@@ -51,6 +53,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     vrFeedEnabled: bool(env.VR_FEED_ENABLED, true),
     fintrafficBaseUrl: str(env.FINNTRAFFIC_BASE_URL, 'https://rata.digitraffic.fi/api/v1'),
     fintrafficUserAgent: str(env.FINNTRAFFIC_USER_AGENT, 'InterscopeTransitTracker/0.1'),
+    fintrafficMobilityApiKey: str(env.FINTRAFFIC_MOBILITY_API_KEY, ''),
+    fintrafficMobilityBaseUrl: str(
+      env.FINTRAFFIC_MOBILITY_BASE_URL,
+      'https://mobility-api.mobility-database.fintraffic.fi/gtfs-realtime/v2',
+    ),
     enturClientName: str(env.ENTUR_CLIENT_NAME, 'interscope-transittracker'),
     staleAfterMs: num(env.VEHICLE_STALE_AFTER_MS, 45_000),
     expiredAfterMs: num(env.VEHICLE_EXPIRED_AFTER_MS, 120_000),

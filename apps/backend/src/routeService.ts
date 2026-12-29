@@ -15,6 +15,13 @@ const MODE_COLORS: Record<string, string> = {
   ferry: '#007A99',
 };
 
+const HSL_TRUNK_BUS_ROUTES = new Set([
+  '20', '30', '40',
+  '200', '300', '400',
+  '500', '510', '520', '530', '550', '560', '570',
+  '600',
+]);
+
 interface CacheEntry {
   expiresAt: number;
   value: VehicleRouteDetail;
@@ -199,6 +206,124 @@ const WALTTI_GRAPHQL_FEEDS: Record<string, string[]> = {
 
 const MAX_ROUTE_DISTANCE_METERS = 50_000;
 
+interface EnturServiceJourneyResponse {
+  data?: {
+    serviceJourney?: {
+      id?: string;
+      line?: {
+        publicCode?: string | null;
+        name?: string | null;
+        presentation?: { colour?: string | null } | null;
+      } | null;
+      journeyPattern?: {
+        pointsOnLink?: { points?: string | null } | null;
+        quays?: Array<{
+          id: string;
+          name: string;
+          latitude: number;
+          longitude: number;
+        }> | null;
+      } | null;
+    } | null;
+  };
+}
+
+/**
+ * Standard Google encoded polyline decoder (precision 1e-5) for Entur `pointsOnLink.points`.
+ */
+function decodeEncodedPolyline(encoded: string): Array<[number, number]> {
+  const coords: Array<[number, number]> = [];
+  let index = 0;
+  let lat = 0;
+  let lon = 0;
+
+  while (index < encoded.length) {
+    let shift = 0;
+    let result = 0;
+    let byte: number;
+    do {
+      byte = encoded.charCodeAt(index++) - 63;
+      result |= (byte & 0x1f) << shift;
+      shift += 5;
+    } while (byte >= 0x20 && index < encoded.length);
+    lat += (result & 1) !== 0 ? ~(result >> 1) : result >> 1;
+
+    shift = 0;
+    result = 0;
+    do {
+      byte = encoded.charCodeAt(index++) - 63;
+      result |= (byte & 0x1f) << shift;
+      shift += 5;
+    } while (byte >= 0x20 && index < encoded.length);
+    lon += (result & 1) !== 0 ? ~(result >> 1) : result >> 1;
+
+    coords.push([lon / 1e5, lat / 1e5]);
+  }
+  return coords;
+}
+
+export interface PlannedJourneyLeg {
+  mode: 'walk' | 'bus' | 'tram' | 'metro' | 'train' | 'ferry';
+  routeLabel?: string;
+  color: string;
+  geometry: Array<[number, number]>;
+  fromName: string;
+  toName: string;
+  durationMin: number;
+  distanceMeters: number;
+  startTimeMs: number;
+  endTimeMs: number;
+  waitMin?: number;
+  intermediateStopCount?: number;
+}
+
+export interface PlannedJourneyItinerary {
+  id: string;
+  durationMin: number;
+  distanceKm: number;
+  walkMeters: number;
+  walkMin: number;
+  transfers: number;
+  startTimeMs: number;
+  endTimeMs: number;
+  legs: PlannedJourneyLeg[];
+}
+
+function normalizeOtpMode(mode: string): PlannedJourneyLeg['mode'] {
+  const m = mode.toUpperCase();
+  if (m === 'WALK') return 'walk';
+  if (m === 'TRAM') return 'tram';
+  if (m === 'SUBWAY' || m === 'METRO') return 'metro';
+  if (m === 'RAIL' || m === 'TRAIN') return 'train';
+  if (m === 'FERRY') return 'ferry';
+  return 'bus';
+}
+
+interface DigitransitPlanResponse {
+  data?: {
+    plan?: {
+      itineraries?: Array<{
+        duration?: number;
+        startTime?: number;
+        endTime?: number;
+        walkDistance?: number;
+        legs?: Array<{
+          mode?: string;
+          duration?: number;
+          distance?: number;
+          startTime?: number;
+          endTime?: number;
+          from?: { name?: string; lat?: number; lon?: number };
+          to?: { name?: string; lat?: number; lon?: number };
+          route?: { shortName?: string; longName?: string; color?: string };
+          legGeometry?: { points?: string };
+          intermediateStops?: Array<{ name?: string }>;
+        }>;
+      }>;
+    };
+  };
+}
+
 export class RouteDetailService {
   private readonly cache = new Map<string, CacheEntry>();
   private readonly railShapeCache = new Map<string, { expiresAt: number; geometry: Array<[number, number]> | null }>();
@@ -239,6 +364,14 @@ export class RouteDetailService {
           'https://api.digitransit.fi/routing/v2/hsl/gtfs/v1',
           'HSL / Digitransit GTFS v2',
         );
+      } else if (vehicle.region === 'ee-tallinn') {
+        detail = await this.fetchDigitransitRoute(
+          vehicle,
+          'https://api.digitransit.fi/routing/v2/finland/gtfs/v1',
+          'Tallinn / Digitransit GTFS v2 (Viro)',
+        );
+      } else if (vehicle.region.startsWith('no-')) {
+        detail = await this.fetchEnturRoute(vehicle);
       } else if (vehicle.region.startsWith('fi-')) {
         detail = await this.fetchDigitransitRoute(
           vehicle,
@@ -659,6 +792,97 @@ export class RouteDetailService {
     };
   }
 
+  private async fetchEnturRoute(vehicle: UnifiedVehicle): Promise<VehicleRouteDetail> {
+    if (!vehicle.tripId) {
+      return buildUnavailableRoute(
+        vehicle,
+        'Entur did not include a serviceJourney ID for this live vehicle. Position and heading remain active.',
+      );
+    }
+
+    const query = `query EnturJourney($id: String!) {
+      serviceJourney(id: $id) {
+        id
+        line {
+          publicCode
+          name
+          presentation { colour }
+        }
+        journeyPattern {
+          pointsOnLink { points }
+          quays { id name latitude longitude }
+        }
+      }
+    }`;
+
+    const res = await fetchJson<EnturServiceJourneyResponse>(
+      'https://api.entur.io/journey-planner/v3/graphql',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'ET-Client-Name': this.config.enturClientName,
+        },
+        body: JSON.stringify({ query, variables: { id: vehicle.tripId } }),
+      },
+    );
+
+    const sj = res.data?.serviceJourney;
+    const jp = sj?.journeyPattern;
+    const quays = jp?.quays ?? [];
+    if (quays.length === 0) {
+      return buildUnavailableRoute(
+        vehicle,
+        `No Entur journey pattern found for ${vehicle.operator} ${vehicle.route ?? ''}.`,
+      );
+    }
+
+    const encoded = jp?.pointsOnLink?.points;
+    const decoded = encoded ? decodeEncodedPolyline(encoded) : [];
+    const geometry: Array<[number, number]> =
+      decoded.length >= 2 ? decoded : quays.map((q) => [q.longitude, q.latitude]);
+
+    const stops: RouteStop[] = quays.map((q) => ({
+      id: q.id,
+      name: q.name,
+      lat: q.latitude,
+      lon: q.longitude,
+      status: 'unknown',
+      level: 'surface',
+    }));
+
+    const progress = annotateStopProgress(stops, vehicle, false);
+    const rawColour = sj?.line?.presentation?.colour;
+    const color =
+      rawColour && /^[0-9A-Fa-f]{6}$/.test(rawColour)
+        ? `#${rawColour}`
+        : MODE_COLORS[vehicle.mode] ?? '#007AC9';
+
+    return {
+      vehicleId: vehicle.id,
+      route: vehicle.route ?? sj?.line?.publicCode ?? null,
+      operator: vehicle.operator,
+      mode: vehicle.mode,
+      origin: progress.stops[0]?.name ?? null,
+      destination:
+        vehicle.headsign ?? progress.stops[progress.stops.length - 1]?.name ?? null,
+      direction: vehicle.direction ?? null,
+      currentStopName: progress.currentStopName,
+      nextStopName: progress.nextStopName,
+      available: geometry.length >= 2,
+      geometrySource: decoded.length >= 2 ? 'official_shape' : 'stop_sequence',
+      note: null,
+      geometry,
+      stops: progress.stops,
+      color,
+      attribution: {
+        source: 'Entur Journey Planner v3',
+        license: 'NLOD',
+        url: 'https://developer.entur.org/',
+      },
+    };
+  }
+
   private async fetchDigitransitRoute(
     vehicle: UnifiedVehicle,
     endpoint: string,
@@ -702,7 +926,11 @@ export class RouteDetailService {
     }`;
 
     const feedHints =
-      vehicle.region === 'fi-hsl' ? ['HSL'] : WALTTI_GRAPHQL_FEEDS[vehicle.region];
+      vehicle.region === 'fi-hsl'
+        ? ['HSL']
+        : vehicle.region === 'ee-tallinn'
+          ? ['Viro']
+          : WALTTI_GRAPHQL_FEEDS[vehicle.region];
 
     let routes: NonNullable<NonNullable<DigitransitRouteResponse['data']>['routes']> = [];
     if (feedHints && feedHints.length > 0) {
@@ -849,6 +1077,208 @@ export class RouteDetailService {
         license: 'CC BY 4.0',
         url: 'https://digitransit.fi/en/',
       },
+    };
+  }
+
+  /**
+   * Real multi-modal A -> B transit journey planning via Digitransit OTP2 GraphQL API.
+   * Returns actual transit lines, exact route geometries (rail/metro/tram/bus/walk),
+   * real stop names, departure/arrival timestamps, and true wait/transfer durations.
+   */
+  async planJourney(params: {
+    fromLat: number;
+    fromLon: number;
+    toLat: number;
+    toLon: number;
+    regionId?: string;
+    numItineraries?: number;
+  }): Promise<{
+    itineraries: PlannedJourneyItinerary[];
+    source: 'digitransit' | 'unavailable';
+    note: string | null;
+  }> {
+    if (!this.config.digitransitSubscriptionKey) {
+      return {
+        itineraries: [],
+        source: 'unavailable',
+        note: 'Real transit routing requires DIGITRANSIT_SUBSCRIPTION_KEY in backend .env.',
+      };
+    }
+
+    const region = (params.regionId ?? 'fi-hsl').toLowerCase();
+    const endpoints: string[] =
+      region.includes('hsl') || region.includes('helsinki')
+        ? [
+            'https://api.digitransit.fi/routing/v2/hsl/gtfs/v1',
+            'https://api.digitransit.fi/routing/v2/finland/gtfs/v1',
+          ]
+        : [
+            'https://api.digitransit.fi/routing/v2/finland/gtfs/v1',
+            'https://api.digitransit.fi/routing/v2/waltti/gtfs/v1',
+          ];
+
+    const query = `
+      query PlanJourney($fromLat: Float!, $fromLon: Float!, $toLat: Float!, $toLon: Float!, $numItineraries: Int!) {
+        plan(
+          from: { lat: $fromLat, lon: $fromLon }
+          to: { lat: $toLat, lon: $toLon }
+          numItineraries: $numItineraries
+        ) {
+          itineraries {
+            duration
+            startTime
+            endTime
+            walkDistance
+            legs {
+              mode
+              duration
+              distance
+              startTime
+              endTime
+              from { name lat lon }
+              to { name lat lon }
+              route { shortName longName color }
+              legGeometry { points }
+              intermediateStops { name }
+            }
+          }
+        }
+      }
+    `;
+
+    const variables = {
+      fromLat: params.fromLat,
+      fromLon: params.fromLon,
+      toLat: params.toLat,
+      toLon: params.toLon,
+      numItineraries: Math.min(8, Math.max(1, params.numItineraries ?? 5)),
+    };
+
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'digitransit-subscription-key': this.config.digitransitSubscriptionKey,
+          },
+          body: JSON.stringify({ query, variables }),
+        });
+        if (!res.ok) continue;
+
+        const json = (await res.json()) as DigitransitPlanResponse;
+        const rawItins = json.data?.plan?.itineraries ?? [];
+        if (rawItins.length === 0) continue;
+
+        const itineraries: PlannedJourneyItinerary[] = rawItins.map((it, idx) => {
+          const rawLegs = it.legs ?? [];
+          let totalMeters = 0;
+          let walkMeters = 0;
+          let walkSec = 0;
+          let transitCount = 0;
+
+          const legs: PlannedJourneyLeg[] = rawLegs.map((leg, lIdx) => {
+            const mode = normalizeOtpMode(leg.mode ?? 'WALK');
+            const isWalk = mode === 'walk';
+            const distM = Math.max(0, Math.round(leg.distance ?? 0));
+            const durSec = Math.max(0, Math.round(leg.duration ?? 0));
+            const durMin = Math.max(1, Math.round(durSec / 60));
+            totalMeters += distM;
+
+            if (isWalk) {
+              walkMeters += distM;
+              walkSec += durSec;
+            } else {
+              transitCount += 1;
+            }
+
+            const decoded = leg.legGeometry?.points
+              ? decodeEncodedPolyline(leg.legGeometry.points)
+              : [];
+            const geometry: Array<[number, number]> =
+              decoded.length >= 2
+                ? decoded
+                : leg.from?.lon !== undefined &&
+                    leg.from?.lat !== undefined &&
+                    leg.to?.lon !== undefined &&
+                    leg.to?.lat !== undefined
+                  ? [
+                      [leg.from.lon, leg.from.lat],
+                      [leg.to.lon, leg.to.lat],
+                    ]
+                  : [];
+
+            const shortName = leg.route?.shortName?.trim() ?? '';
+            const isHslTrunkBus = mode === 'bus' && HSL_TRUNK_BUS_ROUTES.has(shortName);
+            const rawColor = leg.route?.color;
+            const color = isWalk
+              ? '#64748B'
+              : isHslTrunkBus
+                ? '#FF6319'
+                : mode === 'train'
+                  ? '#8C4799'
+                  : rawColor && /^[0-9A-Fa-f]{6}$/.test(rawColor)
+                    ? `#${rawColor}`
+                    : MODE_COLORS[mode] ?? '#007AC9';
+
+            const prevLeg = lIdx > 0 ? rawLegs[lIdx - 1] : undefined;
+            const nextLeg = lIdx < rawLegs.length - 1 ? rawLegs[lIdx + 1] : undefined;
+            let waitMin: number | undefined;
+            if (isWalk && prevLeg && nextLeg && prevLeg.mode !== 'WALK' && nextLeg.mode !== 'WALK') {
+              const gapSec =
+                ((nextLeg.startTime ?? 0) - (prevLeg.endTime ?? 0)) / 1000 - durSec;
+              if (gapSec > 30) {
+                waitMin = Math.round(gapSec / 60);
+              }
+            }
+
+            return {
+              mode,
+              routeLabel: isWalk ? undefined : leg.route?.shortName ?? mode.toUpperCase(),
+              color,
+              geometry,
+              fromName: leg.from?.name ?? 'Origin',
+              toName: leg.to?.name ?? 'Destination',
+              durationMin: durMin,
+              distanceMeters: distM,
+              startTimeMs: leg.startTime ?? it.startTime ?? Date.now(),
+              endTimeMs: leg.endTime ?? (leg.startTime ?? Date.now()) + durSec * 1000,
+              waitMin,
+              intermediateStopCount: isWalk ? undefined : leg.intermediateStops?.length,
+            };
+          });
+
+          const startTimeMs = it.startTime ?? legs[0]?.startTimeMs ?? Date.now();
+          const endTimeMs =
+            it.endTime ?? legs[legs.length - 1]?.endTimeMs ?? startTimeMs;
+          const durationMin = Math.max(
+            1,
+            Math.round((it.duration ?? (endTimeMs - startTimeMs) / 1000) / 60),
+          );
+
+          return {
+            id: `otp-${idx}-${startTimeMs}`,
+            durationMin,
+            distanceKm: Number((totalMeters / 1000).toFixed(1)),
+            walkMeters: Math.round(it.walkDistance ?? walkMeters),
+            walkMin: Math.max(0, Math.round(walkSec / 60)),
+            transfers: Math.max(0, transitCount - 1),
+            startTimeMs,
+            endTimeMs,
+            legs,
+          };
+        });
+
+        return { itineraries, source: 'digitransit', note: null };
+      } catch {
+        // Try next endpoint
+      }
+    }
+
+    return {
+      itineraries: [],
+      source: 'unavailable',
+      note: 'No real transit itineraries found for this origin and destination.',
     };
   }
 }
