@@ -76,14 +76,25 @@ export function applyVehicleUpdate(
   }
 
   const last = existing.samples[existing.samples.length - 1];
+  const dLat = last ? vehicle.position.lat - last.lat : 0;
+  const dLon = last ? vehicle.position.lon - last.lon : 0;
+  const approxDistM = last
+    ? Math.hypot(dLat * 111_320, dLon * 111_320 * Math.cos((vehicle.position.lat * Math.PI) / 180))
+    : 0;
   const moved =
     !last ||
-    Math.abs(last.lat - vehicle.position.lat) > 1e-6 ||
-    Math.abs(last.lon - vehicle.position.lon) > 1e-6;
+    Math.abs(dLat) > 1e-6 ||
+    Math.abs(dLon) > 1e-6;
 
-  // Derive bearing from motion vector if the feed didn't supply one (e.g., Digitraffic VR / Föli)
+  // Hold the last valid moving bearing when stationary or drifting < 2.8m (prevents stopped trains from spinning sideways across tracks)
+  const isStationary =
+    (vehicle.position.speedMs !== null && vehicle.position.speedMs < 0.9) ||
+    (last !== undefined && approxDistM < 2.8);
+
   let nextBearing = vehicle.position.bearing;
-  if (nextBearing === null && last && moved) {
+  if (isStationary && existing.targetBearing !== 0) {
+    nextBearing = existing.targetBearing;
+  } else if (nextBearing === null && last && moved && approxDistM >= 2.8) {
     nextBearing = computeBearing(last.lat, last.lon, vehicle.position.lat, vehicle.position.lon);
   }
   const resolvedBearing = nextBearing ?? existing.targetBearing;

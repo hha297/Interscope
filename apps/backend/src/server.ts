@@ -267,6 +267,34 @@ export async function createServer(
     return { stops: items };
   });
 
+  // Live upcoming departures for a clicked transit stop / station (Digitransit OTP2)
+  app.get('/api/v1/stops/departures', async (request, reply) => {
+    const q = request.query as {
+      lat?: string;
+      lon?: string;
+      stopId?: string;
+      name?: string;
+      regionId?: string;
+      count?: string;
+    };
+    const lat = Number(q.lat);
+    const lon = Number(q.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+      return reply.status(400).send({
+        error: 'INVALID_COORDINATES',
+        message: 'lat and lon query parameters must be valid numbers.',
+      });
+    }
+    return routeService.getStopDepartures({
+      lat,
+      lon,
+      stopId: q.stopId,
+      name: q.name,
+      regionId: q.regionId,
+      count: q.count ? Number(q.count) : 14,
+    });
+  });
+
   // Vehicles snapshot (unified multi-country API with filter, sort, and pagination)
   app.get('/api/v1/vehicles', async (request, reply) => {
     const q = request.query as {

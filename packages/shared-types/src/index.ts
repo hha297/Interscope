@@ -63,6 +63,9 @@ export const VehicleAssetSchema = z.object({
 });
 export type VehicleAsset = z.infer<typeof VehicleAssetSchema>;
 
+export const OperationalStateSchema = z.enum(['active', 'layover', 'stale', 'unknown']);
+export type OperationalState = z.infer<typeof OperationalStateSchema>;
+
 export const UnifiedVehicleSchema = z.object({
   id: z.string().min(1),
   sourceId: z.string().optional(),
@@ -81,9 +84,52 @@ export const UnifiedVehicleSchema = z.object({
   timestamp: z.string().datetime(),
   lastSeen: z.string().datetime(),
   status: VehicleStatusSchema,
+  operationalState: OperationalStateSchema.optional(),
+  hasRoutePattern: z.boolean().optional(),
+  headingTrusted: z.boolean().optional(),
   attribution: AttributionSchema,
 });
 export type UnifiedVehicle = z.infer<typeof UnifiedVehicleSchema>;
+
+const NON_PASSENGER_TRAIN_ROUTES = new Set(['X', 'H', 'VET', 'V', 'LIV', 'MV', 'SAA']);
+
+/**
+ * Classify a vehicle's operational state without dropping it from the raw feed.
+ * Used identically across backend, 3D engine, web, and mobile.
+ */
+export function classifyVehicleOperationalState(vehicle: Pick<
+  UnifiedVehicle,
+  'mode' | 'route' | 'status' | 'delaySeconds' | 'position' | 'operationalState' | 'hasRoutePattern'
+>): {
+  operationalState: OperationalState;
+  headingTrusted: boolean;
+} {
+  const speedMs = vehicle.position.speedMs;
+  const headingTrusted =
+    vehicle.position.bearing !== null && (speedMs === null || speedMs >= 0.9);
+
+  if (vehicle.operationalState) {
+    return { operationalState: vehicle.operationalState, headingTrusted };
+  }
+
+  if (vehicle.status === 'stale' || vehicle.status === 'offline') {
+    return { operationalState: 'stale', headingTrusted };
+  }
+
+  const routeUpper = (vehicle.route ?? '').trim().toUpperCase();
+  const isTrain = vehicle.mode === 'train';
+  const isNonPassengerCode = isTrain && NON_PASSENGER_TRAIN_ROUTES.has(routeUpper);
+  const isParkedStaleSchedule =
+    isTrain &&
+    (speedMs !== null && speedMs < 0.8) &&
+    (vehicle.delaySeconds ?? 0) > 1800;
+
+  if (isNonPassengerCode || isParkedStaleSchedule || vehicle.hasRoutePattern === false) {
+    return { operationalState: 'layover', headingTrusted };
+  }
+
+  return { operationalState: 'active', headingTrusted };
+}
 
 export const BBoxSchema = z.tuple([
   z.number().finite().min(-180).max(180), // minLon

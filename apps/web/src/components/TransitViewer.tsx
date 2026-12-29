@@ -15,6 +15,7 @@ import {
   type WebToRNMessage,
 } from '@interscope/bridge-contract';
 import {
+  classifyVehicleOperationalState,
   haversineDistanceMeters,
   type BBox,
   type RegionInfo,
@@ -43,6 +44,7 @@ import {
 import { CityPickerModal, type SelectedLocation } from './CityPickerModal';
 import { CountryFlag } from './CountryFlag';
 import { JourneyPlannerDrawer } from './JourneyPlannerDrawer';
+import { StationInspectorSheet, type ClickedStop } from './StationInspectorSheet';
 import { translateCityName } from '@/lib/catalogI18n';
 import { buildCityPath } from '@/lib/locations';
 import { getRuntimeApiBase, getRuntimeWsUrl } from '@/lib/runtimeUrls';
@@ -593,6 +595,7 @@ export function TransitViewer({
   const [show3DModels, setShow3DModels] = useState(true);
   const [showMarkers, setShowMarkers] = useState(true);
   const [showUnderground, setShowUnderground] = useState(true);
+  const [showLayoverUnits, setShowLayoverUnits] = useState(false);
   const [is3DTilt, setIs3DTilt] = useState(true);
   const [cameraState, setCameraState] = useState({ zoom: 13.8, pitch: 52, bearing: 0 });
 
@@ -604,6 +607,20 @@ export function TransitViewer({
   const [searchQuery, setSearchQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [journeyOpen, setJourneyOpen] = useState(false);
+  const [clickedStop, setClickedStop] = useState<ClickedStop | null>(null);
+  const [selectedStopScreenPos, setSelectedStopScreenPos] = useState<{
+    x: number;
+    y: number;
+    visible: boolean;
+  } | null>(null);
+  const [externalJourneyEndpoint, setExternalJourneyEndpoint] = useState<{
+    field: 'origin' | 'destination';
+    name: string;
+    lat: number;
+    lon: number;
+    seq: number;
+  } | null>(null);
+  const externalEndpointSeqRef = useRef(0);
   const routeBtnRef = useRef<HTMLButtonElement | null>(null);
   const [journeyAnchorRight, setJourneyAnchorRight] = useState(20);
   const [journeyPickingField, setJourneyPickingField] = useState<'origin' | 'destination' | null>(null);
@@ -867,6 +884,14 @@ export function TransitViewer({
       },
       onSelectedVehicleUpdated: (v) => {
         setSelected(v);
+      },
+      onSelectedStopScreenPos: (pos) => {
+        setSelectedStopScreenPos(pos);
+      },
+      onStopClick: (stop) => {
+        setSelected(null);
+        setClickedStop(stop);
+        engineRef.current?.setSelectedStopPin({ lat: stop.lat, lon: stop.lon });
       },
       onVehicleDeselected: () => {
         setSelected(null);
@@ -1138,6 +1163,14 @@ export function TransitViewer({
     setShowUnderground((prev) => {
       const next = !prev;
       engineRef.current?.setShowUnderground(next);
+      return next;
+    });
+  }, []);
+
+  const toggleLayoverUnits = useCallback(() => {
+    setShowLayoverUnits((prev) => {
+      const next = !prev;
+      engineRef.current?.setShowLayoverUnits(next);
       return next;
     });
   }, []);
@@ -1924,6 +1957,12 @@ export function TransitViewer({
                 onToggle={toggleUnderground}
               />
               <EditorialSwitch
+                checked={showLayoverUnits}
+                label="Yard / Non-revenue Units"
+                description="Show parked or unassigned transit units"
+                onToggle={toggleLayoverUnits}
+              />
+              <EditorialSwitch
                 checked={is3DTilt}
                 label={t('perspective3d')}
                 description={t('perspective3dDesc')}
@@ -2254,15 +2293,24 @@ export function TransitViewer({
                   {roadmapOpen ? t('hideRoadmap') : t('showRoadmap')}
                 </button>
               ) : null}
-              <a
-                href={getOperatorTicketUrl(selected.region, selected.operator)}
-                target="_blank"
-                rel="noreferrer"
-                className="pill-btn-secondary"
-                style={{ flex: 1 }}
-              >
-                {t('tickets')}
-              </a>
+              {classifyVehicleOperationalState(selected).operationalState !== 'layover' ? (
+                <a
+                  href={getOperatorTicketUrl(selected.region, selected.operator)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pill-btn-secondary"
+                  style={{ flex: 1 }}
+                >
+                  {t('tickets')}
+                </a>
+              ) : (
+                <span
+                  className="pill-btn-secondary"
+                  style={{ flex: 1, opacity: 0.55, cursor: 'default', pointerEvents: 'none' }}
+                >
+                  Non-revenue / Layover
+                </span>
+              )}
             </div>
 
             <div className="inspector-attribution">
@@ -2448,12 +2496,63 @@ export function TransitViewer({
         anchorRightPx={journeyAnchorRight}
         pickingField={journeyPickingField}
         pickedCoord={journeyPickedCoord}
+        externalEndpoint={externalJourneyEndpoint}
         onStartPick={handleStartJourneyPick}
         onCancelPick={handleCancelJourneyPick}
         onUpdatePins={handleUpdateJourneyPins}
         onClose={handleCloseJourney}
         onSelectItinerary={(legs: JourneyOverlayLeg[] | null, fitBounds = false) => {
           engineRef.current?.setJourneyOverlay(legs, fitBounds);
+        }}
+      />
+
+      <StationInspectorSheet
+        stop={clickedStop}
+        anchorPos={selectedStopScreenPos}
+        apiBase={apiBase}
+        regionId={activeLocation.regionId}
+        onClose={() => {
+          setClickedStop(null);
+          setSelectedStopScreenPos(null);
+          engineRef.current?.setSelectedStopPin(null);
+        }}
+        onSetAsFrom={(place) => {
+          externalEndpointSeqRef.current += 1;
+          setExternalJourneyEndpoint({
+            field: 'origin',
+            ...place,
+            seq: externalEndpointSeqRef.current,
+          });
+          setJourneyOpen(true);
+          setClickedStop(null);
+          setSelectedStopScreenPos(null);
+          engineRef.current?.setSelectedStopPin(null);
+        }}
+        onSetAsTo={(place) => {
+          externalEndpointSeqRef.current += 1;
+          setExternalJourneyEndpoint({
+            field: 'destination',
+            ...place,
+            seq: externalEndpointSeqRef.current,
+          });
+          setJourneyOpen(true);
+          setClickedStop(null);
+          setSelectedStopScreenPos(null);
+          engineRef.current?.setSelectedStopPin(null);
+        }}
+        onSelectDeparture={(dep) => {
+          const found = engineRef.current?.selectClosestLiveVehicleByRoute(
+            dep.routeLabel,
+            dep.mode,
+            dep.lat,
+            dep.lon,
+          );
+          if (found) {
+            setClickedStop(null);
+            setSelectedStopScreenPos(null);
+          } else {
+            showLocationToast(`No live ${dep.routeLabel} vehicle active nearby.`);
+          }
         }}
       />
 

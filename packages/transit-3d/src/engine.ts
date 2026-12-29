@@ -7,6 +7,7 @@ import maplibregl, {
 import mapboxgl from 'mapbox-gl';
 import * as THREE from 'three';
 import {
+  classifyVehicleOperationalState,
   destinationPoint,
   haversineDistanceMeters,
   shortestAngleDelta,
@@ -183,6 +184,14 @@ export interface Transit3DEngineOptions {
   onCameraChange?: (payload: { zoom: number; pitch: number; bearing: number }) => void;
   onFpsUpdate?: (fps: number) => void;
   onSelectedVehicleScreenPos?: (pos: { x: number; y: number; visible: boolean } | null) => void;
+  onSelectedStopScreenPos?: (pos: { x: number; y: number; visible: boolean } | null) => void;
+  onStopClick?: (stop: {
+    stopId?: string;
+    name?: string;
+    code?: string;
+    lat: number;
+    lon: number;
+  }) => void;
   onRegionStatus?: (status: {
     region: string;
     status: RegionRuntimeStatus;
@@ -366,6 +375,13 @@ export class Transit3DEngine {
   private show3DModels: boolean;
   private showMarkers: boolean;
   private showUnderground: boolean;
+  private showLayoverUnits = false;
+  private railAlignDebug = {
+    sampleCount: 0,
+    alignedCount: 0,
+    fallbackCount: 0,
+    fallbackReason: 'none',
+  };
   private selectedVehicleId: string | null = null;
   private followVehicleId: string | null = null;
   private cameraMode: CameraMode = 'free';
@@ -386,6 +402,7 @@ export class Transit3DEngine {
   private activeJourneyLegs: JourneyOverlayLeg[] | null = null;
   private routeModeActive = false;
   private mapPickHandler: ((coord: { lat: number; lon: number }) => void) | null = null;
+  private selectedStopCoord: { lat: number; lon: number } | null = null;
   private journeyPickPins: {
     origin?: { lat: number; lon: number } | null;
     destination?: { lat: number; lon: number } | null;
@@ -936,6 +953,86 @@ export class Transit3DEngine {
       }
       this.handleMapClick(e.point.x, e.point.y);
     });
+
+    // Enable native Mapbox Standard v3 basemap transit station/stop clicks (e.g. Kansaneläkelaitos)
+    if (this.activeMapEngine === 'mapbox') {
+      const m = this.map as unknown as {
+        addInteraction?: (
+          id: string,
+          spec: {
+            type: string;
+            target: { featuresetId: string; importId: string };
+            handler: (e: {
+              feature?: { properties?: Record<string, unknown>; geometry?: { type?: string; coordinates?: unknown } };
+              lngLat?: { lat: number; lng: number };
+            }) => void;
+          },
+        ) => void;
+      };
+      if (typeof m.addInteraction === 'function') {
+        const isTransitFeature = (props: Record<string, unknown>) => {
+          const hay = [props.group, props.class, props.maki, props.type, props.category_en]
+            .map((v) => String(v ?? '').toLowerCase())
+            .join(' ');
+          return (
+            hay.includes('transit') ||
+            hay.includes('station') ||
+            hay.includes('stop') ||
+            hay.includes('rail') ||
+            hay.includes('tram') ||
+            hay.includes('bus') ||
+            hay.includes('metro') ||
+            hay.includes('subway') ||
+            hay.includes('ferry')
+          );
+        };
+        try {
+          m.addInteraction('interscope-poi-click', {
+            type: 'click',
+            target: { featuresetId: 'poi', importId: 'basemap' },
+            handler: (e) => {
+              if (this.mapPickHandler || !this.options.onStopClick) return;
+              const props = e.feature?.properties ?? {};
+              if (!isTransitFeature(props)) return;
+              const coords =
+                e.feature?.geometry?.type === 'Point' && Array.isArray(e.feature.geometry.coordinates)
+                  ? (e.feature.geometry.coordinates as [number, number])
+                  : null;
+              const lat = coords ? coords[1] : e.lngLat?.lat;
+              const lon = coords ? coords[0] : e.lngLat?.lng;
+              if (lat === undefined || lon === undefined) return;
+              const name =
+                typeof props.name === 'string'
+                  ? props.name
+                  : typeof props.name_en === 'string'
+                    ? props.name_en
+                    : undefined;
+              this.options.onStopClick({ name, lat, lon });
+            },
+          });
+          m.addInteraction('interscope-poi-hover', {
+            type: 'mouseenter',
+            target: { featuresetId: 'poi', importId: 'basemap' },
+            handler: (e) => {
+              if (!this.map || this.mapPickHandler) return;
+              if (isTransitFeature(e.feature?.properties ?? {})) {
+                this.map.getCanvas().style.cursor = 'pointer';
+              }
+            },
+          });
+          m.addInteraction('interscope-poi-leave', {
+            type: 'mouseleave',
+            target: { featuresetId: 'poi', importId: 'basemap' },
+            handler: () => {
+              if (!this.map || this.mapPickHandler) return;
+              this.map.getCanvas().style.cursor = '';
+            },
+          });
+        } catch {
+          // Ignore if current style lacks the basemap poi featureset
+        }
+      }
+    }
 
     this.map.on('error', (e: { error?: { message?: string }; sourceId?: string }) => {
       if (this.mapStyleId === 'osm-standard' && e?.sourceId === 'osm-standard-tiles') {
@@ -1631,6 +1728,27 @@ export class Transit3DEngine {
             this.scheduleMarkerSync();
           }
 
+          if (this.options.onSelectedStopScreenPos) {
+            if (this.selectedStopCoord && this.map) {
+              const pt = this.map.project([
+                this.selectedStopCoord.lon,
+                this.selectedStopCoord.lat,
+              ]);
+              const w = this.options.container.clientWidth || 1280;
+              const h = this.options.container.clientHeight || 720;
+              const visible =
+                Number.isFinite(pt.x) &&
+                Number.isFinite(pt.y) &&
+                pt.x >= -40 &&
+                pt.x <= w + 40 &&
+                pt.y >= -40 &&
+                pt.y <= h + 40;
+              this.options.onSelectedStopScreenPos({ x: pt.x, y: pt.y, visible });
+            } else {
+              this.options.onSelectedStopScreenPos(null);
+            }
+          }
+
           if (this.options.onSelectedVehicleScreenPos) {
             if (this.selectedVehicleId && this.cameraMode !== 'pov') {
               const sel = this.vehicles.get(this.selectedVehicleId);
@@ -2052,6 +2170,15 @@ export class Transit3DEngine {
     const isSelected = state.id === this.selectedVehicleId;
     const isFollowed = state.id === this.followVehicleId;
 
+    // Default-hide non-passenger / layover yard units (e.g. parked Train X with stale timetable)
+    // unless the user opts in via Display & Layers or explicitly selected/followed the unit.
+    if (!this.showLayoverUnits && !isSelected && !isFollowed) {
+      const { operationalState } = classifyVehicleOperationalState(state.data);
+      if (operationalState === 'layover') {
+        return false;
+      }
+    }
+
     if (this.cityBounds && !isSelected && !isFollowed) {
       if (!this.isInsideCityBounds(state.currentLat, state.currentLon)) {
         return false;
@@ -2143,6 +2270,29 @@ export class Transit3DEngine {
     const googleBaselineY = googleTilesReady ? this.google3DTiles.getBaselineGroundY() : null;
     let raycastsUsed = 0;
 
+    // Collect trusted moving trains once per frame for bucketed rail-axis alignment (8° buckets,
+    // double-angle axial coherence). Zero city-specific hardcoding.
+    const trustedMovingTrains: Array<{ lat: number; lon: number; axisDeg: number; cos2: number; sin2: number }> = [];
+    let debugAlignedCount = 0;
+    let debugFallbackCount = 0;
+    let debugLastReason = 'none';
+    if (render3D) {
+      for (const s of this.vehicles.values()) {
+        if (s.data.mode !== 'train') continue;
+        const speedMs = s.data.position.speedMs;
+        if (s.data.position.bearing === null || speedMs === null || speedMs < 1.2) continue;
+        const axisDeg = ((s.currentBearing % 180) + 180) % 180;
+        const rad2 = ((axisDeg * 2) * Math.PI) / 180;
+        trustedMovingTrains.push({
+          lat: s.currentLat,
+          lon: s.currentLon,
+          axisDeg,
+          cos2: Math.cos(rad2),
+          sin2: Math.sin(rad2),
+        });
+      }
+    }
+
     let selectedPositioned = false;
 
     for (const state of this.vehicles.values()) {
@@ -2162,6 +2312,59 @@ export class Transit3DEngine {
       }
 
       sampleInterpolatedPose(state, nowMs, dtSeconds);
+
+      // Align stationary trains lacking a trusted bearing using bucketed axis mode (8° buckets)
+      // with minimum sample (>= 2) and coherence (>= 0.72) thresholds. Retain last bearing on low confidence.
+      const isStationaryConsist =
+        state.data.position.speedMs !== null && state.data.position.speedMs < 0.5;
+      if (state.data.mode === 'train') {
+        const { headingTrusted } = classifyVehicleOperationalState(state.data);
+        if (!headingTrusted || isStationaryConsist) {
+          const BUCKET_DEG = 8;
+          const buckets = new Map<number, { count: number; sumCos: number; sumSin: number }>();
+          let totalCount = 0;
+          let sumCosAll = 0;
+          let sumSinAll = 0;
+          for (const t of trustedMovingTrains) {
+            if (Math.abs(t.lat - state.currentLat) > 0.0045 || Math.abs(t.lon - state.currentLon) > 0.008) {
+              continue;
+            }
+            const bKey = Math.floor(t.axisDeg / BUCKET_DEG);
+            const entry = buckets.get(bKey) ?? { count: 0, sumCos: 0, sumSin: 0 };
+            entry.count += 1;
+            entry.sumCos += t.cos2;
+            entry.sumSin += t.sin2;
+            buckets.set(bKey, entry);
+            totalCount++;
+            sumCosAll += t.cos2;
+            sumSinAll += t.sin2;
+          }
+
+          if (totalCount < 2) {
+            debugFallbackCount++;
+            debugLastReason = totalCount === 0 ? 'no_samples' : 'insufficient_samples';
+          } else {
+            // Find dominant 8° bucket
+            let bestBucket: { count: number; sumCos: number; sumSin: number } | null = null;
+            for (const entry of buckets.values()) {
+              if (!bestBucket || entry.count > bestBucket.count) bestBucket = entry;
+            }
+            const coherence = Math.hypot(sumCosAll, sumSinAll) / totalCount;
+            if (bestBucket && coherence >= 0.72) {
+              const axisDeg =
+                ((Math.atan2(bestBucket.sumSin, bestBucket.sumCos) * 90) / Math.PI + 180) % 180;
+              const oppDeg = axisDeg + 180;
+              const dAxis = Math.abs(shortestAngleDelta(state.currentBearing, axisDeg));
+              const dOpp = Math.abs(shortestAngleDelta(state.currentBearing, oppDeg));
+              state.currentBearing = dAxis <= dOpp ? axisDeg : oppDeg;
+              debugAlignedCount++;
+            } else {
+              debugFallbackCount++;
+              debugLastReason = `low_coherence:${coherence.toFixed(2)}`;
+            }
+          }
+        }
+      }
       // Hide ALL segments of the followed consist inside windshield POV to prevent rear/front car clipping
       const hideOwnInPov = (isSelected || isFollowed) && this.cameraMode === 'pov';
       const visible = !hideOwnInPov && this.isVehicleVisibleForCurrentSelection(state);
@@ -2276,8 +2479,11 @@ export class Transit3DEngine {
       }
 
       if (!useHero) {
-        const activeCurve =
-          (isSelected || isFollowed) && this.smoothedRouteLocal.length >= 2
+        // Lock all cars of stationary consists strictly collinear along the aligned bearing
+        // (do NOT bend rear cars onto noisy GPS drift trail points).
+        const activeCurve = isStationaryConsist
+          ? null
+          : (isSelected || isFollowed) && this.smoothedRouteLocal.length >= 2
             ? this.smoothedRouteLocal
             : trail.length >= 3
               ? trail
@@ -2332,6 +2538,13 @@ export class Transit3DEngine {
       }
     }
 
+    this.railAlignDebug = {
+      sampleCount: trustedMovingTrains.length,
+      alignedCount: debugAlignedCount,
+      fallbackCount: debugFallbackCount,
+      fallbackReason: debugLastReason,
+    };
+
     this.consistInstancer.endFrame();
 
     if (!selectedPositioned) {
@@ -2364,6 +2577,8 @@ export class Transit3DEngine {
       geometry: { type: 'Point'; coordinates: [number, number] };
       properties: Record<string, string | number | boolean>;
     }> = [];
+    // Deduplicate stacked same-route badges when coupled train/tram units sit at the exact same platform
+    const seenRouteBuckets = new Set<string>();
 
     for (const state of this.vehicles.values()) {
       if (!this.isVehicleVisibleForCurrentSelection(state)) continue;
@@ -2382,6 +2597,16 @@ export class Transit3DEngine {
           state.currentLat > pBounds[3])
       ) {
         continue;
+      }
+
+      if (!selected && state.id !== this.followVehicleId) {
+        const latBucket = Math.round(state.currentLat * 3500); // ~32m grid
+        const lonBucket = Math.round(state.currentLon * 2000); // ~28m grid at 60°N
+        const bucketKey = `${state.data.mode}:${state.data.route ?? ''}:${latBucket}:${lonBucket}`;
+        if (seenRouteBuckets.has(bucketKey)) {
+          continue;
+        }
+        seenRouteBuckets.add(bucketKey);
       }
 
       const fullSpec = buildMarkerBadgeSpec(
@@ -2537,7 +2762,64 @@ export class Transit3DEngine {
     const closest = this.findClosestVehicleAtPoint(screenX, screenY, 34);
     if (closest) {
       this.selectVehicle(closest.id, false);
-    } else if (this.selectedVehicleId) {
+      return;
+    }
+
+    // 3. Check click on rendered route stops or basemap transit stations/stops
+    if (this.options.onStopClick && this.styleReady) {
+      if (this.map.getLayer(LAYER_ROUTE_STOPS_ID)) {
+        const stopHits = this.map.queryRenderedFeatures([screenX, screenY], {
+          layers: [LAYER_ROUTE_STOPS_ID],
+        });
+        const hit = stopHits[0];
+        if (hit && hit.geometry.type === 'Point') {
+          const [lon, lat] = hit.geometry.coordinates as [number, number];
+          const props = (hit.properties ?? {}) as Record<string, unknown>;
+          this.options.onStopClick({
+            stopId: typeof props.id === 'string' ? props.id : undefined,
+            name: typeof props.name === 'string' ? props.name : undefined,
+            lat,
+            lon,
+          });
+          return;
+        }
+      }
+
+      // Check basemap transit station/stop POI labels (Mapbox Standard / OpenFreeMap)
+      const allHits = this.map.queryRenderedFeatures([
+        [screenX - 10, screenY - 10],
+        [screenX + 10, screenY + 10],
+      ]);
+      for (const f of allHits) {
+        const layerId = (f.layer?.id ?? '').toLowerCase();
+        const props = (f.properties ?? {}) as Record<string, unknown>;
+        const cls = String(props.class ?? props.maki ?? props.type ?? '').toLowerCase();
+        const isTransitPoi =
+          layerId.includes('transit') ||
+          layerId.includes('station') ||
+          cls.includes('rail') ||
+          cls.includes('bus') ||
+          cls.includes('metro') ||
+          cls.includes('subway') ||
+          cls.includes('tram') ||
+          cls.includes('ferry') ||
+          cls.includes('station') ||
+          cls.includes('transit');
+        if (isTransitPoi && f.geometry.type === 'Point') {
+          const [lon, lat] = f.geometry.coordinates as [number, number];
+          const name =
+            typeof props.name === 'string'
+              ? props.name
+              : typeof props.name_en === 'string'
+                ? props.name_en
+                : undefined;
+          this.options.onStopClick({ name, lat, lon });
+          return;
+        }
+      }
+    }
+
+    if (this.selectedVehicleId) {
       this.selectVehicle(null, false);
     }
   }
@@ -2765,6 +3047,24 @@ export class Transit3DEngine {
 
   setShowUnderground(visible: boolean): void {
     this.showUnderground = visible;
+    this.markersDirty = true;
+    this.syncMarkerGeoJson();
+    this.map?.triggerRepaint();
+  }
+
+  /** Temporary dev/debug counter for parked-train rail-axis alignment diagnostics. */
+  getRailAlignDebugStats(): {
+    sampleCount: number;
+    alignedCount: number;
+    fallbackCount: number;
+    fallbackReason: string;
+  } {
+    return { ...this.railAlignDebug };
+  }
+
+  /** Toggle visibility of parked / non-passenger yard trains (e.g. Train X) without recreating InstancedMesh buffers. */
+  setShowLayoverUnits(visible: boolean): void {
+    this.showLayoverUnits = visible;
     this.markersDirty = true;
     this.syncMarkerGeoJson();
     this.map?.triggerRepaint();
@@ -3803,6 +4103,108 @@ export class Transit3DEngine {
     lineSrc.setData({ type: 'FeatureCollection', features: lineFeatures });
     stopSrc.setData({ type: 'FeatureCollection', features: stopFeatures });
     labelSrc?.setData({ type: 'FeatureCollection', features: labelFeatures });
+  }
+
+  /**
+   * Highlight (or clear) the currently selected station/stop with a glowing blue ring on the map
+   * and continuously track its screen coordinates for anchored StationInspectorSheet placement.
+   */
+  setSelectedStopPin(stop: { lat: number; lon: number } | null): void {
+    this.selectedStopCoord = stop ? { lat: stop.lat, lon: stop.lon } : null;
+    if (!this.map || !this.styleReady) return;
+    const srcId = 'interscope-selected-stop-source';
+    const ringLayerId = 'interscope-selected-stop-ring';
+    const dotLayerId = 'interscope-selected-stop-dot';
+
+    if (!this.map.getSource(srcId)) {
+      this.map.addSource(srcId, {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      });
+    }
+    if (!this.map.getLayer(ringLayerId)) {
+      this.map.addLayer({
+        id: ringLayerId,
+        type: 'circle',
+        source: srcId,
+        paint: {
+          'circle-radius': 17,
+          'circle-color': 'rgba(59, 130, 246, 0.22)',
+          'circle-stroke-width': 3,
+          'circle-stroke-color': '#3B82F6',
+          ...(this.activeMapEngine === 'mapbox' ? { 'circle-emissive-strength': 1 } : {}),
+        } as never,
+      });
+    }
+    if (!this.map.getLayer(dotLayerId)) {
+      this.map.addLayer({
+        id: dotLayerId,
+        type: 'circle',
+        source: srcId,
+        paint: {
+          'circle-radius': 5,
+          'circle-color': '#FFFFFF',
+          'circle-stroke-width': 2.5,
+          'circle-stroke-color': '#2563EB',
+          ...(this.activeMapEngine === 'mapbox' ? { 'circle-emissive-strength': 1 } : {}),
+        } as never,
+      });
+    }
+
+    const src = this.map.getSource(srcId) as GeoJSONSource | undefined;
+    if (src) {
+      src.setData({
+        type: 'FeatureCollection',
+        features: this.selectedStopCoord
+          ? [
+              {
+                type: 'Feature',
+                geometry: {
+                  type: 'Point',
+                  coordinates: [this.selectedStopCoord.lon, this.selectedStopCoord.lat],
+                },
+                properties: {},
+              },
+            ]
+          : [],
+      });
+    }
+    this.map.triggerRepaint();
+  }
+
+  /**
+   * Find the closest live vehicle matching (mode, routeLabel) near a stop,
+   * center the camera on it, and select it.
+   */
+  selectClosestLiveVehicleByRoute(
+    routeLabel: string,
+    mode: TransportMode,
+    nearLat: number,
+    nearLon: number,
+  ): UnifiedVehicle | null {
+    const targetRoute = routeLabel.trim().toLowerCase();
+    let best: ReturnType<typeof this.vehicles.get> | null = null;
+    let bestDist = Infinity;
+
+    for (const st of this.vehicles.values()) {
+      if (st.data.mode !== mode) continue;
+      if ((st.data.route ?? '').trim().toLowerCase() !== targetRoute) continue;
+      const d = Math.hypot(st.currentLat - nearLat, st.currentLon - nearLon);
+      if (d < bestDist) {
+        bestDist = d;
+        best = st;
+      }
+    }
+
+    if (!best) return null;
+    this.setSelectedStopPin(null);
+    this.selectVehicle(best.id, false);
+    this.map?.easeTo({
+      center: [best.currentLon, best.currentLat],
+      zoom: Math.max(this.map.getZoom(), 15.2),
+      duration: 650,
+    });
+    return best.data;
   }
 
   /**

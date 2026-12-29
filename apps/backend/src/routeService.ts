@@ -324,6 +324,31 @@ interface DigitransitPlanResponse {
   };
 }
 
+export interface StopDepartureItem {
+  routeLabel: string;
+  mode: 'bus' | 'tram' | 'metro' | 'train' | 'ferry';
+  color: string;
+  headsign: string;
+  scheduledTimeMs: number;
+  realtimeTimeMs: number;
+  delaySeconds: number;
+  isRealtime: boolean;
+  etaMin: number;
+}
+
+export interface StopDeparturesResult {
+  stop: {
+    id: string;
+    name: string;
+    code: string | null;
+    lat: number;
+    lon: number;
+  } | null;
+  departures: StopDepartureItem[];
+  source: 'digitransit' | 'unavailable';
+  note: string | null;
+}
+
 export class RouteDetailService {
   private readonly cache = new Map<string, CacheEntry>();
   private readonly railShapeCache = new Map<string, { expiresAt: number; geometry: Array<[number, number]> | null }>();
@@ -1279,6 +1304,192 @@ export class RouteDetailService {
       itineraries: [],
       source: 'unavailable',
       note: 'No real transit itineraries found for this origin and destination.',
+    };
+  }
+
+  /**
+   * Look up a real transit stop (by coordinates or GTFS id) and fetch upcoming departures
+   * from Digitransit Routing v2 GraphQL API.
+   */
+  async getStopDepartures(params: {
+    lat: number;
+    lon: number;
+    stopId?: string;
+    name?: string;
+    regionId?: string;
+    count?: number;
+  }): Promise<StopDeparturesResult> {
+    if (!this.config.digitransitSubscriptionKey) {
+      return {
+        stop: null,
+        departures: [],
+        source: 'unavailable',
+        note: 'Upcoming departures require DIGITRANSIT_SUBSCRIPTION_KEY in backend .env.',
+      };
+    }
+
+    const region = (params.regionId ?? 'fi-hsl').toLowerCase();
+    const endpoints: string[] =
+      region.includes('hsl') || region.includes('helsinki')
+        ? [
+            'https://api.digitransit.fi/routing/v2/hsl/gtfs/v1',
+            'https://api.digitransit.fi/routing/v2/finland/gtfs/v1',
+          ]
+        : [
+            'https://api.digitransit.fi/routing/v2/finland/gtfs/v1',
+            'https://api.digitransit.fi/routing/v2/waltti/gtfs/v1',
+          ];
+
+    const count = Math.min(24, Math.max(4, params.count ?? 14));
+    const query = `
+      query StopDepartures($lat: Float!, $lon: Float!, $count: Int!) {
+        stopsByRadius(lat: $lat, lon: $lon, radius: 180, first: 1) {
+          edges {
+            node {
+              stop {
+                gtfsId
+                name
+                code
+                lat
+                lon
+                stoptimesWithoutPatterns(numberOfDepartures: $count) {
+                  scheduledDeparture
+                  realtimeDeparture
+                  departureDelay
+                  realtime
+                  serviceDay
+                  headsign
+                  trip {
+                    route {
+                      shortName
+                      mode
+                      color
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    `;
+
+    interface RawStopResponse {
+      data?: {
+        stopsByRadius?: {
+          edges?: Array<{
+            node?: {
+              stop?: {
+                gtfsId?: string;
+                name?: string;
+                code?: string | null;
+                lat?: number;
+                lon?: number;
+                stoptimesWithoutPatterns?: Array<{
+                  scheduledDeparture?: number;
+                  realtimeDeparture?: number;
+                  departureDelay?: number;
+                  realtime?: boolean;
+                  serviceDay?: number;
+                  headsign?: string;
+                  trip?: {
+                    route?: {
+                      shortName?: string;
+                      mode?: string;
+                      color?: string;
+                    };
+                  };
+                }>;
+              };
+            };
+          }>;
+        };
+      };
+    }
+
+    const nowMs = Date.now();
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'digitransit-subscription-key': this.config.digitransitSubscriptionKey,
+          },
+          body: JSON.stringify({
+            query,
+            variables: { lat: params.lat, lon: params.lon, count },
+          }),
+        });
+        if (!res.ok) continue;
+
+        const json = (await res.json()) as RawStopResponse;
+        const stop = json.data?.stopsByRadius?.edges?.[0]?.node?.stop;
+        if (!stop || stop.lat === undefined || stop.lon === undefined) continue;
+
+        const departures: StopDepartureItem[] = (stop.stoptimesWithoutPatterns ?? [])
+          .map((st) => {
+            const serviceDay = st.serviceDay ?? Math.floor(nowMs / 1000);
+            const schedMs = (serviceDay + (st.scheduledDeparture ?? 0)) * 1000;
+            const rtMs = (serviceDay + (st.realtimeDeparture ?? st.scheduledDeparture ?? 0)) * 1000;
+            const rawMode = normalizeOtpMode(st.trip?.route?.mode ?? 'BUS');
+            const mode: StopDepartureItem['mode'] = rawMode === 'walk' ? 'bus' : rawMode;
+            const routeLabel = st.trip?.route?.shortName?.trim() || mode.toUpperCase();
+            const isTrunk = mode === 'bus' && HSL_TRUNK_BUS_ROUTES.has(routeLabel);
+            const rawColor = st.trip?.route?.color;
+            const color = isTrunk
+              ? '#FF6319'
+              : mode === 'train'
+                ? '#8C4799'
+                : rawColor && /^[0-9A-Fa-f]{6}$/.test(rawColor)
+                  ? `#${rawColor}`
+                  : MODE_COLORS[mode] ?? '#007AC9';
+            const etaMin = Math.max(0, Math.round((rtMs - nowMs) / 60_000));
+
+            return {
+              routeLabel,
+              mode,
+              color,
+              headsign: st.headsign ?? '',
+              scheduledTimeMs: schedMs,
+              realtimeTimeMs: rtMs,
+              delaySeconds: Math.round(st.departureDelay ?? 0),
+              isRealtime: Boolean(st.realtime),
+              etaMin,
+            };
+          })
+          .sort((a, b) => a.realtimeTimeMs - b.realtimeTimeMs);
+
+        return {
+          stop: {
+            id: stop.gtfsId ?? params.stopId ?? `${params.lat},${params.lon}`,
+            name: stop.name ?? params.name ?? 'Transit Stop',
+            code: stop.code ?? null,
+            lat: stop.lat,
+            lon: stop.lon,
+          },
+          departures,
+          source: 'digitransit',
+          note: null,
+        };
+      } catch {
+        // Try next endpoint
+      }
+    }
+
+    return {
+      stop: params.name
+        ? {
+            id: params.stopId ?? `${params.lat},${params.lon}`,
+            name: params.name,
+            code: null,
+            lat: params.lat,
+            lon: params.lon,
+          }
+        : null,
+      departures: [],
+      source: 'unavailable',
+      note: 'No upcoming departures found for this stop.',
     };
   }
 }

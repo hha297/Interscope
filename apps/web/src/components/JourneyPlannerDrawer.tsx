@@ -44,6 +44,13 @@ interface JourneyPlannerDrawerProps {
   anchorRightPx?: number;
   pickingField: PickingField;
   pickedCoord: { field: 'origin' | 'destination'; lat: number; lon: number; seq: number } | null;
+  externalEndpoint?: {
+    field: 'origin' | 'destination';
+    name: string;
+    lat: number;
+    lon: number;
+    seq: number;
+  } | null;
   onStartPick: (field: 'origin' | 'destination') => void;
   onCancelPick: () => void;
   onUpdatePins: (pins: {
@@ -439,6 +446,7 @@ export function JourneyPlannerDrawer({
   anchorRightPx = 20,
   pickingField,
   pickedCoord,
+  externalEndpoint,
   onStartPick,
   onCancelPick,
   onUpdatePins,
@@ -474,6 +482,29 @@ export function JourneyPlannerDrawer({
   const toTimerRef = useRef<number | null>(null);
   const swapTimerRef = useRef<number | null>(null);
   const handledPickSeqRef = useRef<number>(-1);
+  const handledExternalSeqRef = useRef<number>(-1);
+
+  // Apply Set as From / Set as To sent from StationInspectorSheet
+  useEffect(() => {
+    if (!externalEndpoint || externalEndpoint.seq === handledExternalSeqRef.current) return;
+    handledExternalSeqRef.current = externalEndpoint.seq;
+    const place: JourneyPlace = {
+      name: externalEndpoint.name,
+      lat: externalEndpoint.lat,
+      lon: externalEndpoint.lon,
+    };
+    if (externalEndpoint.field === 'origin') {
+      setFromPlace(place);
+      setFromQuery(place.name);
+      setFromResults([]);
+    } else {
+      setToPlace(place);
+      setToQuery(place.name);
+      setToResults([]);
+    }
+    setActiveField(null);
+    setError(null);
+  }, [externalEndpoint]);
 
   useEffect(() => {
     return () => {
